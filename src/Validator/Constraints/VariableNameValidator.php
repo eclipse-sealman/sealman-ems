@@ -17,11 +17,16 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class VariableNameValidator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof VariableName) {
+            throw new UnexpectedTypeException($constraint, VariableName::class);
+        }
+
         if (!preg_match('/^[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*$/', $value)) {
             $this->context->buildViolation($constraint->messageVariableNameInvalid)->addViolation();
         }

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { RemoveRedEyeOutlined } from "@mui/icons-material";
 import React from "react";
 import ResultDialogMonaco, { ResultDialogMonacoProps } from "~app/components/Table/actions/ResultDialogMonaco";
-import { RemoveRedEyeOutlined } from "@mui/icons-material";
 
 type ResultShowUpdatedSecretValueProps = Omit<ResultDialogMonacoProps, "dialogProps">;
 

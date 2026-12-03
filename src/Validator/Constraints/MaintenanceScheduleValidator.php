@@ -17,11 +17,16 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class MaintenanceScheduleValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof MaintenanceSchedule) {
+            throw new UnexpectedTypeException($constraint, MaintenanceSchedule::class);
+        }
+
         if (!$protocol->getBackupDatabase() && !$protocol->getBackupFilestorage()) {
             $this->context->buildViolation($constraint->messageBackupEmpty)->atPath('backupDatabase')->addViolation();
             $this->context->buildViolation($constraint->messageBackupEmpty)->atPath('backupFilestorage')->addViolation();

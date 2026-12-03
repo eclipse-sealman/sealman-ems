@@ -49,6 +49,7 @@ class TemplateVersionEditReinstallFlagsTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             TestFixtures\Feature\BatchUpdate\TemplateVersionEditReinstallFlagsFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

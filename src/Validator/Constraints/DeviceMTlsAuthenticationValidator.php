@@ -19,11 +19,16 @@ use App\Enum\CrlType;
 use phpseclib3\File\X509;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class DeviceMTlsAuthenticationValidator extends ConstraintValidator
 {
     public function validate($entity, Constraint $constraint): void
     {
+        if (!$constraint instanceof DeviceMTlsAuthentication) {
+            throw new UnexpectedTypeException($constraint, DeviceMTlsAuthentication::class);
+        }
+
         // If crlType === "pem", then certificateCrl is required
         if (CrlType::PEM === $entity->getCrlType()) {
             if (!$entity->getCertificateCrl()) {
@@ -46,11 +51,17 @@ class DeviceMTlsAuthenticationValidator extends ConstraintValidator
             }
         }
 
-        // If crlType === "url", then certificateCrlUrl is required
+        // If crlType === "url", then certificateCrlUrl and certificateCrlUrlTimeout are required
         if (CrlType::URL === $entity->getCrlType()) {
             if (!$entity->getCertificateCrlUrl()) {
                 $this->context->buildViolation($constraint->messageCrlUrlRequiredForUrl)
                     ->atPath('certificateCrlUrl')
+                    ->addViolation();
+            }
+
+            if (null === $entity->getCertificateCrlUrlTimeout()) {
+                $this->context->buildViolation($constraint->messageCrlUrlTimeoutRequiredForUrl)
+                    ->atPath('certificateCrlUrlTimeout')
                     ->addViolation();
             }
         }

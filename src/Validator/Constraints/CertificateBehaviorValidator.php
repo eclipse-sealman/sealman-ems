@@ -23,8 +23,10 @@ use App\Enum\CertificateCategory;
 use App\Model\UseableCertificate;
 use App\Service\Helper\ConfigurationManagerTrait;
 use App\Service\Trait\CertificateTypeHelperTrait;
+use App\Validator\Constraints\CertificateBehavior as CertificateBehaviorConstraint;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class CertificateBehaviorValidator extends ConstraintValidator
 {
@@ -34,6 +36,10 @@ class CertificateBehaviorValidator extends ConstraintValidator
     // If new specific behavior will be added focus on updating validateSpecificEnabledBehaviour and validateSpecificDisabledBehaviour
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof CertificateBehaviorConstraint) {
+            throw new UnexpectedTypeException($constraint, CertificateBehaviorConstraint::class);
+        }
+
         // Getting parent of this Certificate object
         $parentObject = $this->context->getRoot()->getData();
 
@@ -100,7 +106,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
         return null;
     }
 
-    protected function validateEnabledBehaviour(Device|User $parentObject, $protocol, Constraint $constraint)
+    protected function validateEnabledBehaviour(Device|User $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         switch ($protocol->getCertificateType()->getEnabledBehaviour()) {
             case CertificateBehavior::NONE:
@@ -123,7 +129,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
     }
 
     // Returns true if certificate can be generated
-    protected function validateIfCertificateCanBeGenerated($protocol, Constraint $constraint): bool
+    protected function validateIfCertificateCanBeGenerated($protocol, CertificateBehaviorConstraint $constraint): bool
     {
         // GenerateCertificate flag can be set only if SCEP is available for this certificate type (configuration and license)
         if ($protocol->getGenerateCertificate()) {
@@ -138,7 +144,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
     }
 
     // Method assumes that certificate can be generated and just checks specific conditions
-    protected function validateSpecificEnabledBehaviour(Device|User $parentObject, $protocol, Constraint $constraint)
+    protected function validateSpecificEnabledBehaviour(Device|User $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         switch ($protocol->getCertificateType()->getCertificateCategory()) {
             case CertificateCategory::DEVICE_VPN:
@@ -150,7 +156,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
         }
     }
 
-    protected function validateDeviceVpnSpecificEnabledBehaviour(Device $parentObject, $protocol, Constraint $constraint)
+    protected function validateDeviceVpnSpecificEnabledBehaviour(Device $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         // In this case deviceVpn certificateCategory acts like it would be set to AUTO
         if ($protocol->getGenerateCertificate()) {
@@ -158,7 +164,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
         }
     }
 
-    protected function validateTechnicianVpnSpecificEnabledBehaviour(User $parentObject, $protocol, Constraint $constraint)
+    protected function validateTechnicianVpnSpecificEnabledBehaviour(User $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         if ($protocol->getGenerateCertificate()) {
             if (!$this->configurationManager->isVpnSecuritySuiteAvailable()) {
@@ -173,7 +179,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
         }
     }
 
-    protected function validateDisabledBehaviour(Device|User $parentObject, $protocol, Constraint $constraint)
+    protected function validateDisabledBehaviour(Device|User $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         switch ($protocol->getCertificateType()->getDisabledBehaviour()) {
             case CertificateBehavior::NONE:
@@ -195,7 +201,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
     }
 
     // Returns true if certificate can be revoked
-    protected function validateIfCertificateCanBeRevoked(Device|User $parentObject, $protocol, Constraint $constraint): bool
+    protected function validateIfCertificateCanBeRevoked(Device|User $parentObject, $protocol, CertificateBehaviorConstraint $constraint): bool
     {
         // RevokeCertificate flag can be set only if SCEP is available for this certificate type (configuration and license)
         if ($protocol->getRevokeCertificate()) {
@@ -219,7 +225,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
         return true;
     }
 
-    protected function validateSpecificDisabledBehaviour(Device|User $parentObject, $protocol, Constraint $constraint)
+    protected function validateSpecificDisabledBehaviour(Device|User $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         if (!$this->validateIfCertificateCanBeRevoked($parentObject, $protocol, $constraint)) {
             return;
@@ -236,7 +242,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
     }
 
     // If Device or User will use invalid certificate type - PHP will throw type exception
-    protected function validateDeviceVpnSpecificDisabledBehaviour(Device $parentObject, $protocol, Constraint $constraint)
+    protected function validateDeviceVpnSpecificDisabledBehaviour(Device $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         if ($protocol->getRevokeCertificate()) {
             if (!$this->configurationManager->isVpnSecuritySuiteAvailable()) {
@@ -255,7 +261,7 @@ class CertificateBehaviorValidator extends ConstraintValidator
     }
 
     // If Device or User will use invalid certificate type - PHP will throw type exception
-    protected function validateTechnicianVpnSpecificDisabledBehaviour(User $parentObject, $protocol, Constraint $constraint)
+    protected function validateTechnicianVpnSpecificDisabledBehaviour(User $parentObject, $protocol, CertificateBehaviorConstraint $constraint)
     {
         if ($protocol->getRevokeCertificate()) {
             if (!$this->configurationManager->isVpnSecuritySuiteAvailable()) {

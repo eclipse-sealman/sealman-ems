@@ -24,7 +24,6 @@ use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTAuthenticatedEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\JWTCreatedEvent;
 use Lexik\Bundle\JWTAuthenticationBundle\Events;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 class AuthenticationSuccessSubscriber implements EventSubscriberInterface
 {
@@ -66,10 +65,6 @@ class AuthenticationSuccessSubscriber implements EventSubscriberInterface
         }
 
         $user = $event->getUser();
-        if (!$user) {
-            return;
-        }
-
         if (!$user instanceof User) {
             return;
         }
@@ -89,13 +84,12 @@ class AuthenticationSuccessSubscriber implements EventSubscriberInterface
         // totpAuthenticated is added to JWT payload when TOTP is successfully verified
         $totpAuthenticated = $payload['totpAuthenticated'] ?? false;
         if ($totpAuthenticated) {
-            $token = $event->getToken();
-            if (!$token) {
+            $user = $event->getToken()->getUser();
+            if (!$user) {
                 return;
             }
 
-            $user = $token->getUser();
-            if (!$user) {
+            if (!$user instanceof User) {
                 return;
             }
 
@@ -108,7 +102,7 @@ class AuthenticationSuccessSubscriber implements EventSubscriberInterface
         $data = $event->getData();
         $user = $event->getUser();
 
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof User) {
             return;
         }
 

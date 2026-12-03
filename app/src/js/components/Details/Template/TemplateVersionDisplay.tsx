@@ -9,26 +9,30 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
 import { useHandleCatch, useLoader } from "@arteneo/forge";
 import { Box } from "@mui/material";
-import EntityInterface from "~app/definitions/EntityInterface";
-import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
+import axios from "axios";
+import React from "react";
 import Display from "~app/components/Display/Display";
-import composeGetRows, { composeGetTitleProps } from "~app/entities/TemplateVersion/rows";
 import ResultEdit from "~app/components/Table/actions/ResultEdit";
-import DetachStaging from "~app/entities/TemplateVersion/actions/DetachStaging";
-import DetachProduction from "~app/entities/TemplateVersion/actions/DetachProduction";
-import SelectStaging from "~app/entities/TemplateVersion/actions/SelectStaging";
-import SelectProduction from "~app/entities/TemplateVersion/actions/SelectProduction";
 import { useUser } from "~app/contexts/User";
+import EntityInterface from "~app/definitions/EntityInterface";
+import DetachProduction from "~app/entities/TemplateVersion/actions/DetachProduction";
+import DetachStaging from "~app/entities/TemplateVersion/actions/DetachStaging";
+import SelectProduction from "~app/entities/TemplateVersion/actions/SelectProduction";
+import SelectStaging from "~app/entities/TemplateVersion/actions/SelectStaging";
+import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
+import composeGetRows, { composeGetTitleProps } from "~app/entities/TemplateVersion/rows";
 
 interface TemplateVersionDisplayProps {
     templateVersion: EntityInterface;
+    showActions?: boolean;
 }
 
-const TemplateVersionDisplay = ({ templateVersion: templateVersionProp }: TemplateVersionDisplayProps) => {
+const TemplateVersionDisplay = ({
+    templateVersion: templateVersionProp,
+    showActions = true,
+}: TemplateVersionDisplayProps) => {
     const { isAccessGranted } = useUser();
     const handleCatch = useHandleCatch();
     const { showLoader, hideLoader } = useLoader();
@@ -61,7 +65,7 @@ const TemplateVersionDisplay = ({ templateVersion: templateVersionProp }: Templa
     const getRows = composeGetRows(
         templateVersion.deviceType,
         !isAccessGranted({ admin: true }),
-        !isAccessGranted({ adminVpn: true })
+        !isAccessGranted({ adminVpn: true }),
     );
     const rows = getRows();
 
@@ -76,22 +80,24 @@ const TemplateVersionDisplay = ({ templateVersion: templateVersionProp }: Templa
                     getTitleProps,
                 }}
             />
-            <Box {...{ sx: { display: "flex", justifyContent: "space-between", gap: 2, mt: 2 } }}>
-                <Box {...{ sx: { display: "flex", gap: 2 } }}>
-                    <DetachStaging {...{ result: templateVersion }} />
-                    <DetachProduction {...{ result: templateVersion }} />
-                    <SelectStaging {...{ result: templateVersion }} />
-                    <SelectProduction {...{ result: templateVersion }} />
+            {showActions && (
+                <Box {...{ sx: { display: "flex", justifyContent: "space-between", gap: 2, mt: 2 } }}>
+                    <Box {...{ sx: { display: "flex", gap: 2 } }}>
+                        <DetachStaging {...{ result: templateVersion }} />
+                        <DetachProduction {...{ result: templateVersion }} />
+                        <SelectStaging {...{ result: templateVersion }} />
+                        <SelectProduction {...{ result: templateVersion }} />
+                    </Box>
+                    <Box>
+                        <ResultEdit
+                            {...{
+                                result: templateVersion,
+                                to: (result) => "/templateversion/edit/" + result.id,
+                            }}
+                        />
+                    </Box>
                 </Box>
-                <Box>
-                    <ResultEdit
-                        {...{
-                            result: templateVersion,
-                            to: (result) => "/templateversion/edit/" + result.id,
-                        }}
-                    />
-                </Box>
-            </Box>
+            )}
         </>
     );
 };

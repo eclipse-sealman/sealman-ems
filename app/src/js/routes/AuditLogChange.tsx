@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { HistoryOutlined } from "@mui/icons-material";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
 import getColumns from "~app/entities/AuditLogChange/columns";
 import getFilters from "~app/entities/AuditLogChange/filters";
-import Builder from "~app/components/Crud/Builder";
 
 const AuditLogChange = () => {
     const columns = getColumns();

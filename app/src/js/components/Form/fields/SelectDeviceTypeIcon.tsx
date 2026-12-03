@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { OptionInterface, SelectEnum, SelectEnumProps, SelectRenderInputProps } from "@arteneo/forge";
-import { icon } from "~app/entities/DeviceType/enums";
-import { useTranslation } from "react-i18next";
-import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
+import { InputAdornment, TextField } from "@mui/material";
 import { Box } from "@mui/system";
 import { FormikProps, FormikValues, getIn, useFormikContext } from "formik";
-import { InputAdornment, TextField } from "@mui/material";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
+import { icon } from "~app/entities/DeviceType/enums";
 
 type SelectDeviceTypeIconProps = Omit<SelectEnumProps, "enum">;
 

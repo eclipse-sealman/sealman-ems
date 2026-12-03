@@ -117,6 +117,8 @@
         "crlType": "CRL type",
         "certificateCrl": "CRL certificate",
         "certificateCrlUrl": "CRL URL",
+        "certificateCrlUrlTimeout": "CRL URL timeout",
+        "certificateCrlUrlVerifyServerSslCertificate": "Should CRL URL server SSL certificate be verified?",
         "deviceTypes": "Device types",
         "certificateValidTo": "Certificate valid to",
         "isCertificateExpired": "Is certificate expired",
@@ -413,6 +415,7 @@
         "totp": "TOTP",
         "totpEnabled": "Two-factor authentication enabled",
         "disablePasswordExpire": "Disable password expire",
+        "forcePasswordChange": "Force password change",
         "certificateSubject": "Certificate subject",
         "certificate": "Certificate",
         "privateKey": "Private key",
@@ -489,11 +492,12 @@
         "radiusWelotecTagMappingEnabled": "Should User Access Tags be based radius attribute Welotec-Tag-Name. If disabled Radius Users will have access to all devices",
         "radiusWelotecGroupMappingEnabled": "Should User credentials be based on Radius group mapping (based on radius attribute Welotec-Group-Name). If no valid group will be provided by radius, user will get \"Invalid Credentials\" response. If disabled Radius Users will always be logged as Administrators",
         "requiredFieldEnableToUse": "to use this functionality",
-        "fieldRequirement": "If property is not supported by choosen communication procedure, it will have no effect during device communication. However it still can be used to store information in WebUI and database",
-        "fieldRequiredByCommunicationProcedure": "This functionality is required to be enabled by choosen communication procedure",
+        "fieldRequirement": "If property is not supported by chosen communication procedure, it will have no effect during device communication. However it still can be used to store information in WebUI and database",
+        "fieldRequiredByCommunicationProcedure": "This functionality is required to be enabled by chosen communication procedure",
         "certificateCa": "CA certificate content in PEM format. This certificate is used to verify the authenticity of device certificates during mTLS authentication.",
         "certificateCrl": "Certificate Revocation List (CRL) content in PEM format. This list contains certificates that have been revoked and should no longer be trusted for authentication.",
         "certificateCrlUrl": "URL from which the Certificate Revocation List (CRL) will be downloaded. When using URL type, the CRL will be fetched from this address each time it is needed.",
+        "certificateCrlUrlTimeout": "Timeout in seconds for downloading the CRL from the URL.",
         "crlType": "Defines how the Certificate Revocation List is provided. 'None' means no CRL checking will be performed. 'PEM' means a CRL PEM file content has been uploaded and should be updated manually when needed. 'URL' means the CRL will be automatically downloaded from the specified URL each time.",
         "certificateTypeRequired": "This certificate type is required",
         "deviceTypeVirtualSubnetCidr": "Default value of how many IP's from virtual subnet should be assigned to device and it's endpoint devices. Can also be specifically configured on template and device level",
@@ -589,6 +593,7 @@
         "vpn": "VPN",
         "show": "Show",
         "showConfig": "Show {{ configName }}",
+        "showFallbackSecretValue": "Show fallback secret",
         "duplicate": "Duplicate",
         "enable": "Enable",
         "disable": "Disable",
@@ -637,7 +642,8 @@
             "notConnected": "Not connected to OpenVPN",
             "youIpAddressIs": "Your IP Address is",
             "clickToConnect": "Click to connect?",
-            "howToConnect": "How to connect?"
+            "howToConnect": "How to connect?",
+            "error": "Failed to load VPN connection status"
         },
         "profile": {
             "lastLoginAt": "Logged from:",
@@ -1052,6 +1058,7 @@
         "vpnLogs": "VPN logs"
     },
     "templateDetails": {
+        "dialogTitle": "Template version details",
         "table": {
             "staging": "Staging versions",
             "production": "Production versions"
@@ -1105,6 +1112,11 @@
             "snackbar": {
                 "copyToClipboardSuccess": "Secret value has been copied to clipboard successfully"
             }
+        }
+    },
+    "deviceSecretFallback": {
+        "dialog": {
+            "title": "Show '{{ deviceSecretName }}' fallback device secret value"
         }
     },
     "deviceTypeSecretDelete": {
@@ -1378,7 +1390,7 @@
         "snackbar": {
             "success": "Template as been successfully applied",
             "warning": {
-                "missingStagingTemplateVersion": "Template has been changed. Could not apply selected elements due to missing staging template version",
+                "missingStagingTemplateVersion": "Template has been changed. Could not apply selected elements due to missing staging and production template version",
                 "missingProductionTemplateVersion": "Template has been changed. Could not apply selected elements due to missing production template version"
             }
         },
@@ -1594,7 +1606,7 @@
                 "error": {
                     "templateNoAccess": "You do not have access for selected template",
                     "templateVersionProductionMissing": "Missing production template version for selected template",
-                    "templateVersionMissing": "Missing staging or production template version for selected template",
+                    "templateVersionMissing": "Missing staging and production template version for selected template",
                     "deviceTypeMismatch": "Device types selected in template and in device does not match",
                     "templateApplyEndpointDevicesLocked": "Cannot overwrite endpoint devices and virtual subnet size due to existing connection to a device or an endpoint device. Please close existing connection to proceed"
                 }
@@ -1955,6 +1967,10 @@
                 "optional": "Optional",
                 "requiredInCommunication": "Required in device communication",
                 "required": "Required in device communication and in WebUI"
+            },
+            "templateVersionType": {
+                "staging": "Staging",
+                "production": "Production"
             }
         },
         "configuration": {
@@ -2028,8 +2044,10 @@
             "secretOperation": {
                 "communicationShow": "Communication show",
                 "communicationRenew": "Communication renew",
+                "communicationClearFallback": "Communication clear fallback",
                 "userClear": "User clear",
                 "userShow": "User show",
+                "userShowFallback": "User show fallback",
                 "userShowPreviousLog": "User show log previous",
                 "userShowUpdatedLog": "User show log updated",
                 "userShowCommunicationLog": "User show communication log",
@@ -2271,7 +2289,8 @@
             "accessDenied": "Access denied",
             "deviceSecretExists": "Device secret already exists",
             "deviceSecretDoesNotExist": "Device secret does not exist",
-            "showVariablesDisabledUseAsVariable": "Device secret is not configured to be used as variables"
+            "showVariablesDisabledUseAsVariable": "Device secret is not configured to be used as variables",
+            "fallbackSecretValueDoesNotExist": "Fallback secret value does not exist"
         },
         "secretLog": {
             "accessDenied": "Access denied",
@@ -2302,6 +2321,7 @@
             "customDataDisabled": "Custom data is not enabled for this device type",
             "customDataMappingsAlreadyExist": "Custom data mappings already exist for this device type",
             "limitedEdit": "Limited edit disabled. Use full edit",
+            "disabled": "Device type is disabled",
             "delete": {
                 "usedByFirmwareHardwareFile": "Device type hardware is used by at least one firmware hardware file. Please remove it to delete",
                 "usedByDevice": "Device type is used by at least one device. Please remove it from device to delete",
@@ -2425,6 +2445,9 @@
             },
             "certificateCrlUrl": {
                 "crlUrlRequiredForUrl": "CRL URL is required when CRL type is set to URL"
+            },
+            "certificateCrlUrlTimeout": {
+                "crlUrlTimeoutRequiredForUrl": "CRL URL timeout is required when CRL type is set to URL"
             }
         },
         "configurationMicrosoftOidcRoleMapping": {
@@ -2514,7 +2537,8 @@
             "oneRoleRequired": "Choose at least one permissions group",
             "roleVpnEndpointDevicesRequiresRoleVpn": "VPN permissions are required to allow user to manage endpoint devices",
             "cannotDisableYourself": "Cannot disable your own account",
-            "cannotDemoteYourself": "Cannot demote your own account"
+            "cannotDemoteYourself": "Cannot demote your own account",
+            "cannotForcePasswordChangeOnYourself": "Cannot force password change on your own account"
         },
         "device": {
             "uniqueField": "This value already exists for device type selected in the device",
@@ -2557,8 +2581,8 @@
             "failedToDownload": "Downloading CRL has failed. Please check URL."
         },
         "deviceType": {
-            "credentialsSourceMissing": "Credentials source is required for choosen authentication method",
-            "deviceTypeSecretCredentialMissing": "Device secret is required for choosen credentials source",
+            "credentialsSourceMissing": "Credentials source is required for chosen authentication method",
+            "deviceTypeSecretCredentialMissing": "Device secret is required for chosen credentials source",
             "deviceTypeSecretCredentialInvalid": "Device secret is invalid",
             "deviceTypeCertificateTypeCredentialMissing": "Certificate type is required for X509 authentication",
             "deviceTypeCertificateTypeCredentialInvalid": "Certificate type is invalid",
@@ -2576,7 +2600,7 @@
             "routePrefixUsed": "Route prefix already used or created conflict. Please choose different value",
             "routePrefixReserved": "Route prefix is reserved. Please choose different value",
             "routePrefixStart": "Route prefix has to start with '/' or be empty",
-            "requiredField": "Field is required by choosen communication procedure. It has to be 'TRUE'",
+            "requiredField": "Field is required by chosen communication procedure. It has to be 'TRUE'",
             "propertyRequired": "Communication procedure requires this property to be set as 'Required in device communication and in WebUI'",
             "certificateTypeRequired": "Certificate type '{{ certificateType }}' is required",
             "certificateInvalidCertificateEntity": "Certificate type '{{ certificateType }}' cannot be used - invalid certificate entity",
@@ -2584,7 +2608,7 @@
             "certificateCategoryRequired": "Communication procedure requires valid certificate types",
             "certificateCategoryNotSupported": "Communication procedure does not support this certificate type",
             "propertyRequiredInCommunication": "Communication procedure requires this property to be set as 'Required in device communication' or 'Required in device communication and in WebUI'",
-            "unusedField": "Field is not used by choosen communication procedure. It has to be 'FALSE'",
+            "unusedField": "Field is not used by chosen communication procedure. It has to be 'FALSE'",
             "firmwareSchemaMissing": "Firmware schema is required when firmware is enabled.",
             "firmwareSchemaAnyCannotHaveUpdatePath": "Firmware schema 'Any schema' cannot be used when firmware is using update paths ('Required firmware' is selected).",
             "firmwareVersionNotMatchingSchema": "Firmware version '{{ version }}' does not match the selected firmware schema."
@@ -2928,7 +2952,10 @@
             "caRequestFailed": "PKI - '{{ certificateType }}' certificate - CA request has failed. Exception message: '{{ exceptionMessage }}'",
             "certificateRevocationSuccess": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate revocation for '{{ certificateSubject }}' has been successful",
             "certificateRevocationRequested": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate revocation was requested for '{{ certificateSubject }}'",
+            "fallbackCertificateRevocationSuccess": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' fallback certificate revocation for '{{ certificateSubject }}' has been successful. Fallback certificate serial number: '{{ fallbackCertificateSerialNumber }}'",
+            "fallbackCertificateRevocationRequested": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' fallback certificate revocation was requested for '{{ certificateSubject }}'. Fallback certificate serial number: '{{ fallbackCertificateSerialNumber }}'",
             "certificateRevocationFailedNoCertificate": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate revocation for '{{ certificateSubject }}' has failed. No certificate to revoke",
+            "certificateRevocationFailedNoFallbackCertificate": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate revocation for '{{ certificateSubject }}' has failed. No fallback certificate to revoke",
             "certificateRequestSuccess": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate request for '{{ certificateSubject }}' has been successful",
             "csrGenerationFailed": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate - CSR generation has failed",
             "pairCheckFailed": "{{ deviceName }} '{{ identifier }}' ({{ name }}) - SCEP - '{{ certificateType }}' certificate - private and public key pair check has failed",
@@ -3026,12 +3053,14 @@
             "communicationShow": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted during device communication by user '{{ userName }}'",
             "communicationRenew": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been renewed during device communication by user '{{ userName }}'",
             "communicationCreate": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been created during device communication by user '{{ userName }}'",
+            "communicationClearFallback": "Fallback secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been cleared during device communication by user '{{ userName }}'",
             "userShowPreviousLog": "Secret log previous value (ID='{{ secretLogId }}') of '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
             "userShowUpdatedLog": "Secret log updated value (ID='{{ secretLogId }}') of '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
             "userShowCommunicationLogContent": "Communication log content (ID='{{ logId }}') of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
             "userShowConfigLogContent": "Config log content (ID='{{ logId }}') of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
             "userShowDiagnoseLogContent": "Diagnose log content (ID='{{ logId }}') of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
             "userShow": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
+            "userShowFallback": "Fallback secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been decrypted by user '{{ userName }}'",
             "userCreate": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been created by user '{{ userName }}'",
             "userClear": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been cleared by user '{{ userName }}'",
             "userEdit": "Secret '{{ deviceTypeSecretName }}' of device {{ deviceName }} '{{ identifier }}' ({{ name }}) has been edited by user '{{ userName }}'"
@@ -3166,6 +3195,8 @@
                 "commandErrorRetriesExceeded": "Update firmware command execution failed due to 'error' status. Retry count exceeded. Current retry count is '{{ commandRetryCount }}'."
             },
             "processCommandNameUpdateConfig": {
+                "certificateFallbackValuesCleared": "Certificate fallback values have been cleared.",
+                "deviceSecretFallbackValuesCleared": "Device secrets fallback values have been cleared.",
                 "commandErrorRetry": "Update config command execution failed due to 'error' status. Update config command will be retried. Current retry count is '{{ commandRetryCount }}'.",
                 "commandErrorRetriesExceeded": "Update config command execution failed due to 'error' status. Retry count exceeded. Current retry count is '{{ commandRetryCount }}'."
             },

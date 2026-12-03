@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { OptionInterface } from "@arteneo/forge";
 import {
     RouterOutlined,
@@ -24,6 +23,7 @@ import {
     AdminPanelSettings,
     Devices,
 } from "@mui/icons-material";
+import React from "react";
 import Tile from "~app/components/Common/Tile";
 import SelectEndpointTiles from "~app/components/Page/SelectEndpointTiles";
 

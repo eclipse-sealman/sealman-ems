@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useDialog, resolveDialogPayload, ResolveDialogPayloadType } from "@arteneo/forge";
+import React from "react";
 import Pre from "~app/components/Common/Pre";
 
 interface DialogUrlContentProps {

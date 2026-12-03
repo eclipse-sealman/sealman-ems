@@ -46,6 +46,7 @@ class VariableValueNormalizerListener
             $variable->getVariableType(),
             $variable->getVariableValue()
         );
+
         $variable->setVariableValue($normalizedValue);
     }
 }

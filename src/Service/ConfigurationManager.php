@@ -37,7 +37,7 @@ class ConfigurationManager
     /**
      * @var ?Configuration
      */
-    protected $configuration = null;
+    protected $configuration;
 
     public function refreshConfiguration()
     {
@@ -48,6 +48,12 @@ class ConfigurationManager
     // Cache'ing function do not touch, make changes in getConfig or write get[key] or is[key] or has[key] function to manipulate data loading/processing e.g. getMinRsrp()
     public function getConfiguration()
     {
+        // Entity manager could be cleared since configuration has been cached. Detached configuration would be treated
+        // as a new entity on persist (INSERT) and its detached relations (i.e. updatedBy) would make flush fail.
+        if (null !== $this->configuration && !$this->entityManager->contains($this->configuration)) {
+            $this->configuration = null;
+        }
+
         if (null === $this->configuration) {
             $configuration = $this->entityManager->getRepository(Configuration::class)->findOneBy([]);
 
@@ -128,6 +134,9 @@ class ConfigurationManager
         return !$this->featureManager->isVpnAvailable();
     }
 
+    /**
+     * @phpstan-impure
+     */
     public function isVpnSecuritySuiteAvailable(): bool
     {
         return !$this->isVpnSecuritySuiteBlocked() && $this->getConfiguration()->getOpnsenseUrl() && $this->getConfiguration()->getOpnsenseTimeout() > 0;
@@ -151,11 +160,6 @@ class ConfigurationManager
     public function isConnectedToOpenVPN(): bool
     {
         return $this->getUser()->getVpnConnected();
-    }
-
-    public function getSessionTime(): int
-    {
-        return $this->sessionTimeToLive;
     }
 
     public function getRouterIdentifier(): ?RouterIdentifier

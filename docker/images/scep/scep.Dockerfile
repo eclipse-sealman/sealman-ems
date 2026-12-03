@@ -10,7 +10,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Keep the same base image in core docker
-FROM php:8.5.12-fpm-alpine3.24 AS scep
+FROM php:8.5.13-fpm-alpine@sha256:1712c76e2d29b8a3e966642fb120b02fa0c72616f8dc667b54ccd26e582d7856 AS scep
 
 RUN mkdir -p /var/www/application/bin
 COPY /docker/images/scep/assets/scep.c /var/www/application/bin/

@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     Optional,
     BatchFormMultiAlert,
@@ -18,11 +17,12 @@ import {
     useHandleCatch,
     AXIOS_CANCELLED_UNMOUNTED,
 } from "@arteneo/forge";
-import { useUser } from "~app/contexts/User";
-import { CertificateTypeInterface } from "~app/entities/Common/definitions";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import React from "react";
 import BatchUsersCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/BatchUsersCertificateAutomaticBehaviorCollection";
 import { changeSubmitValuesBatchCertificateAutomaticBehaviorCollection } from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
+import { useUser } from "~app/contexts/User";
+import { CertificateTypeInterface } from "~app/entities/Common/definitions";
 
 type BatchEnableProps = Optional<BatchFormMultiAlertProps, "dialogProps">;
 
@@ -91,7 +91,7 @@ const BatchEnable = (props: BatchEnableProps) => {
                                 url: "/user/enable/" + result.id,
                                 data: changeSubmitValuesBatchCertificateAutomaticBehaviorCollection(
                                     values,
-                                    result?.useableCertificates ?? []
+                                    result?.useableCertificates ?? [],
                                 ),
                             };
                         },

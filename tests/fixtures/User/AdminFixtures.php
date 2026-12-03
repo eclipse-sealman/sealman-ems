@@ -38,6 +38,7 @@ class AdminFixtures extends AbstractFixtureGroupAsClass
         $admin1->setUsername('admin-fixtures');
         $admin1->setRoleAdmin(true);
         $admin1->setEnabled(true);
+        $admin1->setForcePasswordChange(false);
         $admin1->setSalt(rtrim(str_replace('+', '.', base64_encode(random_bytes(32))), '='));
         $admin1->setPassword($this->hasher->hashPassword($admin1, $admin1->getUsername()));
         $manager->persist($admin1);
@@ -46,6 +47,7 @@ class AdminFixtures extends AbstractFixtureGroupAsClass
         $admin2->setUsername('admin2-fixtures');
         $admin2->setRoleAdmin(true);
         $admin2->setEnabled(true);
+        $admin2->setForcePasswordChange(false);
         $admin2->setSalt(rtrim(str_replace('+', '.', base64_encode(random_bytes(32))), '='));
         $admin2->setPassword($this->hasher->hashPassword($admin2, $admin2->getUsername()));
         $manager->persist($admin2);
@@ -54,6 +56,7 @@ class AdminFixtures extends AbstractFixtureGroupAsClass
         $adminCt->setUsername('admin-ct-fixtures');
         $adminCt->setRoleAdmin(true);
         $adminCt->setEnabled(false);
+        $adminCt->setForcePasswordChange(false);
         $adminCt->setSalt(rtrim(str_replace('+', '.', base64_encode(random_bytes(32))), '='));
         $adminCt->setPassword($this->hasher->hashPassword($adminCt, $adminCt->getUsername()));
         $manager->persist($adminCt);

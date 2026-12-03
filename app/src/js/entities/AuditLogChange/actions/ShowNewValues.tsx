@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { ButtonProps, ColumnActionInterface } from "@arteneo/forge";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ButtonProps, ColumnActionInterface } from "@arteneo/forge";
 import ResultDialogMonaco from "~app/components/Table/actions/ResultDialogMonaco";
 import { humanizeEncryptedValues } from "~app/entities/AuditLogChange/encrypted";
 
@@ -39,7 +39,7 @@ const ShowNewValues = ({ result, ...props }: ShowNewValuesProps) => {
                         humanizeEncryptedValues(
                             payload?.newValues ?? "N/A",
                             t("auditLog.encryptedValue.unchanged"),
-                            t("auditLog.encryptedValue.new")
+                            t("auditLog.encryptedValue.new"),
                         ),
                     language: "json",
                 }),

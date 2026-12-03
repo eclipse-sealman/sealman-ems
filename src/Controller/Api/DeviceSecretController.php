@@ -63,7 +63,7 @@ class DeviceSecretController extends AbstractApiController
     #[Api\ParameterPathId('ID of {{ subjectLower }} to use')]
     #[Api\Response200(description: 'Generated random secret value')]
     #[Api\Response404Id]
-    public function generateDeviceSecretAction(Request $request, int $id)
+    public function generateDeviceSecretAction(int $id)
     {
         $deviceSecret = $this->find($id, DeviceSecretDeny::EDIT);
 
@@ -76,7 +76,7 @@ class DeviceSecretController extends AbstractApiController
     #[Api\Parameter(name: 'deviceTypeSecretId', in: 'path', schema: new OA\Schema(type: 'integer'), description: 'ID of device type secret')]
     #[Api\Response200(description: 'Generated random secret value')]
     #[Api\Response404('Device or DeviceTypeSecret with specified ID was not found')]
-    public function generateDeviceTypeSecretAction(Request $request, int $deviceId, int $deviceTypeSecretId)
+    public function generateDeviceTypeSecretAction(int $deviceId, int $deviceTypeSecretId)
     {
         $deviceSecret = $this->getDeviceSecretByDeviceIdDeviceTypeSecretId($deviceId, $deviceTypeSecretId, DeviceSecretDeny::CREATE);
 
@@ -89,7 +89,7 @@ class DeviceSecretController extends AbstractApiController
     #[Api\Response200SubjectGroups]
     #[Api\Response404Id]
     #[Rest\View(serializerGroups: ['identification', 'deviceSecret:secret', 'variable:valueModel'])]
-    public function showAction(Request $request, int $id)
+    public function showAction(int $id)
     {
         $object = $this->find($id, DeviceSecretDeny::SHOW);
 
@@ -106,6 +106,29 @@ class DeviceSecretController extends AbstractApiController
         return $this->fillInEncodedVariables($object);
     }
 
+    #[Rest\Get('/{id}/fallback/show', requirements: ['id' => '\d+'])]
+    #[Api\Summary('Show {{ subjectLower }} fallback value by ID')]
+    #[Api\ParameterPathId('ID of {{ subjectLower }} to return')]
+    #[Api\Response200SubjectGroups]
+    #[Api\Response404Id]
+    #[Rest\View(serializerGroups: ['identification', 'deviceSecret:fallbackSecret', 'variable:valueModel'])]
+    public function showFallbackAction(int $id)
+    {
+        $object = $this->find($id, DeviceSecretDeny::SHOW_FALLBACK_SECRET_VALUE);
+
+        $this->modifyResponseObject($object);
+
+        $this->deviceSecretManager->createUserShowFallbackSecretLog($object);
+
+        $this->entityManager->flush();
+
+        // Decryption
+        $object->setDecryptedFallbackSecretValue($this->deviceSecretManager->getDecryptedFallbackSecretValue($object));
+
+        // Generating encoded device secret variables array
+        return $this->fillInEncodedVariables($object, $object->getDecryptedFallbackSecretValue());
+    }
+
     #[Rest\Get('/{deviceSecretId}/show/variables/{deviceId}', requirements: ['deviceSecretId' => '\d+', 'deviceId' => '\d+'])]
     #[Api\Summary('Show {{ subjectLower }} variables by device secret ID and device ID')]
     #[Api\Parameter(in: 'path', name: 'deviceSecretId', description: 'Device secret ID')]
@@ -113,7 +136,7 @@ class DeviceSecretController extends AbstractApiController
     #[Api\Response200SubjectGroups]
     #[Api\Response404Id]
     #[Rest\View(serializerGroups: ['identification', 'deviceSecret:secret', 'variable:valueModel'])]
-    public function showVariablesAction(Request $request, int $deviceSecretId, int $deviceId)
+    public function showVariablesAction(int $deviceSecretId, int $deviceId)
     {
         $object = new DeviceSecret();
         $object->setDevice($this->getRepository(Device::class)->find($deviceId));
@@ -135,13 +158,15 @@ class DeviceSecretController extends AbstractApiController
         return $this->fillInEncodedVariables($object);
     }
 
-    protected function fillInEncodedVariables(DeviceSecret $object)
+    protected function fillInEncodedVariables(DeviceSecret $object, ?string $secretValue = null)
     {
+        $secretValue ??= $object->getDecryptedSecretValue();
+
         // Generating encoded device secret variables array
         if ($object->getDeviceTypeSecret()->getUseAsVariable()) {
             $communicationProcedure = $this->deviceCommunicationFactory->getDeviceCommunicationByDevice($object->getDevice());
             if ($communicationProcedure) {
-                $variablesArray = $communicationProcedure->getDeviceSecretValueEncodedVariables($object, $object->getDecryptedSecretValue());
+                $variablesArray = $communicationProcedure->getDeviceSecretValueEncodedVariables($object, $secretValue);
                 $encodedVariablesCollection = new ArrayCollection();
 
                 foreach ($variablesArray as $key => $value) {
@@ -247,6 +272,12 @@ class DeviceSecretController extends AbstractApiController
 
         return $this->handleForm($this->getEditFormClass(), $request, function ($object, FormInterface $form) use ($objectPrevious) {
             $this->deviceSecretManager->encryptDeviceSecret($object);
+
+            if ($object->getDeviceTypeSecret()->getDeviceType()->getHasDeviceCommands()) {
+                $object->setFallbackSecretValue($objectPrevious->getSecretValue());
+                $object->setFallbackEnabled(true);
+            }
+
             $object->setRenewedAt(new \DateTime());
 
             $this->entityManager->persist($object);
@@ -274,8 +305,6 @@ class DeviceSecretController extends AbstractApiController
 
         $this->entityManager->remove($object);
         $this->entityManager->flush();
-
-        return;
     }
 
     #[Rest\Post('/{id}/list', requirements: ['id' => '\d+'])]

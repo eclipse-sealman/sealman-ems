@@ -36,6 +36,7 @@ class UserEditType extends AbstractType
         $builder->add('enabled');
         $builder->add('enabledExpireAt');
         $builder->add('disablePasswordExpire');
+        $builder->add('forcePasswordChange');
         $builder->add('totpEnabled');
         $builder->add('roleAdmin');
         $builder->add('roleSmartems');
@@ -71,7 +72,7 @@ class UserEditType extends AbstractType
                 // Forcefully set roleVpnEndpointDevices to false when roleVpn is false to avoid validation errors.
                 $user->setRoleVpnEndpointDevices(false);
             }
-        // Symfony\Component\Form\Extension\Validator\EventListener\ValidationListener is called with 0 priority. Our code needs to be called before it.
+            // Symfony\Component\Form\Extension\Validator\EventListener\ValidationListener is called with 0 priority. Our code needs to be called before it.
         }, 100);
     }
 

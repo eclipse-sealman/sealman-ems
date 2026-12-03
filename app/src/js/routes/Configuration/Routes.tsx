@@ -10,29 +10,29 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { Route, Routes as RouterRoutes } from "react-router-dom";
+import { Route, Routes as RouterRoutes } from "react-router";
+import TriggerError404 from "~app/components/TriggerError404";
+import CertificateType from "~app/routes/Configuration/CertificateType";
 import Dashboard from "~app/routes/Configuration/Dashboard";
+import DeviceType from "~app/routes/Configuration/DeviceType";
+import DeviceTypeCreate from "~app/routes/Configuration/DeviceTypeCreate";
+import DeviceTypeCreateSelectCommunicationProcedure from "~app/routes/Configuration/DeviceTypeCreateSelectCommunicationProcedure";
+import DeviceTypeCustomDataMapping from "~app/routes/Configuration/DeviceTypeCustomDataMapping";
+import DeviceTypeDetails from "~app/routes/Configuration/DeviceTypeDetails";
+import DeviceTypeEdit from "~app/routes/Configuration/DeviceTypeEdit";
+import DeviceTypeHardware from "~app/routes/Configuration/DeviceTypeHardware";
+import DeviceTypeHardwareCreate from "~app/routes/Configuration/DeviceTypeHardwareCreate";
+import DeviceTypeLimitedEdit from "~app/routes/Configuration/DeviceTypeLimitedEdit";
+import DeviceTypeSecret from "~app/routes/Configuration/DeviceTypeSecret";
+import DeviceTypeSecretCreate from "~app/routes/Configuration/DeviceTypeSecretCreate";
+import Documentation from "~app/routes/Configuration/Documentation";
 import General from "~app/routes/Configuration/General";
 import Logs from "~app/routes/Configuration/Logs";
 import Radius from "~app/routes/Configuration/Radius";
-import Totp from "~app/routes/Configuration/Totp";
 import Sso from "~app/routes/Configuration/Sso";
+import Totp from "~app/routes/Configuration/Totp";
 import Vpn from "~app/routes/Configuration/Vpn";
-import Documentation from "~app/routes/Configuration/Documentation";
-import DeviceType from "~app/routes/Configuration/DeviceType";
-import DeviceTypeCreateSelectCommunicationProcedure from "~app/routes/Configuration/DeviceTypeCreateSelectCommunicationProcedure";
-import DeviceTypeCreate from "~app/routes/Configuration/DeviceTypeCreate";
-import DeviceTypeEdit from "~app/routes/Configuration/DeviceTypeEdit";
-import DeviceTypeLimitedEdit from "~app/routes/Configuration/DeviceTypeLimitedEdit";
-import DeviceTypeDetails from "~app/routes/Configuration/DeviceTypeDetails";
-import TriggerError404 from "~app/components/TriggerError404";
 import RoleChecker from "~app/security/RoleChecker";
-import CertificateType from "~app/routes/Configuration/CertificateType";
-import DeviceTypeSecret from "~app/routes/Configuration/DeviceTypeSecret";
-import DeviceTypeSecretCreate from "~app/routes/Configuration/DeviceTypeSecretCreate";
-import DeviceTypeHardware from "~app/routes/Configuration/DeviceTypeHardware";
-import DeviceTypeHardwareCreate from "~app/routes/Configuration/DeviceTypeHardwareCreate";
-import DeviceTypeCustomDataMapping from "~app/routes/Configuration/DeviceTypeCustomDataMapping";
 
 const Routes = () => {
     return (

@@ -617,13 +617,11 @@ class ImportDeviceManager
             return;
         }
 
+        // Keep for readability
+        // @phpstan-ignore booleanAnd.rightAlwaysTrue
         if (!$value && $required) {
             $this->addLogError($row, $fieldName, 'field.required', ['fieldName' => $translatedFieldName]);
 
-            return;
-        }
-
-        if (!$value) {
             return;
         }
 

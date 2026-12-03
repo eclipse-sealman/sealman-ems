@@ -9,23 +9,23 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { PersonOutlined } from "@mui/icons-material";
 import { FormikValues } from "formik";
-import { useNavigate } from "react-router-dom";
-import getColumns from "~app/entities/User/columns";
-import getFilters from "~app/entities/User/filters";
-import getFields from "~app/entities/User/fields";
-import getChangePasswordFields from "~app/entities/User/changePasswordFields";
+import React from "react";
+import { useNavigate } from "react-router";
 import Builder from "~app/components/Crud/Builder";
+import { changeSubmitValuesCertificateAutomaticBehaviorCollection } from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
+import BatchButtonExpand from "~app/components/Table/toolbar/BatchButtonExpand";
+import BuilderToolbar from "~app/components/Table/toolbar/BuilderToolbar";
 import { useConfiguration } from "~app/contexts/Configuration";
 import { useUser } from "~app/contexts/User";
-import UserEditFieldset from "~app/fieldsets/UserEditFieldset";
-import { changeSubmitValuesCertificateAutomaticBehaviorCollection } from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
-import BuilderToolbar from "~app/components/Table/toolbar/BuilderToolbar";
-import BatchButtonExpand from "~app/components/Table/toolbar/BatchButtonExpand";
+import getChangePasswordFields from "~app/entities/User/changePasswordFields";
+import getColumns from "~app/entities/User/columns";
+import getFields from "~app/entities/User/fields";
+import getFilters from "~app/entities/User/filters";
 import BatchDisable from "~app/entities/User/toolbar/BatchDisable";
 import BatchEnable from "~app/entities/User/toolbar/BatchEnable";
+import UserEditFieldset from "~app/fieldsets/UserEditFieldset";
 
 const User = () => {
     const navigate = useNavigate();
@@ -70,10 +70,11 @@ const User = () => {
             "enabled",
             "enabledExpireAt",
             "certificateBehaviours",
+            "forcePasswordChange",
             "disablePasswordExpire",
             "totpEnabled",
         ],
-        skipNames
+        skipNames,
     );
 
     const changePasswordFields = getChangePasswordFields();
@@ -142,6 +143,7 @@ const User = () => {
                 },
                 changePasswordProps: {
                     fields: changePasswordFields,
+                    initialValues: { forcePasswordChange: true },
                 },
             }}
         />

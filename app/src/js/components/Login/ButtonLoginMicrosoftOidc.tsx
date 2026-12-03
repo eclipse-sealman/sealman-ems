@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button } from "@arteneo/forge";
 import { Box } from "@mui/material";
+import React from "react";
 import { useConfiguration } from "~app/contexts/Configuration";
 
 const ButtonLoginMicrosoftOidc = () => {

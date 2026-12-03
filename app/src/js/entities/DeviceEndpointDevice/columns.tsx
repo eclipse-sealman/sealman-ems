@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { CollectionRepresentationColumn, getColumns, TextColumn } from "@arteneo/forge";
-import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
+import React from "react";
 import ResultVpnOpenConnection from "~app/components/Table/actions/ResultVpnOpenConnection";
+import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import VirtualIpColumn from "~app/components/Table/columns/VirtualIpColumn";
 import VpnCloseOwnedConnection from "~app/entities/DeviceEndpointDevice/actions/VpnCloseOwnedConnection";
 

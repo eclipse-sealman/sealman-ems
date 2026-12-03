@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch } from "@arteneo/forge";
-import getColumns from "~app/entities/Firmware/firmwareUpdatePathColumns";
-import { FirmwareInterface } from "~app/entities/Firmware/definitions";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { Table, TableBody, TableCell, TableHead, TableRow, TableSortLabel } from "@mui/material";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import { FirmwareInterface } from "~app/entities/Firmware/definitions";
+import getColumns from "~app/entities/Firmware/firmwareUpdatePathColumns";
 
 interface TableFirmwareUpdatePathProps {
     firmwareId: number | string;

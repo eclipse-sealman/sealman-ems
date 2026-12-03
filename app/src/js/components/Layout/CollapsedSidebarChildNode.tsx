@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { MenuItem, ListItemButton, ListItemText } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { MenuItem, ListItemButton, ListItemText } from "@mui/material";
-import { Link, useLocation } from "react-router-dom";
-import { isLocationActive } from "~app/utilities/location";
+import { Link, useLocation } from "react-router";
 import { SidebarChildNodeProps } from "~app/components/Layout/SidebarChildNode";
+import { isLocationActive } from "~app/utilities/location";
 
 const CollapsedSidebarChildNode = ({ label, to, active }: SidebarChildNodeProps) => {
     const { t } = useTranslation();

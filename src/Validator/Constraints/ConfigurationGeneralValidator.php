@@ -24,6 +24,7 @@ use App\Service\Helper\ConfigurationManagerTrait;
 use Carve\ApiBundle\Service\Helper\EntityManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ConfigurationGeneralValidator extends ConstraintValidator
 {
@@ -32,6 +33,10 @@ class ConfigurationGeneralValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ConfigurationGeneral) {
+            throw new UnexpectedTypeException($constraint, ConfigurationGeneral::class);
+        }
+
         if (!$protocol->getConfigGeneratorPhp() && !$protocol->getConfigGeneratorTwig()) {
             $this->context->buildViolation($constraint->messageGeneratorAtLeastOne)->atPath('configGeneratorPhp')->addViolation();
             $this->context->buildViolation($constraint->messageGeneratorAtLeastOne)->atPath('configGeneratorTwig')->addViolation();

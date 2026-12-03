@@ -27,8 +27,35 @@ appVersionFile="$appVersionDir/application.version"
 archiveDir="$applicationDir/archive"
 console="$applicationDir/bin/console"
 php="php"
+dhparamFile="$filestorageDir/instance/predefined-dhparam/dhparam-predefined.pem"
+selfSignedCrtFile="$filestorageDir/instance/predefined-certificate/selfsigned.crt"
+selfSignedKeyFile="$filestorageDir/instance/predefined-certificate/selfsigned.key"
+opensslSelfSignedConfig="/etc/nginx/openssl-predefined-certificate.cnf"
+renewThresholdSeconds="172800" # 2 days in seconds
 
 phpConsole="$php $console"
+
+# $1 - Variable name
+# $2 - Deprecated variable name
+# Returns value of variable or deprecated variable if first one is empty
+function getVariableWithDeprecated {
+    if [[ -z "$1" ]]; then
+        echoError "(getVariableWithDeprecated) Missing variable name"
+        exit 1;
+    fi
+
+    if [[ -z "$2" ]]; then
+        echoError "(getVariableWithDeprecated) Missing deprecated variable name"
+        exit 1;
+    fi
+
+    localVariableValue=`printenv $1`
+    if [[ -z "$localVariableValue" ]]; then
+        localVariableValue=`printenv $2`
+    fi
+
+    echo "$localVariableValue"
+}
 
 # $1 - Text to echo as error (i.e. "Invalid parameter")
 function echoError {
@@ -272,47 +299,47 @@ function addCustomHttpHeaders {
 # Returns:
 # 0 - invalid certificate configuration
 # 1 - correct empty certificate configuration (fallback to application.crt and application.key)
-# 2 - correct certbot certificate configuration
+# 2 - correct acme client certificate configuration
 # 3 - correct file certificate configuration
 function verifySslCertificateVariables {
-    sslCertbotDomains=`printenv APPLICATION_SSL_CERTIFICATE_CERTBOT_DOMAINS`
-    sslCertbotEmail=`printenv APPLICATION_SSL_CERTIFICATE_CERTBOT_EMAIL`
+    sslAcmeClientDomains=$(getVariableWithDeprecated "APPLICATION_SSL_CERTIFICATE_ACME_CLIENT_DOMAINS" "APPLICATION_SSL_CERTIFICATE_CERTBOT_DOMAINS")
+    sslAcmeClientEmail=$(getVariableWithDeprecated "APPLICATION_SSL_CERTIFICATE_ACME_CLIENT_EMAIL" "APPLICATION_SSL_CERTIFICATE_CERTBOT_EMAIL")
     sslFileChain=`printenv APPLICATION_SSL_CERTIFICATE_FILE_CHAIN`
     sslFileKey=`printenv APPLICATION_SSL_CERTIFICATE_FILE_KEY`
 
-    if [[ -z "$sslCertbotDomains" ]] && [[ -z "$sslCertbotEmail" ]] && [[ -z "$sslFileChain" ]] && [[ -z "$sslFileKey" ]]; then
+    if [[ -z "$sslAcmeClientDomains" ]] && [[ -z "$sslAcmeClientEmail" ]] && [[ -z "$sslFileChain" ]] && [[ -z "$sslFileKey" ]]; then
         echoDebug "SSL certificate variables are empty"
         return 1
     fi
 
-    if [[ -n "$sslCertbotDomains" ]] && [[ -n "$sslCertbotEmail" ]] && [[ -z "$sslFileChain" ]] && [[ -z "$sslFileKey" ]]; then
-        echoDebug "SSL certificate variables are configured to use certbot"
-        echoDebug "Validating certbot domains"
+    if [[ -n "$sslAcmeClientDomains" ]] && [[ -n "$sslAcmeClientEmail" ]] && [[ -z "$sslFileChain" ]] && [[ -z "$sslFileKey" ]]; then
+        echoDebug "SSL certificate variables are configured to use acme client"
+        echoDebug "Validating acme client domains"
 
         regexFqdn="^([a-zA-Z0-9](([a-zA-Z0-9-]){0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$"
-        IFS=', ' read -r -a sslCertbotDomainsArray <<< "$sslCertbotDomains"
-        for sslCertbotDomain in "${sslCertbotDomainsArray[@]}"
+        IFS=', ' read -r -a sslAcmeClientDomainsArray <<< "$sslAcmeClientDomains"
+        for sslAcmeClientDomain in "${sslAcmeClientDomainsArray[@]}"
         do
-            if [[ "$sslCertbotDomain" =~ $regexFqdn ]]; then
-                echoDebug "Domain ${sslCertbotDomain} is valid"
+            if [[ "$sslAcmeClientDomain" =~ $regexFqdn ]]; then
+                echoDebug "Domain ${sslAcmeClientDomain} is valid"
             else
-                echoError "Domain ${sslCertbotDomain} is not valid"
+                echoError "Domain ${sslAcmeClientDomain} is not valid"
                 return 0
             fi
         done
 
         regexEmail="^[a-z0-9!#\$%&'*+/=?^_\`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_\`{|}~-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?\$"
-        if [[ "$sslCertbotEmail" =~ $regexEmail ]]; then
-            echoDebug "Email ${sslCertbotEmail} is valid"
+        if [[ "$sslAcmeClientEmail" =~ $regexEmail ]]; then
+            echoDebug "Email ${sslAcmeClientEmail} is valid"
         else
-            echoError "Email ${sslCertbotEmail} is not valid"
+            echoError "Email ${sslAcmeClientEmail} is not valid"
             return 0
         fi
 
         return 2
     fi
 
-    if [[ -z "$sslCertbotDomains" ]] && [[ -z "$sslCertbotEmail" ]] && [[ -n "$sslFileChain" ]] && [[ -n "$sslFileKey" ]]; then
+    if [[ -z "$sslAcmeClientDomains" ]] && [[ -z "$sslAcmeClientEmail" ]] && [[ -n "$sslFileChain" ]] && [[ -n "$sslFileKey" ]]; then
         echoDebug "SSL certificate variables are configured to use provided SSL certificates"
         echoDebug "Validating provided SSL certificates"
 
@@ -353,11 +380,11 @@ function removeSslCertificates {
     rm -f /etc/nginx/application.key
 }
 
-# Remove certbot domains file
-function removeSslCertbotDomainsFile {
-    echoDebug "Removing SSL /etc/letsencrypt/ssl_certbot_domains file"
+# Remove acme client domains file
+function removeSslAcmeClientDomainsFile {
+    echoDebug "Removing SSL /etc/letsencrypt/ssl_acme_client_domains file"
 
-    rm -f /etc/letsencrypt/ssl_certbot_domains
+    rm -f /etc/letsencrypt/ssl_acme_client_domains
 }
 
 # Install predefined SSL certificates
@@ -365,10 +392,10 @@ function installPredefinedSslCertificates {
     echoInfo "Using predefined SSL certificates"
 
     removeSslCertificates
-    removeSslCertbotDomainsFile
+    removeSslAcmeClientDomainsFile
 
-    cp /etc/nginx/predefined.key /etc/nginx/application.key
-    cp /etc/nginx/predefined.crt /etc/nginx/application.crt
+    ln -sf "$selfSignedKeyFile" /etc/nginx/application.key
+    ln -sf "$selfSignedCrtFile" /etc/nginx/application.crt
 }
 
 # Install provided SSL certificates
@@ -379,79 +406,104 @@ function installSslFileCertificates {
     echoInfo "Installing provided SSL certificates"
 
     removeSslCertificates
-    removeSslCertbotDomainsFile
+    removeSslAcmeClientDomainsFile
 
     cp "$filestorageDir/$sslFileChain" /etc/nginx/application.crt
     cp "$filestorageDir/$sslFileKey" /etc/nginx/application.key
 }
 
-# Set up certbot to obtain and renew SSL certificates
-function installCertbotCertificates {
-    sslCertbotDomains=`printenv APPLICATION_SSL_CERTIFICATE_CERTBOT_DOMAINS`
-    sslCertbotEmail=`printenv APPLICATION_SSL_CERTIFICATE_CERTBOT_EMAIL`
+# Set up acme client to obtain and renew SSL certificates
+function installAcmeClientCertificates {
+    sslAcmeClientDomains=$(getVariableWithDeprecated "APPLICATION_SSL_CERTIFICATE_ACME_CLIENT_DOMAINS" "APPLICATION_SSL_CERTIFICATE_CERTBOT_DOMAINS")
+    sslAcmeClientEmail=$(getVariableWithDeprecated "APPLICATION_SSL_CERTIFICATE_ACME_CLIENT_EMAIL" "APPLICATION_SSL_CERTIFICATE_CERTBOT_EMAIL")
 
-    echoInfo "Using certbot to obtain and renew SSL certificates"
+    echoInfo "Using acme client to obtain and renew SSL certificates"
 
     echoDebug "Starting nginx stump"
-    /usr/sbin/nginx -c /etc/nginx/nginx-certbot-stump.conf
+    /usr/sbin/nginx -c /etc/nginx/nginx-acme-client-stump.conf
 
     if [ ! -d "$filestorageDir/letsencrypt" ] ; then
         echoDebug "Creating $filestorageDir/letsencrypt folder"
         mkdir -p $filestorageDir/letsencrypt
     fi
 
-    # Letsencrypt should save data in filestorage volume
+    if [ -d "/etc/letsencrypt" ] ; then
+        echoDebug "Removing previously created /etc/letsencrypt folder"
+        rm -rf /etc/letsencrypt
+    fi
+
+    # Acme client should save data in filestorage volume
     ln -s $filestorageDir/letsencrypt /etc/letsencrypt
 
-    if [ -f "/etc/letsencrypt/ssl_certbot_domains" ] && [[ "$(cat /etc/letsencrypt/ssl_certbot_domains)" == "$sslCertbotDomains" ]] ; then
-        echoDebug "Certbot domains did not change since last run"
+    if [ -f "/etc/letsencrypt/ssl_acme_client_domains" ] && [[ "$(cat /etc/letsencrypt/ssl_acme_client_domains)" == "$sslAcmeClientDomains" ]] ; then
+        echoDebug "Acme client domains did not change since last run"
 
-        echoDebug "Running certbot renew script"
-        certbot renew --cert-name=application --webroot --webroot-path "$applicationDir/public" --post-hook "/usr/sbin/nginx -s reload"
-
+        echoDebug "Running acme client renew script"
+        acme.sh --renew-all --config-home /etc/letsencrypt/acme.sh --reloadcmd "/usr/sbin/nginx -s reload"
         removeSslCertificates
 
-        echoDebug "Linking SSL certificates obtained by certbot"
+        echoDebug "Linking SSL certificates obtained by acme client"
         ln -s /etc/letsencrypt/live/application/fullchain.pem /etc/nginx/application.crt
         ln -s /etc/letsencrypt/live/application/privkey.pem /etc/nginx/application.key
 
-        echoDebug "Adding certbot renew script to /crontab.conf"
-        echo "35 1 * * * certbot renew --cert-name=application --webroot --webroot-path $applicationDir/public --post-hook \"/usr/sbin/nginx -s reload\" >> /var/www/application/filestorage/logs/crontab/crontab.log 2>&1" >> /crontab.conf
+        echoDebug "Adding acme client renew script to /crontab.conf"
+        echo "35 1 * * * acme.sh --renew-all --config-home /etc/letsencrypt/acme.sh --reloadcmd \"/usr/sbin/nginx -s reload\" >> /var/www/application/filestorage/logs/crontab/crontab.log 2>&1" >> /crontab.conf
     else
-        echoDebug "Certbot domains did change since last run"
+        echoDebug "Acme client domains did change since last run"
 
-        removeSslCertbotDomainsFile
+        removeSslAcmeClientDomainsFile
         if [ -d "/etc/letsencrypt/live/application" ]; then
-            echoDebug "Removing previously generated certificates using certbot"
-            certbot delete -n --cert-name=application
+            echoDebug "Removing previously generated certificates using acme client"
+            rm -rf /etc/letsencrypt/live/application
         fi
 
-        echoDebug "Filling /etc/letsencrypt/ssl_certbot_domains file"
-        touch /etc/letsencrypt/ssl_certbot_domains
-        echo "$sslCertbotDomains" > /etc/letsencrypt/ssl_certbot_domains
+        if [ ! -d "$filestorageDir/letsencrypt/live/application" ] ; then
+            echoDebug "Creating $filestorageDir/letsencrypt/live/application folder"
+            mkdir -p $filestorageDir/letsencrypt/live/application
+        fi
 
-        echoDebug "Running certbot script to obtain SSL certificates"
-        # Build certbot domain parameters string
-        IFS=', ' read -r -a array <<< "$sslCertbotDomains"
-        sslCertbotDomainsParameter=""
-        for sslCertbotDomain in "${array[@]}"
+        if [ -d "/etc/letsencrypt/acme.sh" ]; then
+            echoDebug "Removing previously generated configuration using acme client"
+            rm -rf /etc/letsencrypt/acme.sh
+        fi
+
+        echoDebug "Filling /etc/letsencrypt/ssl_acme_client_domains file"
+        touch /etc/letsencrypt/ssl_acme_client_domains
+        echo "$sslAcmeClientDomains" > /etc/letsencrypt/ssl_acme_client_domains
+
+        echoDebug "Running acme client script to obtain SSL certificates"
+        # Build acme client domain parameters string
+        IFS=', ' read -r -a array <<< "$sslAcmeClientDomains"
+        sslAcmeClientDomainsParameter=""
+        for sslAcmeClientDomain in "${array[@]}"
         do
-            sslCertbotDomainsParameter="${sslCertbotDomainsParameter} -d ${sslCertbotDomain}"
+            sslAcmeClientDomainsParameter="${sslAcmeClientDomainsParameter} -d ${sslAcmeClientDomain}"
         done
 
-        certbot certonly --cert-name=application ${sslCertbotDomainsParameter} --webroot --webroot-path "$applicationDir/public" --email "$sslCertbotEmail" -n --rsa-key-size 4096 --agree-tos
+        acme.sh --issue \
+        ${sslAcmeClientDomainsParameter} \
+        --webroot "$applicationDir/public" \
+        --server https://acme-v02.api.letsencrypt.org/directory \
+        --email "$sslAcmeClientEmail" \
+        --keylength 4096 \
+        --config-home /etc/letsencrypt/acme.sh \
+        --cert-file /etc/letsencrypt/live/application/cert.pem \
+        --key-file /etc/letsencrypt/live/application/privkey.pem \
+        --ca-file /etc/letsencrypt/live/application/ca.pem \
+        --fullchain-file /etc/letsencrypt/live/application/fullchain.pem \
+        --reloadcmd "/usr/sbin/nginx -s reload"
 
         if [ -f "/etc/letsencrypt/live/application/fullchain.pem" -a -f "/etc/letsencrypt/live/application/privkey.pem" ]; then
             removeSslCertificates
 
-            echoDebug "Linking SSL certificates obtained by certbot"
+            echoDebug "Linking SSL certificates obtained by acme client"
             ln -s /etc/letsencrypt/live/application/fullchain.pem /etc/nginx/application.crt
             ln -s /etc/letsencrypt/live/application/privkey.pem /etc/nginx/application.key
 
-            echoDebug "Adding certbot renew script to /crontab.conf"
-            echo "35 1 * * * certbot renew --cert-name=application --webroot --webroot-path /var/www/application/public --post-hook \"/usr/sbin/nginx -s reload\" >> /var/www/application/filestorage/logs/crontab/crontab.log 2>&1" >> /crontab.conf
+            echoDebug "Adding acme client renew script to /crontab.conf"
+            echo "35 1 * * * acme.sh --renew-all --config-home /etc/letsencrypt/acme.sh --reloadcmd \"/usr/sbin/nginx -s reload\" >> /var/www/application/filestorage/logs/crontab/crontab.log 2>&1" >> /crontab.conf
         else
-            echoError "Certbot could not obtain certificates"
+            echoError "Acme client could not obtain certificates"
             installPredefinedSslCertificates
         fi
     fi
@@ -484,6 +536,42 @@ function ensureEmptyDatabase {
     echoDebug "Database is empty. Command app:maintenance:database-verify-empty exited with status $verifyResult."
 }
 
+###> Prepare Diffie-Hellman parameters file
+if [[ ! -f "$dhparamFile" ]] ; then
+    echoInfo "Copying predefined Diffie-Hellman parameters"
+    
+    if [ ! -d "$(dirname "$dhparamFile")" ] ; then
+        echoInfo "Creating $(dirname "$dhparamFile") folder"
+        mkdir -p "$(dirname "$dhparamFile")"
+    fi
+
+    cp /etc/nginx/dhparam-predefined.pem "$dhparamFile"
+fi
+ln -sf "$dhparamFile" /etc/nginx/dhparam.pem
+
+###> Prepare predefined SSL certificate
+if [[ ! -f "$selfSignedCrtFile" ]] || [[ ! -f "$selfSignedKeyFile" ]] ; then
+    echoInfo "Generating predefined self-signed SSL certificate"
+    
+    if [ ! -d "$(dirname "$selfSignedCrtFile")" ] ; then
+        echoInfo "Creating $(dirname "$selfSignedCrtFile") folder"
+        mkdir -p "$(dirname "$selfSignedCrtFile")"
+    fi
+
+    /entrypoint.d/generate-self-signed-certificate.sh "$selfSignedCrtFile" "$selfSignedKeyFile" "$opensslSelfSignedConfig"
+else
+    echoInfo "Predefined self-signed SSL certificate already exists"
+
+    if ! openssl x509 -checkend "$renewThresholdSeconds" -noout -in "$selfSignedCrtFile" > /dev/null 2>&1; then
+        echoInfo "Self-signed certificate $selfSignedCrtFile is expired or about to expire. Regenerating"
+        /entrypoint.d/generate-self-signed-certificate.sh "$selfSignedCrtFile" "$selfSignedKeyFile" "$opensslSelfSignedConfig"
+    fi
+fi
+
+###> Installing predefined SSL certificate for nginx stump
+ln -sf "$selfSignedCrtFile" /etc/nginx/predefined.crt
+ln -sf "$selfSignedKeyFile" /etc/nginx/predefined.key
+
 ###> Prepare SSL certificate
 verifySslCertificateVariables
 verifyResult=$?
@@ -498,7 +586,7 @@ if [[ $verifyResult -eq 1 ]] ; then
 fi
 
 if [[ $verifyResult -eq 2 ]] ; then
-    installCertbotCertificates
+    installAcmeClientCertificates
 fi
 
 if [[ $verifyResult -eq 3 ]] ; then
@@ -511,8 +599,7 @@ initializeFile "$envDevFile"
 initializeFile "$envTestFile"
 initializeFile "$envProdFile"
 fillEnvVariable "APPLICATION_SESSION_TIMEOUT" "SESSION_TIMEOUT"
-fillEnvVariable "APPLICATION_FEATURE_SCEP_ENABLED" "FEATURE_SCEP_ENABLED"
-fillEnvVariable "APPLICATION_FEATURE_VPN_ENABLED" "FEATURE_VPN_ENABLED"
+fillEnvVariable "APPLICATION_SSO_MICROSOFTOIDC_OAUTH_AUTHORITY" "SSO_MICROSOFTOIDC_OAUTH_AUTHORITY"
 fillEnvVariable "APPLICATION_UPPERCASE_FIRMWARE_VERSIONS" "UPPERCASE_FIRMWARE_VERSIONS"
 fillEnvVariable "APPLICATION_DATABASE_URL" "DATABASE_URL" "0"
 fillEnvVariable "APPLICATION_TRUSTED_PROXIES" "TRUSTED_PROXIES"
@@ -728,7 +815,6 @@ linkFolder "$filestorageDir/private/firmware" "$applicationDir/private/"
 linkFolder "$filestorageDir/private/firmwarehardwarefile" "$applicationDir/private/"
 mkdir -p $filestorageDir/logs/nginx
 mkdir -p $filestorageDir/logs/crontab
-mkdir -p $filestorageDir/logs/supervisor
 mkdir -p $filestorageDir/logs/php-fpm
 mkdir -p $filestorageDir/logs/php
 mkdir -p $filestorageDir/logs/symfony

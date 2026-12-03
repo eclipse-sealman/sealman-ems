@@ -22,12 +22,15 @@ use App\Deny\TemplateVersionDeny;
 use App\Entity\Device;
 use App\Entity\Template;
 use App\Entity\TemplateVersion;
+use App\Entity\TemplateVersionMasquerade;
+use App\Enum\MasqueradeType;
 use App\Enum\TemplateVersionType as TemplateVersionTypeEnum;
 use App\Form\TemplateVersionCreateType;
 use App\Form\TemplateVersionSelectType;
 use App\Form\TemplateVersionType;
 use App\Security\SecurityHelperTrait;
 use App\Service\Helper\AuditableManagerTrait;
+use App\Service\Helper\VpnManagerTrait;
 use App\Trait\ApiDuplicateTrait;
 use Carve\ApiBundle\Attribute\AddRoleBasedSerializerGroups;
 use Carve\ApiBundle\Attribute as Api;
@@ -66,6 +69,7 @@ class TemplateVersionController extends AbstractApiController
     use SecurityHelperTrait;
     use TemplateDenyHelperTrait;
     use AuditableManagerTrait;
+    use VpnManagerTrait;
 
     protected function modifyResponseObject(object $object): void
     {
@@ -111,13 +115,10 @@ class TemplateVersionController extends AbstractApiController
         $templateVersion->setDeviceType($template->getDeviceType());
 
         return $this->handleForm(TemplateVersionCreateType::class, $request, function ($object) {
-            if (!$this->isGranted('ROLE_ADMIN_VPN')) {
-                $object->setDeviceDescription(null);
-                $object->setVirtualSubnetCidr(null);
-                $object->setMasqueradeType(null);
-                $object->setMasquerades(new ArrayCollection());
-                $object->setEndpointDevices(new ArrayCollection());
+            if (!$this->isAllVpnDevicesGranted()) {
+                $this->fillVpnDefaults($object);
             }
+
             $this->entityManager->persist($object);
             $this->entityManager->flush();
 
@@ -357,16 +358,43 @@ class TemplateVersionController extends AbstractApiController
             $this->duplicateCollection($object, $duplicatedObject, 'masquerades');
             $this->duplicateCollection($object, $duplicatedObject, 'endpointDevices');
         } else {
-            $duplicatedObject->setDeviceDescription(null);
-            $duplicatedObject->setVirtualSubnetCidr(null);
-            $duplicatedObject->setMasqueradeType(null);
-            $duplicatedObject->setMasquerades(new ArrayCollection());
-            $duplicatedObject->setEndpointDevices(new ArrayCollection());
+            $this->fillVpnDefaults($duplicatedObject);
         }
 
         $this->entityManager->persist($duplicatedObject);
         $this->entityManager->flush();
 
         return $duplicatedObject;
+    }
+
+    /**
+     * Fill defaults for VPN fields that are not possible to fill by user due to limited access. Coupled with App\Form\TemplateVersionCreateType.
+     */
+    protected function fillVpnDefaults(TemplateVersion $templateVersion): void
+    {
+        $deviceType = $templateVersion->getDeviceType();
+        if (!$deviceType) {
+            throw new \Exception('Device type required to fill defaults');
+        }
+
+        $templateVersion->setDeviceDescription(null);
+        $templateVersion->setEndpointDevices(new ArrayCollection());
+        $templateVersion->setVirtualSubnetCidr($deviceType->getVirtualSubnetCidr());
+        $templateVersion->setMasqueradeType($deviceType->getMasqueradeType());
+        $templateVersion->setMasquerades(new ArrayCollection());
+
+        if (MasqueradeType::ADVANCED === $templateVersion->getMasqueradeType()) {
+            $masquerade1 = new TemplateVersionMasquerade();
+            $masquerade1->setSubnet($this->vpnManager->getDevicesVpnNetwork());
+
+            $masquerade2 = new TemplateVersionMasquerade();
+            $masquerade2->setSubnet($this->vpnManager->getTechniciansVpnNetwork());
+
+            $templateVersion->addMasquerade($masquerade1);
+            $templateVersion->addMasquerade($masquerade2);
+
+            $this->entityManager->persist($masquerade1);
+            $this->entityManager->persist($masquerade2);
+        }
     }
 }

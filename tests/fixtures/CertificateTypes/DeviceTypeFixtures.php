@@ -13,6 +13,8 @@
 
 declare(strict_types=1);
 
+// @php-cs-fixer-ignore fully_qualified_strict_types Aliased TestFixtures namespace kept for readability
+
 namespace Tests\DataFixtures\CertificateTypes;
 
 use App\DataFixtures\AbstractFixtureGroupAsClass;

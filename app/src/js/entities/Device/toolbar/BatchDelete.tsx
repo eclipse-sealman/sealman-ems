@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, BatchAlertConfirmMulti, BatchAlertConfirmMultiProps } from "@arteneo/forge";
+import React from "react";
 
 type BatchDeleteProps = Optional<BatchAlertConfirmMultiProps, "dialogProps">;
 

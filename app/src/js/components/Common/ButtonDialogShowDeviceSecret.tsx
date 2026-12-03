@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, ButtonProps } from "@arteneo/forge";
 import { VisibilityOutlined } from "@mui/icons-material";
+import React from "react";
 import DialogShowDeviceSecret, { DialogShowDeviceSecretProps } from "~app/components/Dialog/DialogShowDeviceSecret";
 
 interface ButtonDialogShowDeviceSecretProps extends ButtonProps {

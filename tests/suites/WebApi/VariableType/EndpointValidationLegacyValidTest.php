@@ -29,10 +29,11 @@ use App\Enum\VariableType;
 use Carve\ApiBundle\Helper\Arr;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 
 /**
- * Tests backwards compatibility of endpoints by not passing variable type in payment (should default to string type).
+ * Tests backwards compatibility of endpoints by not passing variable type in payload (should default to string type).
  *
  * Tests following endpoints:
  * - Device create and update
@@ -51,6 +52,7 @@ class EndpointValidationLegacyValidTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

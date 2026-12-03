@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Checkbox, getFields } from "@arteneo/forge";
+import React from "react";
 
 const fields = {
     maintenanceEnableConfirmation: <Checkbox {...{ required: true }} />,

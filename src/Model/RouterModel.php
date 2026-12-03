@@ -62,6 +62,12 @@ class RouterModel
     private ?string $Firmware = null;
 
     /**
+     * Module version.
+     */
+    #[Assert\Length(max: 255)]
+    private ?string $module_version = null;
+
+    /**
      * Device supervisor agent package version.
      */
     #[Assert\NotBlank(groups: ['deviceSupervisorAgent'])]
@@ -340,5 +346,15 @@ class RouterModel
     public function setConfig(?string $config)
     {
         $this->config = $config;
+    }
+
+    public function getModuleVersion(): ?string
+    {
+        return $this->module_version;
+    }
+
+    public function setModuleVersion(?string $module_version)
+    {
+        $this->module_version = $module_version;
     }
 }

@@ -17,6 +17,7 @@ namespace App\Service;
 
 use App\Entity\Certificate;
 use App\Entity\CertificateType;
+use App\Entity\Device;
 use App\Model\CertificateUploadFilesModel;
 use App\Model\CertificateUploadPkcs12Model;
 use App\Service\Helper\EncryptionManagerTrait;
@@ -265,7 +266,7 @@ class CertificateManager
             $certificate = $this->encryptionManager->decrypt($certificateObject->getCertificateCa());
         }
 
-        return $certificate;
+        return false === $certificate ? null : $certificate;
     }
 
     public function getCertificate(Certificate $certificateObject): ?string
@@ -276,7 +277,22 @@ class CertificateManager
             $certificate = $this->encryptionManager->decrypt($certificateObject->getCertificate());
         }
 
-        return $certificate;
+        return false === $certificate ? null : $certificate;
+    }
+
+    public function getCertificateFallback(Certificate $certificateObject): ?string
+    {
+        if (!$certificateObject->getFallbackEnabled()) {
+            return null;
+        }
+
+        if (!$certificateObject->getFallbackCertificate()) {
+            return null;
+        }
+
+        $certificate = $this->encryptionManager->decrypt($certificateObject->getFallbackCertificate());
+
+        return false === $certificate ? null : $certificate;
     }
 
     public function getPrivateKey(Certificate $certificateObject): ?string
@@ -287,7 +303,7 @@ class CertificateManager
             $privateKey = $this->encryptionManager->decrypt($certificateObject->getPrivateKey());
         }
 
-        return $privateKey;
+        return false === $privateKey ? null : $privateKey;
     }
 
     public function getPkcsPrivateKeyPassword(Certificate $certificateObject): ?string
@@ -298,7 +314,7 @@ class CertificateManager
             $pkcsPrivateKeyPassword = $this->encryptionManager->decrypt($certificateObject->getPkcsPrivateKeyPassword());
         }
 
-        return $pkcsPrivateKeyPassword;
+        return false === $pkcsPrivateKeyPassword ? null : $pkcsPrivateKeyPassword;
     }
 
     public function getPkcs12(Certificate $certificateObject): ?string
@@ -320,5 +336,68 @@ class CertificateManager
         }
 
         return $pkcs12;
+    }
+
+    public function clearFallbackCertificates(Device $device): bool
+    {
+        $fallbackCleared = false;
+
+        foreach ($device->getCertificates() as $certificate) {
+            // Clear the fallback certificate for this certificate object
+            // If any certificate had its fallback cleared, $fallbackCleared will be true
+            $fallbackCleared = $this->clearFallbackCertificate($certificate) || $fallbackCleared;
+        }
+
+        return $fallbackCleared;
+    }
+
+    protected function clearFallbackCertificate(Certificate $certificateObject): bool
+    {
+        if (null === $certificateObject->getFallbackCertificate()) {
+            return false;
+        }
+
+        if (!$certificateObject->getFallbackEnabled()) {
+            return false;
+        }
+
+        if ($certificateObject->getFallbackCertificateGenerated()) {
+            // No need to dispatch an event for fallback certificate revocation
+            $this->pkiProvidersManager->revokeFallbackCertificate($certificateObject);
+        }
+
+        $certificateObject->setFallbackCertificate(null);
+        $certificateObject->setFallbackPrivateKey(null);
+        $certificateObject->setFallbackCertificateCa(null);
+        $certificateObject->setFallbackCertificateGenerated(false);
+        $certificateObject->setFallbackEnabled(false);
+        $this->entityManager->persist($certificateObject);
+
+        return true;
+    }
+
+    public function moveCertificateToFallback(Certificate $certificateObject): void
+    {
+        // Revoking fallback certificate if it exists
+        // This might happen when certificatesAutoRenewDaysBefore is too high.
+        $this->clearFallbackCertificate($certificateObject);
+        // Storing all parts of the certificate as fallback - even if private key and CA are not strictly required for fallback.
+        // If we ever need to show or use the fallback certificate with private key and CA alongside the main certificate, all parts are already stored.
+        $certificateObject->setFallbackCertificate($certificateObject->getCertificate());
+        $certificateObject->setFallbackPrivateKey($certificateObject->getPrivateKey());
+        $certificateObject->setFallbackCertificateCa($certificateObject->getCertificateCa());
+        $certificateObject->setFallbackCertificateGenerated($certificateObject->getCertificateGenerated());
+        $certificateObject->setFallbackEnabled(true);
+
+        $certificateObject->setCertificateSubject(null);
+        $certificateObject->setCertificateCaSubject(null);
+        $certificateObject->setCertificate(null);
+        $certificateObject->setCertificateCa(null);
+        $certificateObject->setPrivateKey(null);
+        $certificateObject->setPkcsPrivateKeyPassword(null);
+        $certificateObject->setCertificateValidTo(null);
+        $certificateObject->setCertificateGenerated(false);
+
+        $this->entityManager->persist($certificateObject);
     }
 }

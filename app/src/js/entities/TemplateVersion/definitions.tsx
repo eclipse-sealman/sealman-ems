@@ -13,6 +13,7 @@ import EntityInterface from "~app/definitions/EntityInterface";
 import EntityVariableInterface from "~app/definitions/EntityVariableInterface";
 import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
 import { MasqueradeTypeType } from "~app/enums/MasqueradeType";
+import { TemplateVersionTypeType } from "~app/enums/TemplateVersionType";
 
 interface TemplateVersionMasqueradeInterface extends EntityInterface {
     subnet: string;
@@ -28,6 +29,7 @@ interface TemplateVersionEndpointDeviceInterface extends EntityInterface {
 
 interface TemplateVersionInterface extends EntityInterface {
     name: string;
+    type: TemplateVersionTypeType;
     description?: string;
     deviceDescription?: string;
     virtualSubnetCidr?: number;

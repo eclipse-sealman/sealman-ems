@@ -40,6 +40,7 @@ class ConfigEditReinstallFlagTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             TestFixtures\Feature\BatchUpdate\ConfigEditReinstallFlagFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

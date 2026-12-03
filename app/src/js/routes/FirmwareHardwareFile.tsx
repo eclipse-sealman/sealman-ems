@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { MemoryOutlined } from "@mui/icons-material";
+import React from "react";
+import { useParams } from "react-router";
+import Builder from "~app/components/Crud/Builder";
+import { useUser } from "~app/contexts/User";
+import { FirmwareInterface } from "~app/entities/Firmware/definitions";
+import { getFeatureName } from "~app/entities/Firmware/utilities";
 import getColumns from "~app/entities/FirmwareHardwareFile/columns";
 import composeGetFilters from "~app/entities/FirmwareHardwareFile/filters";
-import Builder from "~app/components/Crud/Builder";
-import { useParams } from "react-router-dom";
-import { FirmwareInterface } from "~app/entities/Firmware/definitions";
 import useEndpoint from "~app/hooks/useEndpoint";
-import { getFeatureName } from "~app/entities/Firmware/utilities";
-import { useUser } from "~app/contexts/User";
 
 const FirmwareHardwareFile = () => {
     const { isAccessGranted } = useUser();

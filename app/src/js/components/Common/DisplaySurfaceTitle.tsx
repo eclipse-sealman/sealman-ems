@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box, Chip, ChipProps, Typography } from "@mui/material";
 import { TranslateVariablesInterface } from "@arteneo/forge";
+import { Box, Chip, ChipProps, Typography } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface DisplaySurfaceTitleProps {

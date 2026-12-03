@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, BooleanColumnProps } from "@arteneo/forge";
+import React from "react";
 import { CertificateCategoryProps } from "~app/definitions/CertificateTypeDefinitions";
 import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
 

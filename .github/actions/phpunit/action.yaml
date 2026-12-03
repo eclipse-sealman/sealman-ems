@@ -13,10 +13,17 @@ runs:
     using: "composite"
     steps:
         - name: Run tests for group "${{ inputs.group }}"
-          shell: bash
+          shell: sh
           run: |
-              echo "APPLICATION_VERSION=${{ inputs.version }}" >> docker/deployments/test/.env
-              docker compose -f docker/deployments/test/compose.yaml up -d
-              docker/deployments/test/wait-until-ready.sh
-              docker compose -f docker/deployments/test/compose.yaml exec application php vendor/bin/phpunit --group "${{ inputs.group }}"
-              docker compose -f docker/deployments/test/compose.yaml down
+              sh run.sh test upd ${{ inputs.version }}
+              sh run.sh test ready ${{ inputs.version }}
+              # Disable crontab to avoid errors caused by scripts running in the background
+              # Observed with "app:device:connection-aggregation" command which causes deadlocks when DAMA is clearing database between tests
+              # while running Tests\Suites\Feature\CertificateTypes\CertificateInConfig
+              sh run.sh test exec ${{ inputs.version }} "crontab -r"
+              sh run.sh test exec ${{ inputs.version }} "php vendor/bin/phpunit --group ${{ inputs.group }}"
+        - name: Clear after tests for group "${{ inputs.group }}"
+          shell: sh
+          if: always()
+          run: |
+              sh run.sh test clear ${{ inputs.version }}

@@ -274,6 +274,74 @@ class PkiProvidersManager
         }
     }
 
+    public function revokeFallbackCertificate(Certificate $certificate): void
+    {
+        // This method should be refactored with revokeCertificate to handle both main and fallback certificates consistently, and separate reponsibilities to increase testability and maintainability.
+        if ($this->configurationManager->isScepBlocked()) {
+            throw new LogsException($this->vpnLogManager->createLogError('log.pkiProviders.invalidLicense', certificate: $certificate));
+        }
+        if (!$certificate->getFallbackEnabled() || !$certificate->getFallbackCertificate() || !$certificate->getFallbackCertificateGenerated()) {
+            throw new LogsException($this->vpnLogManager->createLogError('log.pkiProviders.certificateRevocationFailedNoFallbackCertificate', certificate: $certificate));
+        }
+
+        $provider = $this->getPkiProvider($certificate);
+
+        try {
+            $certificateData = openssl_x509_parse($this->encryptionManager->decrypt($certificate->getFallbackCertificate()));
+            if (!isset($certificateData['serialNumber'])) {
+                throw new ProviderException($provider->addLogError('log.pkiProviders.certificateInvalid'));
+            }
+
+            $serialNumber = $certificateData['serialNumber'];
+            $certificateSubject = $certificate->getCertificateSubject();
+
+            $provider->addLogInfo(
+                'log.pkiProviders.fallbackCertificateRevocationRequested',
+                [
+                    'certificateSubject' => $certificateSubject,
+                    'fallbackCertificateSerialNumber' => $serialNumber,
+                ]
+            );
+
+            $provider->revokeCertificate($serialNumber);
+
+            $certificate->setFallbackCertificate(null);
+            $certificate->setFallbackCertificateCa(null);
+            $certificate->setFallbackPrivateKey(null);
+            $certificate->setFallbackCertificateGenerated(false);
+            $certificate->setFallbackEnabled(false);
+
+            $this->entityManager->persist($certificate);
+
+            $this->entityManager->flush();
+
+            $this->vpnLogManager->createLogs($provider->getLogs(), certificate: $certificate);
+
+            $this->vpnLogManager->createLogInfo(
+                'log.pkiProviders.fallbackCertificateRevocationSuccess',
+                [
+                    'certificateSubject' => $certificateSubject,
+                    'fallbackCertificateSerialNumber' => $serialNumber,
+                ],
+                certificate: $certificate
+            );
+
+            $provider->clearLogs();
+
+            $crlResponse = $provider->getCrl();
+
+            $this->vpnLogManager->createLogs($provider->getLogs(), certificate: $certificate);
+
+            // todo make sure exceptions from vpnProvider are handled correctly (assuming logInfo from crl - just for good code)
+            $this->vpnManager->processCrlUpdate($certificate, $crlResponse);
+        } catch (ProviderException $providerException) {
+            // log request failed
+            $this->vpnLogManager->createLogs($provider->getLogs(), certificate: $certificate);
+
+            throw new LogsException($providerException);
+        }
+    }
+
     public function getCrlByUrl(PkiType $pkiType, string $url, int $scepTimeout, bool $verifyServerSslCertificate): string
     {
         switch ($pkiType) {
@@ -310,7 +378,7 @@ class PkiProvidersManager
 
         // SCEP Server allows common name to be maximum of 53 characters
         $certificateSubject = substr(Urlizer::urlize($prefix.'-'.$name), 0, 53);
-        $rowCount = $this->getRepository(Certificate::class)->count(['certificateSubject' => $certificateSubject]);
+        $rowCount = $this->getCertificateSubjectCount($certificate, $certificateSubject);
 
         $suffix = 1;
         $baseCertificateSubject = $certificateSubject;
@@ -319,11 +387,27 @@ class PkiProvidersManager
             $suffixString = '-'.$suffix;
             $certificateSubject = substr_replace($baseCertificateSubject, $suffixString, -strlen($suffixString));
 
-            $rowCount = $this->getRepository(Certificate::class)->count(['certificateSubject' => $certificateSubject]);
+            $rowCount = $this->getCertificateSubjectCount($certificate, $certificateSubject);
             ++$suffix;
         }
 
         return $certificateSubject;
+    }
+
+    protected function getCertificateSubjectCount(Certificate $certificate, string $certificateSubject): int
+    {
+        $queryBuilder = $this->getRepository(Certificate::class)->createQueryBuilder('c');
+        $queryBuilder->select('COUNT(c.id)');
+        $queryBuilder->where('c.certificateSubject = :certificateSubject');
+        $queryBuilder->setParameter('certificateSubject', $certificateSubject);
+
+        if (null !== $certificate->getId()) {
+            $queryBuilder->andWhere('c.id != :certificateId');
+            $queryBuilder->setParameter('certificateId', $certificate->getId());
+        }
+
+        return (int) $queryBuilder->getQuery()
+            ->getSingleScalarResult();
     }
 
     protected function getHashAlgorithm(Certificate $certificate): PkiHashAlgorithm

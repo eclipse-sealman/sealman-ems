@@ -25,10 +25,10 @@ class DoctrineSslExtension extends Extension implements PrependExtensionInterfac
 {
     // Cannot use symfony env variable (SymfonyDirTrait), because env variables are not resolved yet
     protected string $filestorageDir = '';
-    protected null|string $mysqlSslCa = null;
+    protected ?string $mysqlSslCa = null;
     protected bool $mysqlServerValidation = false;
-    protected null|string $mysqlSslKey = null;
-    protected null|string $mysqlSslCert = null;
+    protected ?string $mysqlSslKey = null;
+    protected ?string $mysqlSslCert = null;
 
     public function processBindVariables(ContainerBuilder $container)
     {
@@ -88,9 +88,7 @@ class DoctrineSslExtension extends Extension implements PrependExtensionInterfac
             $container->setParameter('mysqlSslKey', $this->filestorageDir.$this->mysqlSslKey);
         }
 
-        if (count($options) > 0) {
-            $container->prependExtensionConfig('doctrine', ['dbal' => ['options' => $options]]);
-        }
+        $container->prependExtensionConfig('doctrine', ['dbal' => ['options' => $options]]);
     }
 
     protected function getValidatedBooleanValue(mixed $value, bool $default = false): bool

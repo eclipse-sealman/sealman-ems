@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, EnumColumn, getColumns, TextColumn } from "@arteneo/forge";
-import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
-import { authenticationMethod, communicationProcedure } from "~app/entities/DeviceType/enums";
-import ResultLimitedEdit from "~app/components/Table/actions/ResultLimitedEdit";
+import React from "react";
 import ResultDetails from "~app/components/Table/actions/ResultDetails";
-import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
-import ResultEdit from "~app/components/Table/actions/ResultEdit";
 import ResultDeviceTypeDisable from "~app/components/Table/actions/ResultDeviceTypeDisable";
 import ResultDeviceTypeEnable from "~app/components/Table/actions/ResultDeviceTypeEnable";
-import RedirectDeviceTypeSecrets from "~app/entities/DeviceType/actions/RedirectDeviceTypeSecrets";
-import RedirectDeviceTypeHardwares from "~app/entities/DeviceType/actions/RedirectDeviceTypeHardwares";
+import ResultEdit from "~app/components/Table/actions/ResultEdit";
+import ResultLimitedEdit from "~app/components/Table/actions/ResultLimitedEdit";
+import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
+import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
 import RedirectDeviceTypeCustomDataMappings from "~app/entities/DeviceType/actions/RedirectDeviceTypeCustomDataMappings";
+import RedirectDeviceTypeHardwares from "~app/entities/DeviceType/actions/RedirectDeviceTypeHardwares";
+import RedirectDeviceTypeSecrets from "~app/entities/DeviceType/actions/RedirectDeviceTypeSecrets";
+import { authenticationMethod, communicationProcedure } from "~app/entities/DeviceType/enums";
 
 const columns = {
     name: <DeviceTypeColumn {...{ path: "." }} />,

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { LockOutlined } from "@mui/icons-material";
-import getFields from "~app/fields/ChangePasswordFields";
+import React from "react";
 import Change from "~app/components/Crud/Change";
 import { useUser } from "~app/contexts/User";
+import getFields from "~app/fields/ChangePasswordFields";
 
 const AuthenticatedChangePassword = () => {
     const { navigateHomepage } = useUser();

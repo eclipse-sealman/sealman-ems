@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
 import { ResultInterface, ColumnActionPathInterface } from "@arteneo/forge";
+import { getIn } from "formik";
+import React from "react";
 import ButtonDialogUrl, { ButtonDialogUrlProps } from "~app/components/Common/ButtonDialogUrl";
 
 type InternalResultDialogUrlProps = Omit<ButtonDialogUrlProps, "dialogProps"> & ColumnActionPathInterface;

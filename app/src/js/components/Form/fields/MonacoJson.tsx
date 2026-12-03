@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import Monaco, { MonacoProps } from "~app/components/Form/fields/Monaco";
+import Monaco, { type MonacoProps } from "~app/components/Form/fields/Monaco";
 
 /**
  * Remember to include MonacoWebpackPlugin json language in your webpack configuration.

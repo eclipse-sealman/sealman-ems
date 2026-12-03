@@ -37,57 +37,100 @@ jobs:
                   password: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Image "core" - update version and build
-              uses: ./.github/actions/image-build
+              uses: ./.github/actions/image-build-dev
               if: steps.changes.outputs.core == 'true'
               with:
                   name: "core"
-                  version: "${GITHUB_SHA}"
+
+            - name: Image "core" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.core == 'false'
+              with:
+                  name: "core"
+                  version: "dev"
 
             - name: Image "composer" - update version and build
-              uses: ./.github/actions/image-build
+              uses: ./.github/actions/image-build-dev
               if: steps.changes.outputs.composer == 'true'
               with:
                   name: "composer"
-                  version: "${GITHUB_SHA}"
+
+            - name: Image "composer" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.composer == 'false'
+              with:
+                  name: "composer"
+                  version: "dev"
 
             - name: Image "scep" - update version and build
-              uses: ./.github/actions/image-build
+              uses: ./.github/actions/image-build-dev
               if: steps.changes.outputs.scep == 'true'
               with:
                   name: "scep"
-                  version: "${GITHUB_SHA}"
+
+            - name: Image "scep" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.scep == 'false'
+              with:
+                  name: "scep"
+                  version: "dev"
 
             - name: Image "backend" - update version and build
-              uses: ./.github/actions/image-build
+              uses: ./.github/actions/image-build-dev
               if: steps.changes.outputs.backend == 'true'
               with:
                   name: "backend"
-                  version: "${GITHUB_SHA}"
+
+            - name: Image "backend" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.backend == 'false'
+              with:
+                  name: "backend"
+                  version: "dev"
 
             - name: Image "frontend" - update version and build
-              uses: ./.github/actions/image-build
+              uses: ./.github/actions/image-build-dev
               if: steps.changes.outputs.frontend == 'true'
               with:
                   name: "frontend"
-                  version: "${GITHUB_SHA}"
+
+            - name: Image "frontend" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.frontend == 'false'
+              with:
+                  name: "frontend"
+                  version: "dev"
 
             - name: Image "app" - update version and build
-              uses: ./.github/actions/image-build
+              uses: ./.github/actions/image-build-dev
               if: steps.changes.outputs.app == 'true'
               with:
                   name: "app"
-                  version: "${GITHUB_SHA}"
+
+            - name: Image "app" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.app == 'false'
+              with:
+                  name: "app"
+                  version: "dev"
+
+            - name: Image "release" - update version and build
+              uses: ./.github/actions/image-build-dev
+              with:
+                  name: "release"
 
             - name: Image "test" - update version and build
-              uses: ./.github/actions/image-build
-              if: steps.changes.outputs.app == 'true'
+              uses: ./.github/actions/image-build-dev
               with:
                   name: "test"
-                  version: "${GITHUB_SHA}"
+
+            - name: Run PHP code quality
+              uses: ./.github/actions/phpcodequality
+              with:
+                  version: "dev"
 
             - name: PHPUnit smoke tests
               uses: ./.github/actions/phpunit
-              if: steps.changes.outputs.app == 'true'
               with:
-                  version: "${GITHUB_SHA}"
+                  version: "dev"
                   group: "smoke"

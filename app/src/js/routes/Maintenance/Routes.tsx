@@ -10,17 +10,17 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { Route, Routes as RouterRoutes } from "react-router-dom";
+import { Route, Routes as RouterRoutes } from "react-router";
+import TriggerError404 from "~app/components/TriggerError404";
+import BackupCreate from "~app/routes/Maintenance/BackupCreate";
+import BackupForUpdateCreate from "~app/routes/Maintenance/BackupForUpdateCreate";
+import BackupUpload from "~app/routes/Maintenance/BackupUpload";
 import Dashboard from "~app/routes/Maintenance/Dashboard";
 import Jobs from "~app/routes/Maintenance/Jobs";
 import Logs from "~app/routes/Maintenance/Logs";
-import MaintenanceSchedule from "~app/routes/Maintenance/MaintenanceSchedule";
-import BackupUpload from "~app/routes/Maintenance/BackupUpload";
-import BackupCreate from "~app/routes/Maintenance/BackupCreate";
-import RestoreCreate from "~app/routes/Maintenance/RestoreCreate";
-import BackupForUpdateCreate from "~app/routes/Maintenance/BackupForUpdateCreate";
 import MaintenanceMode from "~app/routes/Maintenance/MaintenanceMode";
-import TriggerError404 from "~app/components/TriggerError404";
+import MaintenanceSchedule from "~app/routes/Maintenance/MaintenanceSchedule";
+import RestoreCreate from "~app/routes/Maintenance/RestoreCreate";
 
 const Routes = () => {
     return (

@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Box, CircularProgress } from "@mui/material";
-import { DeviceInterface } from "~app/entities/Device/definitions";
+import React from "react";
 import DisplayVariables from "~app/components/Display/DisplayVariables";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 import useEndpoint from "~app/hooks/useEndpoint";
 
 interface CustomDataVariableValuesInterface {
@@ -30,7 +30,7 @@ interface DeviceCustomDataVariablesDisplayProps {
 
 const DeviceCustomDataVariablesDisplay = ({ device }: DeviceCustomDataVariablesDisplayProps) => {
     const { object: variableValues, loading } = useEndpoint<CustomDataVariableValuesInterface>(
-        "/device/" + device.id + "/custom/data/variables"
+        "/device/" + device.id + "/custom/data/variables",
     );
 
     if (loading) {

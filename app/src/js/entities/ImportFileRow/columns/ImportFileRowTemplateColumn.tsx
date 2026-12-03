@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import { useImportFile } from "~app/contexts/ImportFile";
-import FormColumn, { FormColumnProps } from "~app/components/Table/columns/FormColumn";
+import React from "react";
 import SelectGroupedByDeviceType from "~app/components/Form/fields/SelectGroupedByDeviceType";
+import FormColumn, { FormColumnProps } from "~app/components/Table/columns/FormColumn";
+import { useImportFile } from "~app/contexts/ImportFile";
 
 type ImportFileRowTemplateColumnProps = Optional<FormColumnProps, "formProps">;
 

@@ -9,10 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import _ from "lodash";
-import React from "react";
-import { editor } from "monaco-editor/esm/vs/editor/editor.api";
-import { MonacoDiffEditor, MonacoDiffEditorProps } from "react-monaco-editor";
+import { pick } from "lodash";
+import { MonacoDiffEditor, MonacoDiffEditorProps } from "~app/components/Common/MonacoDiffEditor";
 
 interface DialogDiffValuesContentDiffProps {
     oldValues: string;
@@ -26,45 +24,8 @@ const DialogDiffValuesContentDiff = ({
     onlyChanges = false,
 }: DialogDiffValuesContentDiffProps) => {
     const monacoEditorProps: MonacoDiffEditorProps = {
-        theme: "vs-light",
-        editorDidMount: (editor) => {
-            const originalEditor = editor.getOriginalEditor();
-            // Sadly it does not formatDocument when readOnly is true in the first place
-            // Also timeout seems to be needed, otherwise it does not work
-            // No other hook is available at time of writing
-            setTimeout(() => {
-                // Not sure what is the issue here. TS is not happy, need casting to any
-                // eslint-disable-next-line
-                (originalEditor as any)
-                    .getAction("editor.action.formatDocument")
-                    .run()
-                    .then(() => originalEditor.updateOptions({ readOnly: true }));
-            }, 100);
-        },
         options: {
-            wordWrap: "on",
-            readOnly: false,
-            automaticLayout: true,
-            snippetSuggestions: "none",
-            codeLens: false,
-            contextmenu: false,
-            formatOnPaste: true,
-            inlayHints: {
-                enabled: "off",
-            },
-            inlineSuggest: {
-                enabled: false,
-            },
-            lightbulb: {
-                enabled: editor.ShowLightbulbIconMode.Off,
-            },
-            parameterHints: {
-                enabled: false,
-            },
-            quickSuggestions: false,
-            minimap: {
-                enabled: false,
-            },
+            readOnly: true,
         },
         language: "json",
     };
@@ -98,11 +59,11 @@ const DialogDiffValuesContentDiff = ({
             return oldObject?.[key] !== newObject?.[key];
         });
 
-        monacoEditorProps.original = getFormattedJson(_.pick(oldObject, ...keepKeys));
-        monacoEditorProps.value = getFormattedJson(_.pick(newObject, ...keepKeys));
+        monacoEditorProps.original = getFormattedJson(pick(oldObject, ...keepKeys));
+        monacoEditorProps.modified = getFormattedJson(pick(newObject, ...keepKeys));
     } else {
         monacoEditorProps.original = getFormattedJson(oldObject);
-        monacoEditorProps.value = getFormattedJson(newObject);
+        monacoEditorProps.modified = getFormattedJson(newObject);
     }
 
     return <MonacoDiffEditor {...monacoEditorProps} />;

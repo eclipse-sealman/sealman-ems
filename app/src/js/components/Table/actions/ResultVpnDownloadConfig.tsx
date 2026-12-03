@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ColumnActionInterface } from "@arteneo/forge";
-import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
+import React from "react";
 import ButtonVpnDownloadConfig, { ButtonVpnDownloadConfigProps } from "~app/components/Common/ButtonVpnDownloadConfig";
+import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
 
 type ResultVpnDownloadConfigProps = Omit<ButtonVpnDownloadConfigProps, "endpoint"> &
     EntityButtonInterface &

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
-import LogLevelColumn from "~app/components/Table/columns/LogLevelColumn";
 import ImportFileRowLogColumnNameColumn from "~app/components/Table/columns/ImportFileRowLogColumnNameColumn";
+import LogLevelColumn from "~app/components/Table/columns/LogLevelColumn";
 
 const columns = {
     columnName: <ImportFileRowLogColumnNameColumn />,

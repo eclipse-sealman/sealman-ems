@@ -74,7 +74,7 @@ export const collectionShowOnTrue = (fieldName: string) => ({
         values: FormikValues,
         touched: FormikTouched<FormikValues>,
         errors: FormikErrors<FormikValues>,
-        name: string
+        name: string,
     ) => {
         const prefix = name.substring(0, name.lastIndexOf(".") < 0 ? 0 : name.lastIndexOf(".") + 1);
         const value = getIn(values, prefix + fieldName, []);
@@ -87,7 +87,7 @@ export const collectionShowAndRequireOnTrue = (fieldName: string) => ({
         values: FormikValues,
         touched: FormikTouched<FormikValues>,
         errors: FormikErrors<FormikValues>,
-        name: string
+        name: string,
     ) => {
         const prefix = name.substring(0, name.lastIndexOf(".") < 0 ? 0 : name.lastIndexOf(".") + 1);
         const value = getIn(values, prefix + fieldName, []);
@@ -97,7 +97,7 @@ export const collectionShowAndRequireOnTrue = (fieldName: string) => ({
         values: FormikValues,
         touched: FormikTouched<FormikValues>,
         errors: FormikErrors<FormikValues>,
-        name: string
+        name: string,
     ) => {
         const prefix = name.substring(0, name.lastIndexOf(".") < 0 ? 0 : name.lastIndexOf(".") + 1);
         const value = getIn(values, prefix + fieldName, []);

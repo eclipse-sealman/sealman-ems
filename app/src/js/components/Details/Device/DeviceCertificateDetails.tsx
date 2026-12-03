@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { DeviceInterface } from "~app/entities/Device/definitions";
-import CertificateDetails from "~app/components/Common/CertificateDetails";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch } from "@arteneo/forge";
-import axios from "axios";
-import { Box } from "@mui/system";
 import { Alert, CircularProgress } from "@mui/material";
+import { Box } from "@mui/system";
+import axios from "axios";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import CertificateDetails from "~app/components/Common/CertificateDetails";
 import Surface from "~app/components/Common/Surface";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface DeviceCertificateDetailsProps {
     device: DeviceInterface;

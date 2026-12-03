@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EnumColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import DeviceTypesListColumn from "~app/components/Table/columns/DeviceTypesListColumn";
-import { crlType } from "~app/entities/DeviceMTlsAuthentication/enums";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
+import DeviceTypesListColumn from "~app/components/Table/columns/DeviceTypesListColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import { crlType } from "~app/entities/DeviceMTlsAuthentication/enums";
 
 const columns = {
     name: <TextColumn />,

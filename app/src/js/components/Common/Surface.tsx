@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Box, Divider, Paper } from "@mui/material";
+import React from "react";
 import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
 
 interface SurfaceProps extends SurfaceTitleProps {

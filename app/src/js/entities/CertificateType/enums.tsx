@@ -28,7 +28,7 @@ type CertificateBehaviorType = "none" | "onDemand" | "auto" | "specific";
 
 const certificateBehavior = new Enum(
     ["none", "onDemand", "auto", "specific"],
-    "enum.configuration.certificateBehavior."
+    "enum.configuration.certificateBehavior.",
 );
 export { certificateBehavior, CertificateBehaviorType };
 
@@ -36,7 +36,7 @@ type CertificateCategoryType = "custom" | "deviceVpn" | "technicianVpn" | "dps" 
 
 const certificateCategory = new Enum(
     ["custom", "deviceVpn", "technicianVpn", "dps", "edgeCa"],
-    "enum.common.certificateCategory."
+    "enum.common.certificateCategory.",
 );
 export { CertificateCategoryType, certificateCategory };
 

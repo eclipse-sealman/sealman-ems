@@ -18,6 +18,7 @@ namespace App\Validator\Constraints;
 use App\Service\Helper\DeviceCommunicationFactoryTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class DeviceTypeCertificateTypeValidator extends ConstraintValidator
 {
@@ -29,6 +30,10 @@ class DeviceTypeCertificateTypeValidator extends ConstraintValidator
     // changing hasCertificateType value - make sure it is always true on DT edit form
     public function validate($deviceTypeCertificateType, Constraint $constraint): void
     {
+        if (!$constraint instanceof DeviceTypeCertificateType) {
+            throw new UnexpectedTypeException($constraint, DeviceTypeCertificateType::class);
+        }
+
         $communicationProcedure = $this->deviceCommunicationFactory->getDeviceCommunicationByDeviceType($deviceTypeCertificateType->getDeviceType());
         if ($communicationProcedure) {
             // Validate if certificate categories requirements according to communication procedure

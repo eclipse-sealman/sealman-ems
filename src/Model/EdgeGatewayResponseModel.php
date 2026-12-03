@@ -29,7 +29,7 @@ class EdgeGatewayResponseModel extends ResponseModel
      * Config content.
      */
     #[Groups(['edgeGateway:configuration'])]
-    private null|string|SerializableJson $config = null;
+    private string|SerializableJson|null $config = null;
 
     /**
      * Command name.
@@ -65,12 +65,12 @@ class EdgeGatewayResponseModel extends ResponseModel
         $this->serialNumber = $serialNumber;
     }
 
-    public function getConfig(): null|string|SerializableJson
+    public function getConfig(): string|SerializableJson|null
     {
         return $this->config;
     }
 
-    public function setConfig(null|string|SerializableJson $config)
+    public function setConfig(string|SerializableJson|null $config)
     {
         $this->config = $config;
     }

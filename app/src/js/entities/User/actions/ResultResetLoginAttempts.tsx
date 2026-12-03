@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { ResultButtonDialogAlertConfirm, ResultButtonDialogAlertConfirmProps, Optional } from "@arteneo/forge";
+import { AppBlockingOutlined } from "@mui/icons-material";
 import { getIn } from "formik";
 import _ from "lodash";
-import { AppBlockingOutlined } from "@mui/icons-material";
-import { ResultButtonDialogAlertConfirm, ResultButtonDialogAlertConfirmProps, Optional } from "@arteneo/forge";
+import React from "react";
 
 type ResultResetLoginAttemptsProps = Optional<ResultButtonDialogAlertConfirmProps, "dialogProps">;
 

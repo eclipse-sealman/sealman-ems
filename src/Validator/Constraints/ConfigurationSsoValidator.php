@@ -21,6 +21,7 @@ use App\Service\Helper\ConfigurationManagerTrait;
 use App\Service\UploadManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ConfigurationSsoValidator extends ConstraintValidator
 {
@@ -28,6 +29,10 @@ class ConfigurationSsoValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ConfigurationSso) {
+            throw new UnexpectedTypeException($constraint, ConfigurationSso::class);
+        }
+
         switch ($protocol->getSingleSignOn()) {
             case SingleSignOn::MICROSOFT_OIDC:
                 $this->validateMicrosoftOidc($protocol, $constraint);
@@ -39,7 +44,7 @@ class ConfigurationSsoValidator extends ConstraintValidator
         }
     }
 
-    public function validateMicrosoftOidc($protocol, Constraint $constraint)
+    public function validateMicrosoftOidc($protocol, ConfigurationSso $constraint)
     {
         if (!$protocol->getMicrosoftOidcAppId()) {
             $this->context->buildViolation($constraint->messageRequired)->atPath('microsoftOidcAppId')->addViolation();

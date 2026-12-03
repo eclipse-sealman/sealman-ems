@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface, IconButton } from "@arteneo/forge";
-import { getIn } from "formik";
-import { Box } from "@mui/material";
-import CopyToClipBoard from "react-copy-to-clipboard";
+import { type ColumnPathInterface, IconButton } from "@arteneo/forge";
 import { ContentCopyOutlined } from "@mui/icons-material";
+import { Box } from "@mui/material";
+import { getIn } from "formik";
+import React from "react";
+import CopyToClipBoard from "react-copy-to-clipboard";
 
 interface TextSqueezedCopyColumnProps extends ColumnPathInterface {
     maxWidth?: number;

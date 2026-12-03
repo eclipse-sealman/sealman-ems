@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { LoginOutlined } from "@mui/icons-material";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
 import getColumns from "~app/entities/DeviceFailedLoginAttempt/columns";
 import getFilters from "~app/entities/DeviceFailedLoginAttempt/filters";
-import Builder from "~app/components/Crud/Builder";
 
 const DeviceFailedLoginAttempt = () => {
     const columns = getColumns();

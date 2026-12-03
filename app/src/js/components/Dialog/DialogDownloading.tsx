@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useTranslation } from "react-i18next";
+import { Button, ButtonProps, TranslateVariablesInterface, Optional } from "@arteneo/forge";
+import { CloseOutlined } from "@mui/icons-material";
 import {
     Alert,
     Box,
@@ -21,8 +21,8 @@ import {
     DialogProps,
     DialogTitle,
 } from "@mui/material";
-import { CloseOutlined } from "@mui/icons-material";
-import { Button, ButtonProps, TranslateVariablesInterface, Optional } from "@arteneo/forge";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface DialogDownloadingProps {
     open: boolean;
@@ -66,7 +66,7 @@ const DialogDownloading = ({
 
     if (children !== undefined && label !== undefined) {
         throw new Error(
-            "DialogDownloading component: It is not possible to use children and label prop at the same time"
+            "DialogDownloading component: It is not possible to use children and label prop at the same time",
         );
     }
 

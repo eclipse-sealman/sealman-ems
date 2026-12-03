@@ -19,11 +19,16 @@ use App\Entity\DeviceMasquerade;
 use App\Entity\TemplateVersionMasquerade;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class MasqueradeValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof Masquerade) {
+            throw new UnexpectedTypeException($constraint, Masquerade::class);
+        }
+
         if ($protocol instanceof TemplateVersionMasquerade) {
             $origin = $protocol->getTemplateVersion();
         } elseif ($protocol instanceof DeviceMasquerade) {

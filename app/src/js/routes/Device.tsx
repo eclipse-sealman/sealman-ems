@@ -9,22 +9,22 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { RouterOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/Device/columns";
-import getFilters from "~app/entities/Device/filters";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
 import DeviceDetails from "~app/components/Details/Device/DeviceDetails";
-import BuilderToolbar from "~app/components/Table/toolbar/BuilderToolbar";
 import BatchButtonExpand from "~app/components/Table/toolbar/BatchButtonExpand";
-import BatchDisable from "~app/entities/Device/toolbar/BatchDisable";
-import BatchEnable from "~app/entities/Device/toolbar/BatchEnable";
-import BatchDelete from "~app/entities/Device/toolbar/BatchDelete";
-import BatchVariableAdd from "~app/entities/Device/toolbar/BatchVariableAdd";
-import BatchVariableDelete from "~app/entities/Device/toolbar/BatchVariableDelete";
-import BatchTemplateApply from "~app/entities/Device/toolbar/BatchTemplateApply";
+import BuilderToolbar from "~app/components/Table/toolbar/BuilderToolbar";
+import { useUser } from "~app/contexts/User";
+import getColumns from "~app/entities/Device/columns";
+import getFilters from "~app/entities/Device/filters";
 import BatchAccessTagsAdd from "~app/entities/Device/toolbar/BatchAccessTagsAdd";
 import BatchAccessTagsDelete from "~app/entities/Device/toolbar/BatchAccessTagsDelete";
+import BatchDelete from "~app/entities/Device/toolbar/BatchDelete";
+import BatchDisable from "~app/entities/Device/toolbar/BatchDisable";
+import BatchEnable from "~app/entities/Device/toolbar/BatchEnable";
+import BatchLabelsAdd from "~app/entities/Device/toolbar/BatchLabelsAdd";
+import BatchLabelsDelete from "~app/entities/Device/toolbar/BatchLabelsDelete";
 import BatchReinstallConfig1 from "~app/entities/Device/toolbar/BatchReinstallConfig1";
 import BatchReinstallConfig2 from "~app/entities/Device/toolbar/BatchReinstallConfig2";
 import BatchReinstallConfig3 from "~app/entities/Device/toolbar/BatchReinstallConfig3";
@@ -33,9 +33,9 @@ import BatchReinstallFirmware2 from "~app/entities/Device/toolbar/BatchReinstall
 import BatchReinstallFirmware3 from "~app/entities/Device/toolbar/BatchReinstallFirmware3";
 import BatchRequestConfigData from "~app/entities/Device/toolbar/BatchRequestConfigData";
 import BatchRequestDiagnoseData from "~app/entities/Device/toolbar/BatchRequestDiagnoseData";
-import BatchLabelsAdd from "~app/entities/Device/toolbar/BatchLabelsAdd";
-import BatchLabelsDelete from "~app/entities/Device/toolbar/BatchLabelsDelete";
-import { useUser } from "~app/contexts/User";
+import BatchTemplateApply from "~app/entities/Device/toolbar/BatchTemplateApply";
+import BatchVariableAdd from "~app/entities/Device/toolbar/BatchVariableAdd";
+import BatchVariableDelete from "~app/entities/Device/toolbar/BatchVariableDelete";
 
 const Device = () => {
     const { isAccessGranted } = useUser();
@@ -154,10 +154,8 @@ const Device = () => {
                         "deviceType",
                         "identifier",
                         "enabled",
-                        ...(isAccessGranted({ adminScep: true }) && !isAccessGranted({ adminVpn: true })
-                            ? ["hasCertificate"]
-                            : []),
-                        ...(isAccessGranted({ adminVpn: true, vpn: true }) ? ["vpnConnected", "hasCertificate"] : []),
+                        ...(isAccessGranted({ adminVpn: true, vpn: true }) ? ["vpnConnected"] : []),
+                        ...(isAccessGranted({ adminScep: true, adminVpn: true }) ? ["hasCertificate"] : []),
                         "actions",
                     ],
                     deleteProps: {

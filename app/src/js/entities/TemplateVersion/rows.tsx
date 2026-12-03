@@ -9,21 +9,21 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EnumColumn, CollectionRepresentationColumn, TextColumn } from "@arteneo/forge";
-import { getRows } from "~app/utilities/common";
+import React from "react";
 import { DisplayRowsInterface } from "~app/components/Display/Display";
-import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
-import { cidr } from "~app/enums/Cidr";
-import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
 import { DisplayRowTitleProps } from "~app/components/Display/DisplayRowTitle";
-import CreatedAtByLineColumn from "~app/components/Table/columns/CreatedAtByLineColumn";
-import UpdatedAtByLineColumn from "~app/components/Table/columns/UpdatedAtByLineColumn";
-import MasqueradeTypeColumn from "~app/components/Table/columns/MasqueradeTypeColumn";
-import VariablesColumn from "~app/components/Table/columns/VariablesColumn";
-import EndpointDevicesColumn from "~app/components/Table/columns/EndpointDevicesColumn";
 import ConfigShowEditColumn from "~app/components/Table/columns/ConfigShowEditColumn";
+import CreatedAtByLineColumn from "~app/components/Table/columns/CreatedAtByLineColumn";
+import EndpointDevicesColumn from "~app/components/Table/columns/EndpointDevicesColumn";
+import MasqueradeTypeColumn from "~app/components/Table/columns/MasqueradeTypeColumn";
+import UpdatedAtByLineColumn from "~app/components/Table/columns/UpdatedAtByLineColumn";
+import VariablesColumn from "~app/components/Table/columns/VariablesColumn";
+import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
 import FirmwareNameColumn from "~app/entities/Firmware/columns/FirmwareNameColumn";
+import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
+import { cidr } from "~app/enums/Cidr";
+import { getRows } from "~app/utilities/common";
 
 const composeGetTitleProps = (templateVersion: TemplateVersionInterface) => {
     return (rowKey: string): DisplayRowTitleProps => {

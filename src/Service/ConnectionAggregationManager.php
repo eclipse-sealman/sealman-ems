@@ -23,7 +23,6 @@ use App\Entity\DeviceConnectionAggregation;
 use App\Entity\DeviceType;
 use App\Enum\AuditLogChangeType;
 use App\Service\Helper\EntityManagerTrait;
-use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\QueryBuilder;
 
 class ConnectionAggregationManager
@@ -129,7 +128,7 @@ class ConnectionAggregationManager
             return;
         }
 
-        //$oldStates might contain values from all devices of given deviceType if used in console command
+        // $oldStates might contain values from all devices of given deviceType if used in console command
         $oldStates = $this->getDeviceConnectionStates($deviceType, $device);
 
         $this->entityManager->flush(); // This flush is added to make sure that DQL statements will have current data in DB
@@ -206,7 +205,7 @@ class ConnectionAggregationManager
 
         $updateQuery->getQuery()->getSingleScalarResult();
 
-        //$newStates might contain values from all devices of given deviceType if used in console command
+        // $newStates might contain values from all devices of given deviceType if used in console command
         $newStates = $this->getDeviceConnectionStates($deviceType, $device);
         $deviceIds = array_keys($oldStates);
         $stateDifferences = [];

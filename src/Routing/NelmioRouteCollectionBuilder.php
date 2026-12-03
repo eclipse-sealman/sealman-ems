@@ -74,7 +74,7 @@ final class NelmioRouteCollectionBuilder
 
         switch ($this->area) {
             case 'admin':
-                return $this->mathAreasAdmin($areas);
+                return $this->matchAreasAdmin($areas);
             case 'smartems':
                 return $this->mathAreasSmartems($areas);
             case 'vpnsecuritysuite':
@@ -86,7 +86,7 @@ final class NelmioRouteCollectionBuilder
         return false;
     }
 
-    private function mathAreasAdmin(array $areas): bool
+    private function matchAreasAdmin(array $areas): bool
     {
         if (in_array('admin:scep', $areas) && $this->featureManager->isScepAvailable()) {
             return true;

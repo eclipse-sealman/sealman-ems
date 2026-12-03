@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
+import React from "react";
 import Table, { TableProps } from "~app/components/Table/components/Table";
 import getColumns from "~app/entities/ImportFileRowLog/columns";
 

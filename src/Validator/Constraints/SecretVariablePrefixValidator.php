@@ -22,6 +22,7 @@ use App\Service\Helper\DeviceCommunicationFactoryTrait;
 use App\Service\Helper\EntityManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class SecretVariablePrefixValidator extends ConstraintValidator
 {
@@ -30,6 +31,10 @@ class SecretVariablePrefixValidator extends ConstraintValidator
 
     public function validate($deviceTypeSecret, Constraint $constraint): void
     {
+        if (!$constraint instanceof SecretVariablePrefix) {
+            throw new UnexpectedTypeException($constraint, SecretVariablePrefix::class);
+        }
+
         if (!$deviceTypeSecret) {
             return;
         }

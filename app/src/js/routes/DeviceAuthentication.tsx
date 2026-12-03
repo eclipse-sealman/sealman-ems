@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { KeyOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/DeviceAuthentication/columns";
-import getFilters from "~app/entities/DeviceAuthentication/filters";
-import getFields from "~app/entities/DeviceAuthentication/fields";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
+import getColumns from "~app/entities/DeviceAuthentication/columns";
+import getFields from "~app/entities/DeviceAuthentication/fields";
+import getFilters from "~app/entities/DeviceAuthentication/filters";
 
 const DeviceAuthentication = () => {
     const columns = getColumns();

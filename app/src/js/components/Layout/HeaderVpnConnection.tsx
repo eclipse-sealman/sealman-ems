@@ -9,9 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { ResultInterface, ErrorInterface } from "@arteneo/forge";
+import { Box } from "@mui/system";
+import { useUtils } from "@mui/x-date-pickers/internals";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { format } from "date-fns";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import HeaderVpnConnectionDisplay from "~app/components/Layout/HeaderVpnConnectionDisplay";
+import HeaderVpnConnectionError from "~app/components/Layout/HeaderVpnConnectionError";
+import { UserInterface } from "~app/entities/User/definitions";
 import {
     applyAuthenticationInterceptor,
     getAccessToken,
@@ -19,12 +26,6 @@ import {
     getTokenExpTimestamp,
     TOKEN_EXPIRE_FUDGE,
 } from "~app/utilities/authentication";
-import { UserInterface } from "~app/entities/User/definitions";
-import HeaderVpnConnectionDisplay from "~app/components/Layout/HeaderVpnConnectionDisplay";
-import { Box } from "@mui/system";
-import { useUtils } from "@mui/x-date-pickers/internals";
-import { format } from "date-fns";
-import { ResultInterface, ErrorInterface } from "@arteneo/forge";
 
 interface ConnectionInterface {
     id?: number;
@@ -47,19 +48,31 @@ const HeaderVpnConnection = () => {
     const [refreshCounter, setRefreshCounter] = React.useState<undefined | number>(1);
     const [status, setStatus] = React.useState<undefined | ConnectionStatusInterface>(undefined);
     const [errors, setErrors] = React.useState<undefined | ErrorInterface[]>(undefined);
+    const [pending, setPending] = React.useState(false);
+    const [errorCount, setErrorCount] = React.useState(0);
+
+    const errorRefreshDelays = [5_000, 10_000, 15_000, 30_000, 60_000];
+    const maxRetries = errorRefreshDelays.length;
 
     React.useEffect(() => {
-        // Delay refreshing connection status to avoid paralell requests from other parts of UI
+        // Delay refreshing connection status to avoid parallel requests from other parts of UI
         // 1000 ms is arbitrary value
         const delayTimeoutId = setTimeout(() => {
-            refreshConnectionStatus();
-        }, 1000);
+            if (pending) {
+                // Avoid refreshing when request is pending
+                return;
+            }
 
+            refreshConnectionStatus();
+        }, 1_000);
+
+        const errorRefreshDelayKey = Math.min(errorCount, errorRefreshDelays.length - 1);
+        const retryDelay = errorRefreshDelays[errorRefreshDelayKey];
         const timeoutId = setTimeout(() => {
             setRefreshCounter((refreshCounter) =>
-                typeof refreshCounter === "undefined" ? undefined : refreshCounter + 1
+                typeof refreshCounter === "undefined" ? undefined : refreshCounter + 1,
             );
-        }, 5000);
+        }, retryDelay);
 
         return () => {
             clearTimeout(delayTimeoutId);
@@ -105,13 +118,16 @@ const HeaderVpnConnection = () => {
         applyAuthenticationInterceptor(
             axiosInstance,
             true,
-            shouldRefreshToken ? "/authentication/token/keep-ttl-refresh" : null
+            shouldRefreshToken ? "/authentication/token/keep-ttl-refresh" : null,
         );
+
+        setPending(true);
 
         axiosInstance
             .get("/vpn/connection/status")
             .then((response: AxiosResponse) => {
                 setStatus(response.data);
+                setErrorCount(0);
             })
             .catch((error: AxiosError) => {
                 if (error?.response?.status == 409) {
@@ -121,9 +137,16 @@ const HeaderVpnConnection = () => {
                         setErrors(data.errors as ErrorInterface[]);
                     }
                 }
-                setRefreshCounter(undefined);
-                // Change refreshCounter to undefined and stop refreshing
-            });
+
+                if (errorCount >= maxRetries) {
+                    // Change refreshCounter to undefined and stop refreshing
+                    setRefreshCounter(undefined);
+                    return;
+                }
+
+                setErrorCount((errorCount) => errorCount + 1);
+            })
+            .finally(() => setPending(false));
     };
 
     //todo Arek maybe this should me moved to utils?
@@ -189,15 +212,7 @@ const HeaderVpnConnection = () => {
             return accumulator;
         }, "");
 
-        //todo Arek maybe message should be shown in tooltip if too long?
-
-        return (
-            <HeaderVpnConnectionDisplay
-                title={errorMessage}
-                to={"/profile/vpn/details"}
-                buttonLabel={"header.connection.howToConnect"}
-            />
-        );
+        return <HeaderVpnConnectionError error={errorMessage} />;
     }
 
     if (!status) {

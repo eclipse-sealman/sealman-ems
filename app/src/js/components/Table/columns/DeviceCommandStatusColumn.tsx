@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
 import { Optional } from "@arteneo/forge";
+import { getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { commandStatus } from "~app/entities/DeviceCommand/enums";
 import EnumColorColumn, { EnumColorColumnProps } from "~app/components/Table/columns/EnumColorColumn";
+import { commandStatus } from "~app/entities/DeviceCommand/enums";
 
 interface DeviceCommandStatusColumnProps extends Optional<EnumColorColumnProps, "enum"> {
     resultPath?: string;

@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Checkbox, FieldsInterface, OptionInterface, Text } from "@arteneo/forge";
 import { FormikValues } from "formik";
-import { useUser } from "~app/contexts/User";
+import _ from "lodash";
+import React from "react";
 import CertificateTypeCollection from "~app/components/Form/fields/CertificateTypeCollection";
 import { CertificateTypeCollectionProps } from "~app/components/Form/fields/CertificateTypeCollection";
+import { useUser } from "~app/contexts/User";
 import {
-    CertificateAutomaticBehavior,
+    type CertificateAutomaticBehavior,
     CertificateTypeInterface,
     UseableCertificateInterface,
 } from "~app/entities/Common/definitions";
-import _ from "lodash";
 
 /*
 CertificateAutomaticBehaviorStateType - describes currect state of behavior - based on certificate type settings and object state (if in form then current object values)
@@ -36,15 +36,17 @@ autoDisabled - option is automatic and will not work e.g. automatic genearation 
 On this field component BatchDevicesCertificateAutomaticBehaviorCollection, DeviceCertificateAutomaticBehaviorCollection and UserCertificateAutomaticBehaviorCollection are based
 */
 
-interface CertificateAutomaticBehaviorCollectionProps
-    extends Omit<CertificateTypeCollectionProps, "fields" | "certificateTypes"> {
+interface CertificateAutomaticBehaviorCollectionProps extends Omit<
+    CertificateTypeCollectionProps,
+    "fields" | "certificateTypes"
+> {
     certificateAutomaticBehaviors: CertificateAutomaticBehavior[];
 }
 
 // Component requires correct changeSubmitValues to send correct data to endpoint
 const changeSubmitValuesBatchCertificateAutomaticBehaviorCollection = (
     values: FormikValues,
-    useableCertificates: UseableCertificateInterface[]
+    useableCertificates: UseableCertificateInterface[],
 ) => {
     const _values = _.cloneDeep(values);
 
@@ -60,7 +62,7 @@ const changeSubmitValuesBatchCertificateAutomaticBehaviorCollection = (
 
             const certificateTypeExists = useableCertificates.find(
                 (useableCertificate) =>
-                    useableCertificate?.certificateType?.id == certificateBehaviour?.certificateType?.id
+                    useableCertificate?.certificateType?.id == certificateBehaviour?.certificateType?.id,
             );
 
             if (undefined === certificateTypeExists) {
@@ -135,14 +137,14 @@ const CertificateAutomaticBehaviorCollection = ({
     const certificateTypes = certificateAutomaticBehaviors?.map(
         (certificateAutomaticBehavior: CertificateAutomaticBehavior) => {
             return certificateAutomaticBehavior?.certificateType;
-        }
+        },
     );
 
     const getFieldProps = (fieldName: string, certificateType: CertificateTypeInterface) => {
         const certificateAutomaticBehavior = certificateAutomaticBehaviors?.find(
             (certificateAutomaticBehavior: CertificateAutomaticBehavior) => {
                 return certificateAutomaticBehavior?.certificateType?.id == certificateType?.id;
-            }
+            },
         );
 
         if (fieldName == "generateCertificate") {
@@ -192,7 +194,7 @@ const CertificateAutomaticBehaviorCollection = ({
         const certificateAutomaticBehavior = certificateAutomaticBehaviors?.find(
             (certificateAutomaticBehavior: CertificateAutomaticBehavior) => {
                 return certificateAutomaticBehavior?.certificateType?.id == certificateType?.id;
-            }
+            },
         );
 
         if (

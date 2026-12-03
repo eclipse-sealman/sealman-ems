@@ -30,6 +30,7 @@ class DeviceTypeDeny extends AbstractApiDuplicateObjectDeny
     public const DISABLE = 'disable';
     public const HAS_HARDWARES = 'hasHardwares';
     public const HAS_CUSTOM_DATA = 'hasCustomData';
+    public const HAS_SECRETS = 'hasSecrets';
     public const COPY_DEFAULT_CUSTOM_DATA_MAPPINGS = 'copyDefaultCustomDataMappings';
 
     public function enableDeny(DeviceType $deviceType): ?string
@@ -82,6 +83,19 @@ class DeviceTypeDeny extends AbstractApiDuplicateObjectDeny
     public function hasCustomDataDeny(DeviceType $deviceType): ?string
     {
         return $deviceType->getHasCustomData() ? null : 'accessDenied';
+    }
+
+    public function hasSecretsDeny(DeviceType $deviceType): ?string
+    {
+        if (!$deviceType->getEnabled()) {
+            return 'disabled';
+        }
+
+        if (!$deviceType->getIsAvailable()) {
+            return 'notAvailable';
+        }
+
+        return null;
     }
 
     public function copyDefaultCustomDataMappingsDeny(DeviceType $deviceType): ?string

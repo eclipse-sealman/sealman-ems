@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace App\Serializer\Normalizer;
 
 use App\Enum\AuditableMode;
+use App\Exception\UnsupportedValueException;
 use App\Model\AuditableInterface;
 use Doctrine\ORM\PersistentCollection;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
@@ -78,7 +79,7 @@ class AuditableNormalizer implements NormalizerInterface
 
                     return $serialized;
                 default:
-                    throw new \Exception('Unsupported mode "'.$mode ? $mode->value : $mode.'"');
+                    throw new UnsupportedValueException($mode);
             }
         }
 

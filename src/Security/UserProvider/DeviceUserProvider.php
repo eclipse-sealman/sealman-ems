@@ -30,7 +30,39 @@ class DeviceUserProvider implements UserProviderInterface
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
-        $user = $this->getRepository(User::class)->findOneBy(['username' => $identifier, 'roleDevice' => true]);
+        return $this->loadDeviceUser(['username' => $identifier, 'roleDevice' => true]);
+    }
+
+    public function loadDeviceSecretUser(): UserInterface
+    {
+        return $this->loadDeviceUser(['username' => 'deviceSecretCredential', 'roleDeviceSecretCredential' => true]);
+    }
+
+    public function loadDeviceMTlsUser(): UserInterface
+    {
+        return $this->loadDeviceUser(['username' => 'deviceMTlsCredential', 'roleDeviceMTlsCredential' => true]);
+    }
+
+    public function loadDeviceMTlsScepUser(): UserInterface
+    {
+        return $this->loadDeviceUser(['username' => 'deviceMTlsScepCredential', 'roleDeviceMTlsScepCredential' => true]);
+    }
+
+    public function loadDeviceX509User(): UserInterface
+    {
+        return $this->loadDeviceUser(['username' => 'deviceX509Credential', 'roleDeviceX509Credential' => true]);
+    }
+
+    /**
+     * Every public loader does the same thing - look up a User by username + role flag and fail with
+     * UserNotFoundException when absent - so the lookup lives here once and each loader only names its
+     * criteria. Kept private: callers should go through the intention-revealing loadDevice*User() methods.
+     *
+     * @param array<string, mixed> $criteria
+     */
+    private function loadDeviceUser(array $criteria): UserInterface
+    {
+        $user = $this->getRepository(User::class)->findOneBy($criteria);
 
         if (!$user) {
             throw new UserNotFoundException();

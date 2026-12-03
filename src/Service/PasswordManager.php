@@ -53,6 +53,10 @@ class PasswordManager
             return false;
         }
 
+        if ($user->getForcePasswordChange()) {
+            return true;
+        }
+
         if ($user->getDisablePasswordExpire()) {
             return false;
         }
@@ -91,6 +95,7 @@ class PasswordManager
         $hashedPassword = $this->userPasswordHasher->hashPassword($user, $newPlainPassword);
         $user->setPassword($hashedPassword);
         $user->setPasswordUpdatedAt(new \DateTime());
+        $user->setForcePasswordChange(false);
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();

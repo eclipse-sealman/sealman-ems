@@ -32,7 +32,7 @@ use Tests\Utilities\Abstract\AbstractTestCase;
  * Tests edit and visibility of access tags by VPN user on a single endpoint device.
  */
 #[Group('full')]
-#[Group('WebApiRoleVpn')] // To be used in CI parallel tests
+#[Group('WebApiRoleVpnB')] // To be used in CI parallel tests
 class AccessTagsEndpointDeviceSingleTest extends AbstractTestCase
 {
     public const SUCCESS = 'success';
@@ -414,7 +414,8 @@ class AccessTagsEndpointDeviceSingleTest extends AbstractTestCase
         $accessTagsById = $this->getAccessTagsById();
         $accessTagNames = array_map(fn ($accessTagId) => $accessTagsById[$accessTagId]->getName(), $contentAccessTagIds);
 
-        $this->assertEqualsCanonicalizing($visibleAccessTagNames, $accessTagNames, 'Visible access tags "'.implode(', ', $accessTagNames).'" different then expected "'.implode(', ', $visibleAccessTagNames).'"');
+        // We only compare values, order of keys is not important and may be different due to controller or serialization logic
+        $this->assertEqualsCanonicalizing(array_values($visibleAccessTagNames), $accessTagNames, 'Visible access tags "'.implode(', ', $accessTagNames).'" different then expected "'.implode(', ', $visibleAccessTagNames).'"');
     }
 
     protected function assertResponse400OneRequired(string $key): void

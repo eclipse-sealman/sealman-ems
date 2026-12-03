@@ -18,11 +18,16 @@ namespace App\Validator\Constraints;
 use App\Enum\SourceType;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class FirmwareSourceTypeValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof FirmwareSourceType) {
+            throw new UnexpectedTypeException($constraint, FirmwareSourceType::class);
+        }
+
         $sourceType = $protocol->getSourceType();
         if (!$sourceType) {
             return;

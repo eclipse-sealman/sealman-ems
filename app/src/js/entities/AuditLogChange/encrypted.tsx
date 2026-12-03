@@ -12,7 +12,7 @@
 export const humanizeEncryptedValues = (
     values: string,
     encryptedUnchagedValueReplace: string,
-    encryptedChangedValueReplace: string
+    encryptedChangedValueReplace: string,
 ): string => {
     // App\Model\AuditableInterface::VALUE_ENCRYPTED_UNCHANGED
     const valueEncryptedUnchanged = "d460d32e-0028-11ef-92c8-0242ac120002";

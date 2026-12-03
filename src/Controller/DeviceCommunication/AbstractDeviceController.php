@@ -80,7 +80,7 @@ abstract class AbstractDeviceController extends AbstractFOSRestController
         return null;
     }
 
-    protected function preAction(Request $request, null|callable $customApplyDenyAccess = null): Response|ResponseModel|null
+    protected function preAction(Request $request, ?callable $customApplyDenyAccess = null): Response|ResponseModel|null
     {
         $this->deviceType = $this->deviceCommunicationFactory->getRequestedDeviceType($request);
         if (!$this->getDeviceType()) {

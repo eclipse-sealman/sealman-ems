@@ -15,12 +15,13 @@ declare(strict_types=1);
 
 namespace Tests\Suites\DeviceCommunication\FirmwareUpdatePath;
 
-use App\DataFixtures as ProductionFixtures;
+use App\DataFixtures as ProdFixtures;
 use App\Entity\DeviceType;
 use App\Entity\Firmware;
 use App\Enum\FirmwareVersionSchema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\DeviceCommunicationAbstract\AbstractDeviceCommunicationTestCase;
 use Tests\Utilities\DeviceCommunicationApiClient\Enum\DeviceCommunicationRequestTypeEnum;
 use Tests\Utilities\DeviceCommunicationApiClient\Model\DeviceTypeModel;
@@ -36,10 +37,11 @@ class DeviceCommunicationTest extends AbstractDeviceCommunicationTestCase
     public static function getFixtureGroups(): array
     {
         return [
-            ProductionFixtures\ConfigurationFixtures::class,
-            ProductionFixtures\UserFixtures::class,
-            ProductionFixtures\DeviceTypeFixtures::class,
-            ProductionFixtures\DeviceAuthenticationFixtures::class,
+            ProdFixtures\ConfigurationFixtures::class,
+            ProdFixtures\UserFixtures::class,
+            ProdFixtures\DeviceTypeFixtures::class,
+            ProdFixtures\DeviceAuthenticationFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -59,8 +61,8 @@ class DeviceCommunicationTest extends AbstractDeviceCommunicationTestCase
             parameters: [
                 'version' => 'Firmware 1.0.0',
                 'feature' => $feature,
-                ]
-            );
+            ]
+        );
 
         $firmwareId = $this->getResponseValue('id');
         $this->assertNotNull($firmwareId);
@@ -100,6 +102,7 @@ class DeviceCommunicationTest extends AbstractDeviceCommunicationTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Tested in another test.', 'Tested in another test.');
+
             // Tested in another test. - as any version is valid
             return;
         }
@@ -126,8 +129,8 @@ class DeviceCommunicationTest extends AbstractDeviceCommunicationTestCase
             parameters: [
                 'version' => $this->getValidFirmwareVersionByLevel($firmwareSchema, 1),
                 'feature' => $feature,
-                ]
-            );
+            ]
+        );
 
         $firmwareId = $this->getResponseValue('id');
         $this->assertNotNull($firmwareId);
@@ -168,6 +171,7 @@ class DeviceCommunicationTest extends AbstractDeviceCommunicationTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Tested in another test.', 'Tested in another test.');
+
             // Tested in another test. - as any version is valid
             return;
         }

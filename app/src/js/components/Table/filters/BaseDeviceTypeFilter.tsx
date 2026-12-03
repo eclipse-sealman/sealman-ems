@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { InputAdornment, TextField } from "@mui/material";
 import { OptionInterface, SelectApiFilter, SelectApiFilterProps, SelectRenderInputProps } from "@arteneo/forge";
-import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
+import { InputAdornment, TextField } from "@mui/material";
 import { Box } from "@mui/system";
-import { FormikProps, FormikValues, getIn, useFormikContext } from "formik";
 import { AxiosResponse } from "axios";
+import { FormikProps, FormikValues, getIn, useFormikContext } from "formik";
+import React from "react";
+import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
 import { DeviceTypeOptionInterface } from "~app/entities/DeviceType/definitions";
 
 interface BaseDeviceTypeFilterProps extends SelectApiFilterProps {

@@ -9,7 +9,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { TusOptions } from "@uppy/tus";
+import { type UppyOptions, type TusOptions } from "@arteneo/forge-uppy";
 import { DetailedError } from "tus-js-client";
 import { getAccessToken, refreshAccessToken, updateLastAlive } from "~app/utilities/authentication";
 
@@ -35,7 +35,7 @@ export const uppyTusOptions: TusOptions = {
     },
 };
 
-export const uppyImageOptions = {
+export const uppyImageOptions: UppyOptions = {
     // Restrictions consistent with backend constraints
     restrictions: {
         maxFileSize: 5 * 1024 * 1024,

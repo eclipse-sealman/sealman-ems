@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box, Paper } from "@mui/material";
 import { TableResults, TableToolbar } from "@arteneo/forge";
+import { Box, Paper } from "@mui/material";
+import React from "react";
 import TableFilters from "~app/components/Table/components/TableFilters";
 
 const TableContent = () => {

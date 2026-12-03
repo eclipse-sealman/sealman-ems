@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { ExportQueryFieldInterface } from "@arteneo/forge";
 import { HistoryOutlined } from "@mui/icons-material";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
+import { useUser } from "~app/contexts/User";
 import getColumns from "~app/entities/VpnLog/columns";
 import getFilters from "~app/entities/VpnLog/filters";
-import Builder from "~app/components/Crud/Builder";
-import { ExportQueryFieldInterface } from "@arteneo/forge";
-import { useUser } from "~app/contexts/User";
 
 const VpnLog = () => {
     const { isAccessGranted } = useUser();
@@ -44,7 +44,7 @@ const VpnLog = () => {
                 {
                     field: "endpointDevice",
                     label: "label.endpointDevice",
-                }
+                },
             );
         }
 

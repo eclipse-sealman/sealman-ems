@@ -392,8 +392,8 @@ class VpnAddressManager
     public function processConfigurationSubnetsChange(Configuration $previousConfiguration, Configuration $configuration): void
     {
         if (
-            $previousConfiguration->getDevicesVpnNetworks() != $configuration->getDevicesVpnNetworks() ||
-            $previousConfiguration->getDevicesVpnNetworksRanges() != $configuration->getDevicesVpnNetworksRanges()
+            $previousConfiguration->getDevicesVpnNetworks() != $configuration->getDevicesVpnNetworks()
+            || $previousConfiguration->getDevicesVpnNetworksRanges() != $configuration->getDevicesVpnNetworksRanges()
         ) {
             $ranges = $this->processSubnetsChange(
                 VpnSubnetType::DEVICE_VPN_IP,
@@ -406,8 +406,8 @@ class VpnAddressManager
         }
 
         if (
-            $previousConfiguration->getTechniciansVpnNetworks() != $configuration->getTechniciansVpnNetworks() ||
-            $previousConfiguration->getTechniciansVpnNetworksRanges() != $configuration->getTechniciansVpnNetworksRanges()
+            $previousConfiguration->getTechniciansVpnNetworks() != $configuration->getTechniciansVpnNetworks()
+            || $previousConfiguration->getTechniciansVpnNetworksRanges() != $configuration->getTechniciansVpnNetworksRanges()
         ) {
             $ranges = $this->processSubnetsChange(
                 VpnSubnetType::TECHNICIAN_VPN_IP,
@@ -420,8 +420,8 @@ class VpnAddressManager
         }
 
         if (
-            $previousConfiguration->getDevicesVirtualVpnNetworks() != $configuration->getDevicesVirtualVpnNetworks() ||
-            $previousConfiguration->getDevicesVirtualVpnNetworksRanges() != $configuration->getDevicesVirtualVpnNetworksRanges()
+            $previousConfiguration->getDevicesVirtualVpnNetworks() != $configuration->getDevicesVirtualVpnNetworks()
+            || $previousConfiguration->getDevicesVirtualVpnNetworksRanges() != $configuration->getDevicesVirtualVpnNetworksRanges()
         ) {
             $ranges = $this->processSubnetsChange(
                 VpnSubnetType::DEVICE_VIRTUAL_IP,
@@ -674,7 +674,7 @@ class VpnAddressManager
                         $previousRange->setRangeStartIp($range->getRangeStartIp());
                         $this->updateRange($previousRange);
                     }
-                    // New range starts before previous range
+                // New range starts before previous range
                 } elseif ($previousRange->getRangeStartIp() > $range->getRangeStartIp()) {
                     if ($range->getRangeEndIp() < $previousRange->getRangeStartIp()) {
                         $rangesToAdd[] = $range;
@@ -717,10 +717,10 @@ class VpnAddressManager
         } while ($rangeIndex < count($rangeProps) || $previousIndex < count($previousRangeProps));
 
         return [
-                'rangesToAdd' => $rangesToAdd, // array of SubnetRangeModel to be added to address pool
-                'rangesToRemove' => $rangesToRemove, // array of SubnetRangeModel to be remove from address pool
-                'rangesToUpdate' => $rangesToUpdate, // array of SubnetRangeModel to be updated with new subnet
-       ];
+            'rangesToAdd' => $rangesToAdd, // array of SubnetRangeModel to be added to address pool
+            'rangesToRemove' => $rangesToRemove, // array of SubnetRangeModel to be remove from address pool
+            'rangesToUpdate' => $rangesToUpdate, // array of SubnetRangeModel to be updated with new subnet
+        ];
     }
 
     // Method checks if all addresses in range are available in pool (none is assigned)
@@ -782,7 +782,7 @@ class VpnAddressManager
         $foundSubnet = $query->getQuery()->getOneOrNullResult();
 
         if (!$foundSubnet) {
-            $this->vpnLogManager->createLogCritical('log.vpn.subnetNotAvailable', ['cidr' => $cidr, 'networks' => implode(',', $networks)]);
+            $this->vpnLogManager->createLogCritical('log.vpn.subnetNotAvailable', ['cidr' => $cidr, 'networks' => 'unknown']);
 
             return null;
         }
@@ -1160,8 +1160,8 @@ class VpnAddressManager
             $this->entityManager->flush();
 
             return $this->splitSubnet($subnetLow, $cidr);
-        } else {
-            return $subnet;
         }
+
+        return $subnet;
     }
 }

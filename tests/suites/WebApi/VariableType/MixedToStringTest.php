@@ -101,7 +101,7 @@ class MixedToStringTest extends AbstractTestCase
     }
 
     #[DataProvider('dataProvider')]
-    public function testTypeValidation(null|bool|int|string|float|array $inputValue, string|null $expectedValue): void
+    public function testTypeValidation(bool|int|string|float|array|null $inputValue, ?string $expectedValue): void
     {
         $stringValue = TypeCaster::mixedToString($inputValue);
 

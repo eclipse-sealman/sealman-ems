@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { CertificateInterface } from "~app/entities/Common/definitions";
-import { useTranslation } from "react-i18next";
-import { format } from "date-fns";
 import { useUtils } from "@mui/x-date-pickers/internals";
+import { format } from "date-fns";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { CertificateInterface } from "~app/entities/Common/definitions";
 
 interface CertificateStatsProps {
     certificateObject: CertificateInterface;
@@ -31,7 +31,7 @@ const CertificateStats = ({ certificateObject }: CertificateStatsProps) => {
             {t(
                 certificateObject.isCertificateExpired
                     ? "certificate.certificateExpired"
-                    : "certificate.certificateValid"
+                    : "certificate.certificateValid",
             )}
             :&nbsp;
             <strong>{format(utils.date(certificateObject.certificateValidTo) as Date, "dd-MM-yyyy HH:mm:ss")}</strong>

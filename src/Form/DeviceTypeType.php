@@ -196,8 +196,8 @@ class DeviceTypeType extends AbstractType
             $communicationProcedure = $this->deviceCommunicationFactory->getDeviceCommunicationByName($communicationProcedureName);
             foreach (CommunicationProcedureRequirement::cases() as $requirement) {
                 $functionName = 'get'.ucfirst($requirement->value);
-                if (!in_array($requirement, $communicationProcedure->getCommunicationProcedureRequirementsRequired()) &&
-                        !in_array($requirement, $communicationProcedure->getCommunicationProcedureRequirementsOptional())) {
+                if (!in_array($requirement, $communicationProcedure->getCommunicationProcedureRequirementsRequired())
+                        && !in_array($requirement, $communicationProcedure->getCommunicationProcedureRequirementsOptional())) {
                     // Field is not used by communication procedure and should be removed from form
                     // Used and optional fields will be validated by DeviceTypeValidator
                     $shaper->removeField($requirement->value);

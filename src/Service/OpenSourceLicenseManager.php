@@ -30,18 +30,19 @@ class OpenSourceLicenseManager
 
     public const LICENSES_FILE = 'licenses/licenses.csv';
     public const COMPOSER_LICENSES_FILE = 'licenses/composer-licenses.csv';
+    // TXT filename is hard-coded in CI
     public const LICENSES_TXT_FILE = 'licenses/licenses.txt';
     public const LICENSE_MISSING_CONTENT = '* NO LICENSE INFORMATION FOUND **';
 
     /**
      * @var ?Filesystem
      */
-    protected $filesystem = null;
+    protected $filesystem;
 
     /**
      * @var ?array
      */
-    protected $composerLockPackages = null;
+    protected $composerLockPackages;
 
     public function isLoadRequired(): bool
     {
@@ -59,7 +60,7 @@ class OpenSourceLicenseManager
 
         $fp = fopen($this->getLicensesFile(), 'r');
 
-        while (($row = fgetcsv($fp)) !== false) {
+        while (($row = fgetcsv($fp, escape: '\\')) !== false) {
             if (!isset($row[1])) {
                 continue;
             }

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultButtonLink, ResultButtonLinkProps, ColumnActionInterface, Optional } from "@arteneo/forge";
 import { EditOutlined } from "@mui/icons-material";
+import React from "react";
 
 type ResultCreateSecretProps = Optional<ResultButtonLinkProps, "to"> & ColumnActionInterface;
 

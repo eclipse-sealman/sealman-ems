@@ -18,6 +18,7 @@ namespace App\Validator\Constraints;
 use App\Service\Helper\UserTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class UserValidator extends ConstraintValidator
 {
@@ -25,13 +26,21 @@ class UserValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof User) {
+            throw new UnexpectedTypeException($constraint, User::class);
+        }
+
         if ($protocol == $this->getUser()) {
             if (!$protocol->getIsEnabled()) {
                 $this->context->buildViolation($constraint->messageCannotDisableYourself)->atPath('enabled')->addViolation();
             }
 
             if (!$protocol->getRoleAdmin()) {
-                $this->context->buildViolation($constraint->messageCannotDemoteYourself)->atPath('enabled')->addViolation();
+                $this->context->buildViolation($constraint->messageCannotDemoteYourself)->atPath('roleAdmin')->addViolation();
+            }
+
+            if ($protocol->getForcePasswordChange()) {
+                $this->context->buildViolation($constraint->messageCannotForcePasswordChangeOnYourself)->atPath('forcePasswordChange')->addViolation();
             }
         }
 

@@ -26,8 +26,8 @@ class DeviceTypeCertificateTypePostLoadListener
     public function postLoad(DeviceTypeCertificateType $deviceTypeCertificateType, PostLoadEventArgs $event): void
     {
         $deviceTypeCertificateType->setIsCertificateTypeAvailable(
-            $deviceTypeCertificateType->getDeviceType()->getHasCertificates() &&
-            $deviceTypeCertificateType->getCertificateType()->getIsAvailable()
+            $deviceTypeCertificateType->getDeviceType()->getHasCertificates()
+            && $deviceTypeCertificateType->getCertificateType()->getIsAvailable()
         );
     }
 }

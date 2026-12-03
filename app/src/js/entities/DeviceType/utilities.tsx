@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { FormikValues } from "formik";
 import { FieldInterface, FieldsInterface, filterInitialValues, transformInitialValues } from "@arteneo/forge";
 import { AxiosResponse } from "axios";
-import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
+import { FormikValues } from "formik";
 import _ from "lodash";
+import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
 import { FeatureType } from "~app/enums/Feature";
 
 /**
@@ -145,7 +145,7 @@ const hasFirmwareSpecificSchema = (values: FormikValues, feature: FeatureType): 
 const processDeviceTypeSubmitValues = (
     values: FormikValues,
     communicationProcedureName: string,
-    requirements: CommunicationProcedureRequirements
+    requirements: CommunicationProcedureRequirements,
 ): FormikValues => {
     //Values array is cloned because, if form will return validation errors, some fields might be cleared
     const _values = _.cloneDeep(values);
@@ -236,7 +236,7 @@ const processDeviceTypeSubmitValues = (
             }
         });
         _values.certificateTypes = _values.certificateTypes.filter(
-            (deviceTypeCertificateType: FormikValues) => deviceTypeCertificateType !== null
+            (deviceTypeCertificateType: FormikValues) => deviceTypeCertificateType !== null,
         );
     }
 
@@ -350,7 +350,7 @@ const processDeviceTypeLimitedSubmitValues = (
     hasFirmware1: boolean,
     hasFirmware2: boolean,
     hasFirmware3: boolean,
-    hasNoneCommunicationProcedure: boolean
+    hasNoneCommunicationProcedure: boolean,
 ): FormikValues => {
     //Values array is cloned because, if form will return validation errors, some fields might be cleared
     const _values = _.cloneDeep(values);
@@ -490,7 +490,7 @@ const processDeviceTypeLimitedSubmitValues = (
             }
         });
         _values.certificateTypes = _values.certificateTypes.filter(
-            (deviceTypeCertificateType: FormikValues) => deviceTypeCertificateType !== null
+            (deviceTypeCertificateType: FormikValues) => deviceTypeCertificateType !== null,
         );
     }
 
@@ -502,7 +502,7 @@ const processDeviceTypeCertificateTypesInitialValues = (
     fields: FieldsInterface,
     requirements: CommunicationProcedureRequirements,
     initialValues?: FormikValues,
-    response?: AxiosResponse
+    response?: AxiosResponse,
 ): FormikValues => {
     const values = transformInitialValues(fields, filterInitialValues(fields, initialValues, response?.data));
     const fieldName = "certificateTypes";
@@ -531,7 +531,7 @@ const processDeviceTypeCertificateTypesInitialValues = (
                 hasCertificateType: false,
                 certificateEncoding: "hex",
             };
-        }
+        },
     );
 
     const collectionRequiredValues = requirements.communicationProcedureCertificateCategoryRequired.map(
@@ -547,7 +547,7 @@ const processDeviceTypeCertificateTypesInitialValues = (
                 certificateType: certificateType.id,
                 certificateEncoding: "hex",
             };
-        }
+        },
     );
 
     values[fieldName] = collectionRequiredValues.concat(collectionOptionalValues);

@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { Button } from "@arteneo/forge";
 import { Alert, Box, Typography } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "react-qr-code";
-import { Button } from "@arteneo/forge";
-import { useUser } from "~app/contexts/User";
-import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
 import Pre from "~app/components/Common/Pre";
+import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
+import { useUser } from "~app/contexts/User";
 
 const AuthenticationTotpSecret = () => {
     const { t } = useTranslation();

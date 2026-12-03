@@ -18,6 +18,7 @@ namespace Tests\Suites\WebApi\Endpoint;
 use App\DataFixtures as ProdFixtures;
 use App\Entity\DeviceType;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 
 #[Group('full')]
@@ -31,6 +32,7 @@ class DeviceTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

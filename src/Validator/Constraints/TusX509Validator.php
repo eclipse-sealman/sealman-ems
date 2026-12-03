@@ -18,11 +18,16 @@ namespace App\Validator\Constraints;
 use App\Service\UploadManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class TusX509Validator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof TusX509) {
+            throw new UnexpectedTypeException($constraint, TusX509::class);
+        }
+
         if (!$value) {
             return;
         }

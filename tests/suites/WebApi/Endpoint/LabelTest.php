@@ -17,6 +17,7 @@ namespace Tests\Suites\WebApi\Endpoint;
 
 use App\DataFixtures as ProdFixtures;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 
 #[Group('full')]
@@ -29,6 +30,7 @@ class LabelTest extends AbstractTestCase
         return [
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

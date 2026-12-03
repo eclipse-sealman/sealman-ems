@@ -89,8 +89,8 @@ trait EdgeGatewayCommunicationTrait
 
         $path = $deviceType->getValidRoutePrefix().'/configuration';
         $defaults = [
-                '_controller' => $controllerName.'::edgeGatewayConfigurationAction',
-            ];
+            '_controller' => $controllerName.'::edgeGatewayConfigurationAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -412,7 +412,7 @@ trait EdgeGatewayCommunicationTrait
         if (!$reinstallingFirmware) {
             // Check if config will be sent if certificate or deviceSecret will renew or generate
             if ($this->getShouldReinstallConfig(feature: Feature::PRIMARY, createLogs: false, expectedReinstallConfigFlag: true)) {
-                if ($this->processAutoRenewCertificates()) {
+                if ($this->processEdgeGatewayAutoRenewCertificates()) {
                     $this->getDevice()->setReinstallConfig1(true);
                 }
 
@@ -438,6 +438,12 @@ trait EdgeGatewayCommunicationTrait
         $this->getResponse()->setSerialNumber($this->getDevice()->getSerialNumber());
 
         return $this->getResponse();
+    }
+
+    // Method is separated from main flow to allow easier override especially in EdgeGatewayWithVpnContainerClientCommunication
+    public function processEdgeGatewayAutoRenewCertificates(): bool
+    {
+        return $this->processAutoRenewCertificates();
     }
 
     protected function processFirmware(Feature $feature, string $receivedFirmwareVersion, ?string $receivedDeviceHardwareVersion = null, bool $createLogs = true): bool
@@ -512,6 +518,7 @@ trait EdgeGatewayCommunicationTrait
                 $this->getResponse()->setConfig(new SerializableJson($generatedConfig->getConfigGenerated()));
                 break;
             default:
+                /* @phpstan-ignore property.nonObject */
                 throw new \Exception('Unsupported config format: \"'.$deviceType->getFormatConfig1()?->value.'\"');
         }
 
@@ -607,7 +614,7 @@ trait EdgeGatewayCommunicationTrait
             case EdgeGatewayCommandStatus::CRITICAL:
                 $command->setCommandStatus(DeviceCommandStatus::CRITICAL);
 
-                $this->setLastCommandCriticalTrue($device);
+                $this->setLastCommandCriticalTrue();
 
                 $this->communicationLogManager->createLogCritical('log.deviceCommandUpdateCritical', [
                     'errorCategory' => $command->getCommandStatusErrorCategory(),
@@ -649,7 +656,7 @@ trait EdgeGatewayCommunicationTrait
         if (DeviceCommandStatus::ERROR === $command->getCommandStatus()) {
             if ($this->getDevice()->getCommandRetryCount() <= $this->getDeviceType()->getDeviceCommandMaxRetries()) {
                 $this->communicationLogManager->createLogDebug('log.edgeGateway.processCommandNameUpdateFirmware.commandErrorRetry', [
-                     'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
+                    'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
                 ]);
 
                 $this->getDevice()->setReinstallFirmware1(true);
@@ -661,7 +668,7 @@ trait EdgeGatewayCommunicationTrait
                     'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
                 ]);
 
-                $this->setLastCommandCriticalTrue($this->getDevice());
+                $this->setLastCommandCriticalTrue();
 
                 $this->entityManager->persist($this->getDevice());
                 $this->entityManager->flush();
@@ -671,17 +678,26 @@ trait EdgeGatewayCommunicationTrait
 
     protected function processCommandNameUpdateConfig(): void
     {
-        $command = $this->processCommand($this->getEdgeGatewayModel(), $this->getDevice());
+        $command = $this->processCommand();
 
         if (!$command) {
             return;
+        }
+
+        if (DeviceCommandStatus::SUCCESS === $command->getCommandStatus()) {
+            if ($this->deviceSecretManager->clearFallbackDeviceSecrets($this->getDevice())) {
+                $this->communicationLogManager->createLogInfo('log.edgeGateway.processCommandNameUpdateConfig.deviceSecretFallbackValuesCleared');
+            }
+            if ($this->certificateManager->clearFallbackCertificates($this->getDevice())) {
+                $this->communicationLogManager->createLogInfo('log.edgeGateway.processCommandNameUpdateConfig.certificateFallbackValuesCleared');
+            }
         }
 
         if (DeviceCommandStatus::ERROR === $command->getCommandStatus()) {
             if ($this->getDevice()->getCommandRetryCount() <= $this->getDeviceType()->getDeviceCommandMaxRetries()) {
                 $this->communicationLogManager->createLogDebug('log.edgeGateway.processCommandNameUpdateConfig.commandErrorRetry', [
                     'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
-               ]);
+                ]);
 
                 $this->getDevice()->setReinstallConfig1(true);
 
@@ -692,7 +708,7 @@ trait EdgeGatewayCommunicationTrait
                     'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
                 ]);
 
-                $this->setLastCommandCriticalTrue($this->getDevice());
+                $this->setLastCommandCriticalTrue();
 
                 $this->entityManager->persist($this->getDevice());
                 $this->entityManager->flush();
@@ -702,7 +718,7 @@ trait EdgeGatewayCommunicationTrait
 
     protected function processCommandNameGetConfig(): void
     {
-        $command = $this->processCommand($this->getEdgeGatewayModel(), $this->getDevice());
+        $command = $this->processCommand();
 
         if (!$command) {
             return;
@@ -724,7 +740,7 @@ trait EdgeGatewayCommunicationTrait
             if ($this->getDevice()->getCommandRetryCount() <= $this->getDeviceType()->getDeviceCommandMaxRetries()) {
                 $this->communicationLogManager->createLogDebug('log.edgeGateway.processCommandNameGetConfig.commandErrorRetry', [
                     'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
-               ]);
+                ]);
 
                 $this->getDevice()->setRequestConfigData(true);
 
@@ -735,7 +751,7 @@ trait EdgeGatewayCommunicationTrait
                     'commandRetryCount' => $this->getDevice()->getCommandRetryCount(),
                 ]);
 
-                $this->setLastCommandCriticalTrue($this->getDevice());
+                $this->setLastCommandCriticalTrue();
 
                 $this->entityManager->persist($this->getDevice());
                 $this->entityManager->flush();

@@ -20,7 +20,6 @@ use App\Enum\FirmwareVersionSchema;
 use Composer\Semver\Comparator;
 use Composer\Semver\Constraint\Constraint;
 use Composer\Semver\VersionParser;
-use UnexpectedValueException;
 
 class FirmwareVersionSchemaManager
 {
@@ -171,7 +170,7 @@ class FirmwareVersionSchemaManager
         try {
             $parser = new VersionParser();
             $parser->normalize($semanticVersion);
-        } catch (UnexpectedValueException) {
+        } catch (\UnexpectedValueException) {
             return false; // Invalid version format
         }
 
@@ -216,7 +215,7 @@ class FirmwareVersionSchemaManager
         try {
             $parser = new VersionParser();
             $parser->normalize($version);
-        } catch (UnexpectedValueException) {
+        } catch (\UnexpectedValueException) {
             return false; // Invalid version format
         }
 

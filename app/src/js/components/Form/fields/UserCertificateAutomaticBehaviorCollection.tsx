@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useForm } from "@arteneo/forge";
 import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
-import { useUser } from "~app/contexts/User";
+import React from "react";
+import CertificateAutomaticBehaviorCollection from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
 import { CertificateTypeCollectionProps } from "~app/components/Form/fields/CertificateTypeCollection";
+import { useUser } from "~app/contexts/User";
 import {
     CertificateAutomaticBehaviorExtended,
     CertificateAutomaticBehaviorStateType,
     UseableCertificateInterface,
 } from "~app/entities/Common/definitions";
-import CertificateAutomaticBehaviorCollection from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
 
 type UserCertificateAutomaticBehaviorCollectionProps = Omit<
     CertificateTypeCollectionProps,
@@ -48,7 +48,7 @@ const UserCertificateAutomaticBehaviorCollection = ({
     const useableCertificates = getIn(
         values,
         "useableCertificates",
-        getIn(resolvedInitialValues, "useableCertificates", [])
+        getIn(resolvedInitialValues, "useableCertificates", []),
     );
 
     if (!isScepSecuritySuite) {
@@ -85,7 +85,7 @@ const UserCertificateAutomaticBehaviorCollection = ({
 
                     setFieldValue(
                         "certificateBehaviours." + index + ".certificateType",
-                        useableCertificate?.certificateType
+                        useableCertificate?.certificateType,
                     );
 
                     return {
@@ -95,7 +95,7 @@ const UserCertificateAutomaticBehaviorCollection = ({
                         canGenerateCertificate: canGenerateCertificate,
                         canRevokeCertificate: canRevokeCertificate,
                     };
-                }
+                },
             );
         }
 
@@ -194,7 +194,7 @@ const UserCertificateAutomaticBehaviorCollection = ({
                             revokeCertificate: revokeCertificate,
                         };
                     }
-                }
+                },
             );
         }
 

@@ -18,6 +18,7 @@ namespace App\Validator\Constraints;
 use App\Service\Helper\VpnAddressManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\IpValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class IpRangeValidator extends IpValidator
 {
@@ -25,6 +26,10 @@ class IpRangeValidator extends IpValidator
 
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof IpRange) {
+            throw new UnexpectedTypeException($constraint, IpRange::class);
+        }
+
         $rangeParts = explode('-', $value);
 
         // Check if range consists of 'startIp' 'minus sign' 'endIp' e.g. 192.168.154.0-192.168.154.100

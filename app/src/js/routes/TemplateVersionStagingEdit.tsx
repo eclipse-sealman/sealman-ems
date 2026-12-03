@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { ContentCopyOutlined } from "@mui/icons-material";
-import { FormikValues } from "formik";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { ContentCopyOutlined } from "@mui/icons-material";
+import axios from "axios";
+import { FormikValues } from "formik";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import composeGetFields from "~app/entities/TemplateVersion/fields";
-import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
-import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
-import { useUser } from "~app/contexts/User";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { useUser } from "~app/contexts/User";
+import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
+import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
+import composeGetFields from "~app/entities/TemplateVersion/fields";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const TemplateVersionStagingEdit = () => {
     const { isAccessGranted } = useUser();
@@ -58,7 +58,7 @@ const TemplateVersionStagingEdit = () => {
         deviceType,
         !isAccessGranted({ admin: true }),
         !isAccessGranted({ adminVpn: true }),
-        templateVersion.template.id
+        templateVersion.template.id,
     );
     const fields = getFields();
 

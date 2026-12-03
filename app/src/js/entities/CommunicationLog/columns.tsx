@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ActionsColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
+import ResultDialogContent from "~app/components/Table/actions/ResultDialogContent";
+import ResultDialogMessage from "~app/components/Table/actions/ResultDialogMessage";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
+import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
 import LogLevelColumn from "~app/components/Table/columns/LogLevelColumn";
 import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import ResultDialogMessage from "~app/components/Table/actions/ResultDialogMessage";
 import VpnDeviceColumn from "~app/components/Table/columns/VpnDeviceColumn";
-import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
-import ResultDialogContent from "~app/components/Table/actions/ResultDialogContent";
 import ShowCustomDataValues from "~app/entities/CommunicationLog/actions/ShowCustomDataValues";
 
 const columns = {

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import { useNavigate } from "react-router";
 import {
     AuthenticationDataInterface,
     clearAuthenticationData,
@@ -285,7 +285,7 @@ const UserProvider = ({ children }: UserProviderProps) => {
             vpnEndpointDevices = false,
             authenticated = false,
         }: RoleCheckerProps,
-        roles: string[]
+        roles: string[],
     ) => {
         if (
             (authenticated && isAuthenticated(roles)) ||

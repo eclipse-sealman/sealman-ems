@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Button } from "@arteneo/forge";
+import { Alert, Box } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Box } from "@mui/material";
-import { Button } from "@arteneo/forge";
-import { useUser } from "~app/contexts/User";
 import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
 import { useConfiguration } from "~app/contexts/Configuration";
+import { useUser } from "~app/contexts/User";
 
 const AuthenticatedNoAccess = () => {
     const { t } = useTranslation();

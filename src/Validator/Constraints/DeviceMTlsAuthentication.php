@@ -23,6 +23,7 @@ class DeviceMTlsAuthentication extends Constraint
     public string $messageCrlRequiredForPem = 'validation.deviceMTlsAuthentication.certificateCrl.crlRequiredForPem';
     public string $messageCrlNotMatchingCa = 'validation.deviceMTlsAuthentication.certificateCrl.crlNotMatchingCa';
     public string $messageCrlUrlRequiredForUrl = 'validation.deviceMTlsAuthentication.certificateCrlUrl.crlUrlRequiredForUrl';
+    public string $messageCrlUrlTimeoutRequiredForUrl = 'validation.deviceMTlsAuthentication.certificateCrlUrlTimeout.crlUrlTimeoutRequiredForUrl';
 
     public function getTargets(): string
     {

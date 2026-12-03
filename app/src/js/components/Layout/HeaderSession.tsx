@@ -10,15 +10,15 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
+import HeaderSessionExpiresIn from "~app/components/Layout/HeaderSessionExpiresIn";
+import HeaderSessionKeepAlive from "~app/components/Layout/HeaderSessionKeepAlive";
+import { useUser } from "~app/contexts/User";
 import {
     getLastAlive,
     getRefreshTokenExpiration,
     getSessionTimeout,
     isRefreshTokenExpired,
 } from "~app/utilities/authentication";
-import HeaderSessionExpiresIn from "~app/components/Layout/HeaderSessionExpiresIn";
-import HeaderSessionKeepAlive from "~app/components/Layout/HeaderSessionKeepAlive";
-import { useUser } from "~app/contexts/User";
 
 const HeaderSession = () => {
     const { logout } = useUser();

@@ -176,17 +176,17 @@ class FirmwareVersionSchemaManagerTest extends TestCase
                 'version' => '1.0.0-beta+exp.sha.5114f85',
                 'isValid' => true,
             ],
-            'semanticVersioning_valid_v_prefix' => [
+            'semanticVersioning_invalid_v_prefix' => [
                 'schema' => FirmwareVersionSchema::SEMANTIC_VERSIONING,
                 'version' => 'v1.0.0',
                 'isValid' => false,
             ],
-            'semanticVersioning_valid_v_prefix' => [
+            'semanticVersioning_invalid_vv_prefix' => [
                 'schema' => FirmwareVersionSchema::SEMANTIC_VERSIONING,
                 'version' => 'vv1.0.0',
                 'isValid' => false,
             ],
-            'semanticVersioning_valid_v_prefix' => [
+            'semanticVersioning_invalid_a_prefix' => [
                 'schema' => FirmwareVersionSchema::SEMANTIC_VERSIONING,
                 'version' => 'a1.0.0',
                 'isValid' => false,
@@ -241,7 +241,7 @@ class FirmwareVersionSchemaManagerTest extends TestCase
                 'version' => 'v1.0.0',
                 'isValid' => true,
             ],
-            'vSemanticVersioning_valid_v_prefix' => [
+            'vSemanticVersioning_invalid_vv_prefix' => [
                 'schema' => FirmwareVersionSchema::V_SEMANTIC_VERSIONING,
                 'version' => 'vv1.0.0',
                 'isValid' => false,
@@ -251,7 +251,7 @@ class FirmwareVersionSchemaManagerTest extends TestCase
                 'version' => '1.0.0',
                 'isValid' => false,
             ],
-            'vSemanticVersioning_valid_v_prefix' => [
+            'vSemanticVersioning_invalid_a_prefix' => [
                 'schema' => FirmwareVersionSchema::V_SEMANTIC_VERSIONING,
                 'version' => 'a1.0.0',
                 'isValid' => false,

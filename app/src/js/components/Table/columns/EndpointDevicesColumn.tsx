@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import { ColumnPathInterface } from "@arteneo/forge";
-import { Box, Table, TableBody, TableCell, TableHead, TableRow, Tooltip } from "@mui/material";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { HelpOutline } from "@mui/icons-material";
+import { Box, Table, TableBody, TableCell, TableHead, TableRow, Tooltip } from "@mui/material";
+import { getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { TemplateVersionEndpointDeviceInterface } from "~app/entities/TemplateVersion/definitions";
 

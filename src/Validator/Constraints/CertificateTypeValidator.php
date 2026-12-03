@@ -20,11 +20,16 @@ use App\Enum\CertificateCategory;
 use App\Enum\PkiType;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class CertificateTypeValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof CertificateType) {
+            throw new UnexpectedTypeException($constraint, CertificateType::class);
+        }
+
         if ($protocol->getDeleteEnabled() && !$protocol->getUploadEnabled()) {
             $this->context->buildViolation($constraint->messageDeleteRequiresUpload)->atPath('deleteEnabled')->addViolation();
         }

@@ -24,6 +24,7 @@ use App\Enum\MicrosoftOidcCredential;
 use App\Enum\MicrosoftOidcRole;
 use App\Enum\PkiType;
 use App\Enum\SingleSignOn;
+use App\Exception\UnsupportedValueException;
 use App\Model\SsoUser;
 use App\Service\Helper\CertificateManagerTrait;
 use App\Service\Helper\ConfigurationManagerTrait;
@@ -41,6 +42,7 @@ use Lcobucci\JWT\Token\Builder;
 use Lcobucci\JWT\Token\InvalidTokenStructure;
 use Lcobucci\JWT\Token\Parser;
 use Lcobucci\JWT\Token\UnsupportedHeaderFound;
+use Lcobucci\JWT\UnencryptedToken;
 use Lcobucci\JWT\Validation\Constraint\PermittedFor;
 use Lcobucci\JWT\Validation\Constraint\StrictValidAt;
 use Lcobucci\JWT\Validation\Validator;
@@ -48,6 +50,7 @@ use League\OAuth2\Client\Provider\GenericProvider;
 use League\OAuth2\Client\Token\AccessToken;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Contracts\Service\Attribute\Required;
 
 class MicrosoftOidcManager
 {
@@ -57,9 +60,11 @@ class MicrosoftOidcManager
     use RouterTrait;
     use CertificateManagerTrait;
 
-    public const OAUTH_AUTHORITY = 'https://login.microsoftonline.com/';
     public const OAUTH_AUTHORIZE_ENDPOINT = '/oauth2/v2.0/authorize';
     public const OAUTH_TOKEN_ENDPOINT = '/oauth2/v2.0/token';
+
+    #[Required]
+    public string $ssoMicrosoftOidcOauthAuthority;
 
     public function isEnabled(): bool
     {
@@ -164,15 +169,20 @@ class MicrosoftOidcManager
         return $idToken;
     }
 
-    protected function getToken(string $idToken): Token
+    protected function getToken(string $idToken): UnencryptedToken
     {
         $parser = new Parser(new JoseEncoder());
+        $token = null;
 
         try {
             $token = $parser->parse($idToken);
         } catch (InvalidTokenStructure $e) {
             throw new RequestExecutionException('error.sso.microsoftOidc.idTokenInvalid');
         } catch (UnsupportedHeaderFound $e) {
+            throw new RequestExecutionException('error.sso.microsoftOidc.idTokenInvalid');
+        }
+
+        if (!$token instanceof UnencryptedToken) {
             throw new RequestExecutionException('error.sso.microsoftOidc.idTokenInvalid');
         }
 
@@ -421,20 +431,8 @@ class MicrosoftOidcManager
     {
         $configuration = $this->getConfiguration();
         $credential = $configuration->getMicrosoftOidcCredential();
-        $supportedCredentials = [
-            MicrosoftOidcCredential::CERTIFICATE_UPLOAD,
-            MicrosoftOidcCredential::CERTIFICATE_GENERATE,
-        ];
 
-        if (!$credential) {
-            throw new \Exception('Missing credential');
-        }
-
-        if (!in_array($credential, $supportedCredentials)) {
-            throw new \Exception('Unsupported credential "'.$credential->value.'"');
-        }
-
-        switch ($configuration->getMicrosoftOidcCredential()) {
+        switch ($credential) {
             case MicrosoftOidcCredential::CERTIFICATE_UPLOAD:
                 $publicKeyThumbprint = $configuration->getMicrosoftOidcUploadedCertificatePublicThumbprint();
                 $privateKeyContent = $this->encryptionManager->decrypt($configuration->getMicrosoftOidcUploadedCertificatePrivate());
@@ -443,6 +441,8 @@ class MicrosoftOidcManager
                 $publicKeyThumbprint = $configuration->getMicrosoftOidcGeneratedCertificatePublicThumbprint();
                 $privateKeyContent = $this->encryptionManager->decrypt($configuration->getMicrosoftOidcGeneratedCertificatePrivate());
                 break;
+            default:
+                throw new UnsupportedValueException($credential);
         }
 
         $algorithm = new Sha256();
@@ -462,7 +462,7 @@ class MicrosoftOidcManager
         $tokenBuilder = new Builder(new JoseEncoder(), ChainedFormatter::withUnixTimestampDates());
         $tokenBuilder = $tokenBuilder
             ->issuedBy($configuration->getMicrosoftOidcAppId())
-            ->permittedFor('https://login.microsoftonline.com/'.$configuration->getMicrosoftOidcDirectoryId().'/oauth2/v2.0/token')
+            ->permittedFor($this->ssoMicrosoftOidcOauthAuthority.$configuration->getMicrosoftOidcDirectoryId().self::OAUTH_TOKEN_ENDPOINT)
             ->identifiedBy($jti)
             ->relatedTo($configuration->getMicrosoftOidcAppId())
             ->issuedAt($iat)
@@ -489,8 +489,8 @@ class MicrosoftOidcManager
         $options = [
             'clientId' => $configuration->getMicrosoftOidcAppId(),
             'redirectUri' => $redirectUri,
-            'urlAuthorize' => self::OAUTH_AUTHORITY.$configuration->getMicrosoftOidcDirectoryId().self::OAUTH_AUTHORIZE_ENDPOINT,
-            'urlAccessToken' => self::OAUTH_AUTHORITY.$configuration->getMicrosoftOidcDirectoryId().self::OAUTH_TOKEN_ENDPOINT,
+            'urlAuthorize' => $this->ssoMicrosoftOidcOauthAuthority.$configuration->getMicrosoftOidcDirectoryId().self::OAUTH_AUTHORIZE_ENDPOINT,
+            'urlAccessToken' => $this->ssoMicrosoftOidcOauthAuthority.$configuration->getMicrosoftOidcDirectoryId().self::OAUTH_TOKEN_ENDPOINT,
             'urlResourceOwnerDetails' => '',
             'scopes' => 'openid profile',
             'timeout' => $configuration->getMicrosoftOidcTimeout(),

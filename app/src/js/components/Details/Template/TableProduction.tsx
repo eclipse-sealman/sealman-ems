@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import composeGetColumns from "~app/entities/TemplateVersion/columns";
+import React from "react";
 import Table, { TableProps } from "~app/components/Details/Template/Table";
 import { useUser } from "~app/contexts/User";
+import composeGetColumns from "~app/entities/TemplateVersion/columns";
 
 type TableProductionProps = Optional<TableProps, "columns">;
 
@@ -23,7 +23,7 @@ const TableProduction = ({ template }: TableProductionProps) => {
     const getColumns = composeGetColumns(
         template.deviceType,
         !isAccessGranted({ admin: true }),
-        !isAccessGranted({ adminVpn: true })
+        !isAccessGranted({ adminVpn: true }),
     );
     const columns = getColumns();
 

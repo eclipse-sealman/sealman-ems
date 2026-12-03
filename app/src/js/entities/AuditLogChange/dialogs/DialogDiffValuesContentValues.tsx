@@ -9,56 +9,34 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { type editor } from "monaco-editor";
 import React from "react";
-import { editor } from "monaco-editor/esm/vs/editor/editor.api";
-import MonacoEditor, { MonacoEditorProps } from "react-monaco-editor";
+import { MonacoEditor, MonacoEditorProps } from "~app/components/Common/MonacoEditor";
 
 interface DialogDiffValuesContentValuesProps {
     values: string;
 }
 
 const DialogDiffValuesContentValues = ({ values }: DialogDiffValuesContentValuesProps) => {
+    const monacoRef = React.useRef<null | editor.IStandaloneCodeEditor>(null);
+
+    const onMount = (editor: editor.IStandaloneCodeEditor) => {
+        monacoRef.current = editor;
+
+        // Sadly it does not formatDocument when readOnly is true in the first place
+        // Also timeout seems to be needed, otherwise it does not work
+        // No other hook is available at time of writing
+        setTimeout(() => {
+            monacoRef.current
+                ?.getAction("editor.action.formatDocument")
+                ?.run()
+                .then(() => editor.updateOptions({ readOnly: true }));
+        }, 100);
+    };
+
     const monacoEditorProps: MonacoEditorProps = {
-        theme: "vs-light",
-        editorDidMount: (editor) => {
-            // Sadly it does not formatDocument when readOnly is true in the first place
-            // Also timeout seems to be needed, otherwise it does not work
-            // No other hook is available at time of writing
-            setTimeout(() => {
-                // Not sure what is the issue here. TS is not happy, need casting to any
-                // eslint-disable-next-line
-                (editor as any)
-                    .getAction("editor.action.formatDocument")
-                    .run()
-                    .then(() => editor.updateOptions({ readOnly: true }));
-            }, 100);
-        },
-        options: {
-            wordWrap: "on",
-            readOnly: false,
-            automaticLayout: true,
-            snippetSuggestions: "none",
-            codeLens: false,
-            contextmenu: false,
-            formatOnPaste: true,
-            inlayHints: {
-                enabled: "off",
-            },
-            inlineSuggest: {
-                enabled: false,
-            },
-            lightbulb: {
-                enabled: editor.ShowLightbulbIconMode.Off,
-            },
-            parameterHints: {
-                enabled: false,
-            },
-            quickSuggestions: false,
-            minimap: {
-                enabled: false,
-            },
-        },
-        value: values,
+        onMount,
+        defaultValue: values,
         language: "json",
     };
 

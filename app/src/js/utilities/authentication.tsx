@@ -159,7 +159,7 @@ const getAccessTokenTtl = (): undefined | number => {
 const applyAuthenticationInterceptor = (
     axios: AxiosInstance,
     disableUpdateLastAlive = false,
-    url: null | string = "/authentication/token/refresh"
+    url: null | string = "/authentication/token/refresh",
 ): void => {
     if (!axios.interceptors) {
         throw new Error("Invalid axios instance" + axios);
@@ -170,7 +170,7 @@ const applyAuthenticationInterceptor = (
 
 const authenticationInterceptor = (
     disableUpdateLastAlive = false,
-    url: null | string = "/authentication/token/refresh"
+    url: null | string = "/authentication/token/refresh",
 ) => {
     return async (requestConfig: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
         // Refresh token is needed to do any authenticated requests
@@ -206,12 +206,12 @@ const authenticationInterceptor = (
                     undefined,
                     {
                         status: 401,
-                    } as AxiosResponse
+                    } as AxiosResponse,
                 );
                 declineQueue(axiosError);
 
                 throw new Error(
-                    "Unable to refresh access token for request due to token refresh error " + error.message
+                    "Unable to refresh access token for request due to token refresh error " + error.message,
                 );
             }
         }
@@ -227,7 +227,7 @@ const authenticationInterceptor = (
 
 const refreshAccessTokenWhenNeeded = async (
     disableUpdateLastAlive = false,
-    url: null | string = "/authentication/token/refresh"
+    url: null | string = "/authentication/token/refresh",
 ): Promise<TokenType | undefined> => {
     let accessToken = getAccessToken();
     if (url !== null && (!accessToken || isTokenExpired(accessToken))) {

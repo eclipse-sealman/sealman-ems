@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useFormikContext } from "formik";
-import { Box } from "@mui/material";
 import { Button, ButtonProps } from "@arteneo/forge";
+import { Box } from "@mui/material";
+import { useFormikContext } from "formik";
+import React from "react";
 
 interface AuthenticationViewProps extends ButtonProps {
     children: React.ReactNode;

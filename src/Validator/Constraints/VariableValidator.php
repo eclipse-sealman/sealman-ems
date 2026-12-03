@@ -21,6 +21,7 @@ use App\Entity\TemplateVersionVariable;
 use App\Service\Helper\VariableManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class VariableValidator extends ConstraintValidator
 {
@@ -28,6 +29,10 @@ class VariableValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof Variable) {
+            throw new UnexpectedTypeException($constraint, Variable::class);
+        }
+
         if ($protocol instanceof TemplateVersionVariable) {
             $origin = $protocol->getTemplateVersion();
         } elseif ($protocol instanceof DeviceVariable) {

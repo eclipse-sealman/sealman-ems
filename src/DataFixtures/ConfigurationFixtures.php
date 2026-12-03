@@ -45,7 +45,7 @@ class ConfigurationFixtures extends AbstractFixtureGroupProd implements Dependen
     public function getDependencies(): array
     {
         return [
-            CertificateTypeFixtures::class,
+            SystemUserFixtures::class,
         ];
     }
 }

@@ -9,8 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box } from "@mui/system";
 import {
     ApiOutlined,
     CellTowerOutlined,
@@ -27,6 +25,8 @@ import {
     StarOutlined,
 } from "@mui/icons-material";
 import { Badge, Icon, Tooltip } from "@mui/material";
+import { Box } from "@mui/system";
+import React from "react";
 import { Translation } from "react-i18next";
 
 interface DeviceTypeIconRepresentationProps {

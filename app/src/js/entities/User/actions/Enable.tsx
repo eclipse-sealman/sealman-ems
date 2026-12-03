@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import _ from "lodash";
-import { PowerSettingsNewOutlined } from "@mui/icons-material";
 import {
     Optional,
     ResultButtonDialogFormAlertFieldset,
     ResultButtonDialogFormAlertFieldsetProps,
 } from "@arteneo/forge";
-import { UserInterface } from "~app/entities/User/definitions";
-import UserCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/UserCertificateAutomaticBehaviorCollection";
+import { PowerSettingsNewOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import _ from "lodash";
+import React from "react";
 import { changeSubmitValuesCertificateAutomaticBehaviorCollection } from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
+import UserCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/UserCertificateAutomaticBehaviorCollection";
+import { UserInterface } from "~app/entities/User/definitions";
 
 type EnableProps = Optional<ResultButtonDialogFormAlertFieldsetProps, "dialogProps">;
 

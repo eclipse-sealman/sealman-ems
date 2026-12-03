@@ -23,7 +23,7 @@ i18n.use(LanguageDetector)
             },
         },
         fallbackLng: "en",
-        debug: process.env.NODE_ENV === "development" ? true : false,
+        debug: import.meta.env.DEV ? true : false,
         ns: ["translations"],
         defaultNS: "translations",
         returnNull: false,

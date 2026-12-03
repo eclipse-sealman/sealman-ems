@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ButtonLink, ResultRedirectTableQueryProps } from "@arteneo/forge";
 import { DataObjectOutlined } from "@mui/icons-material";
+import React from "react";
 
 type RedirectDeviceTypeCustomDataMappingsProps = Omit<ResultRedirectTableQueryProps, "to">;
 

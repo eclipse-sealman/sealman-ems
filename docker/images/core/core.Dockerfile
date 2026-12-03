@@ -9,19 +9,27 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-FROM php:8.5.12-fpm-alpine3.24
+FROM php:8.5.13-fpm-alpine@sha256:1712c76e2d29b8a3e966642fb120b02fa0c72616f8dc667b54ccd26e582d7856 AS core_php_license
+
+COPY /docker/images/core/assets/licenses /var/www/application/licenses
+
+RUN php /var/www/application/licenses/build-php-license.php "${PHP_VERSION}"
+
+FROM php:8.5.13-fpm-alpine@sha256:1712c76e2d29b8a3e966642fb120b02fa0c72616f8dc667b54ccd26e582d7856
+
+COPY --from=core_php_license "/var/www/application/licenses/manual-licenses.csv" "/var/www/application/licenses/manual-licenses.csv"
 
 RUN apk add --no-cache \ 
     # WWW server
     nginx \ 
     # Monitor and control processes
-    supervisor \ 
-    # Support for Let's Encrypt certificates on manually-administrated websites to enable HTTPS
-    certbot \ 
+    s6-overlay \ 
     # Shell (i.e. brings array support for scripts)
     bash \ 
     # Includes mysqldump
     mysql-client \
+    # Adds missing caching_sha2_password.so which fixes support caching_sha2_password as authentication method
+    mariadb-connector-c \
     # Support for timezone on alpine. Utilized by TZ environmental variable
     tzdata \ 
     # Required by gd 
@@ -30,6 +38,8 @@ RUN apk add --no-cache \
     icu-dev \
     # Required by zip
     libzip-dev\ 
+    # Lets Encrypt client, used to automatically obtain and renew certificates for HTTPS support.
+    acme.sh\ 
     # Data compression used by maintenance scripts. Also required by zip
     zip\
     # Log rotate
@@ -37,6 +47,5 @@ RUN apk add --no-cache \
     # Install required PHP extentions
     && docker-php-ext-install pdo_mysql gd intl zip
 
-COPY /docker/images/core/assets/licenses /var/www/application/licenses
-RUN --mount=type=bind,source=/docker/images/core/assets/licenses-apk-dump.sh,target=/var/www/application/licenses/licenses-apk-dump.sh \
-    /var/www/application/licenses/licenses-apk-dump.sh
+RUN --mount=type=bind,source=/docker/images/core/assets/licenses/licenses-apk-dump.php,target=/var/www/application/licenses/licenses-apk-dump.php \
+    php /var/www/application/licenses/licenses-apk-dump.php

@@ -142,7 +142,7 @@ class DeviceCommunicationApiClient extends ApiClient
 
     public function findDeviceCommunicationRequest(
         DeviceCommunicationRequestTypeEnum $requestType,
-        CommunicationProcedure $communicationProcedure
+        CommunicationProcedure $communicationProcedure,
     ): ?DeviceCommunicationApiClientRequest {
         $suspect = null;
 

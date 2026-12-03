@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box } from "@mui/material";
 import { useDialog } from "@arteneo/forge";
-import DisplaySecretVariables from "~app/components/Display/DisplaySecretVariables";
-import Pre from "~app/components/Common/Pre";
+import { Box } from "@mui/material";
+import React from "react";
 import ButtonCopyToClipboard from "~app/components/Common/ButtonCopyToClipboard";
 import DisplaySurfaceTitle from "~app/components/Common/DisplaySurfaceTitle";
+import Pre from "~app/components/Common/Pre";
+import DisplaySecretVariables from "~app/components/Display/DisplaySecretVariables";
 
 const DialogShowDeviceSecretContent = () => {
     const { payload } = useDialog();

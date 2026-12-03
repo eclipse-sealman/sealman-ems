@@ -15,11 +15,16 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class SecretValueValidator extends ConstraintValidator
 {
     public function validate($deviceSecret, Constraint $constraint): void
     {
+        if (!$constraint instanceof SecretValue) {
+            throw new UnexpectedTypeException($constraint, SecretValue::class);
+        }
+
         if (!$deviceSecret) {
             return;
         }

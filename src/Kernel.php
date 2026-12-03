@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace App;
 
 use App\DependencyInjection\DoctrineSslExtension;
+use Carve\ApiBundle\ModelDescriber\FormModelDescriber;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -32,6 +33,9 @@ class Kernel extends BaseKernel implements CompilerPassInterface
 
     public function process(ContainerBuilder $container): void
     {
+        $formModelDescriberService = $container->getDefinition('nelmio_api_doc.model_describers.form');
+        $formModelDescriberService->setClass(FormModelDescriber::class);
+
         // This is thightly coupled with "security.firewalls.keep_ttl_refresh" definition in config/packages/security.yaml
         // It changes ttl_update configuration to false for this authenticator
         $refreshTokenAuthenticator = $container->getDefinition('security.authenticator.refresh_jwt.keep_ttl_refresh');

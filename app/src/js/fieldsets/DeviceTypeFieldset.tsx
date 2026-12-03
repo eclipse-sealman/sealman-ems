@@ -10,10 +10,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
 import DeviceTypeFieldsetContent, {
     DeviceTypeFieldsetContentProps,
 } from "~app/fieldsets/content/DeviceTypeFieldsetContent";
+import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
 
 type DeviceTypeFieldsetProps = DeviceTypeFieldsetContentProps & Omit<CrudFormViewProps, "children">;
 

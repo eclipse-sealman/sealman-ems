@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import axios from "axios";
+import React from "react";
 import {
     getAccessTokenTtl,
     getRefreshToken,

@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
-import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
-import { getIn } from "formik";
-import { format } from "date-fns";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { Box } from "@mui/material";
+import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
+import { format } from "date-fns";
+import { getIn } from "formik";
+import React from "react";
 
 const CreatedAtByColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     if (typeof columnName === "undefined") {

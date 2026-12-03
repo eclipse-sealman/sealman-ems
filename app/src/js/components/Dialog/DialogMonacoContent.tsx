@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { editor } from "monaco-editor/esm/vs/editor/editor.api";
-import { Box } from "@mui/material";
 import { useDialog, resolveDialogPayload, ResolveDialogPayloadType } from "@arteneo/forge";
+import { Box } from "@mui/material";
+import { type editor } from "monaco-editor";
 import { Resizable } from "re-resizable";
-import MonacoEditor, { MonacoEditorProps } from "react-monaco-editor";
+import React from "react";
+import { MonacoEditor, MonacoEditorProps } from "~app/components/Common/MonacoEditor";
 
 type MonacoLanguageType = "plain" | "json";
 
@@ -32,56 +32,33 @@ const DialogMonacoContent = ({
     monacoEditorProps = {},
 }: DialogMonacoContentProps) => {
     const { payload, initialized } = useDialog();
+    const monacoRef = React.useRef<null | editor.IStandaloneCodeEditor>(null);
 
     const resolvedContent = resolveDialogPayload<string>(content, payload, initialized);
     const resolvedLanguage = resolveDialogPayload<MonacoLanguageType>(language, payload, initialized);
     const resolvedMonacoEditorProps = resolveDialogPayload<MonacoEditorProps>(monacoEditorProps, payload, initialized);
 
-    const internalMonacoEditorProps: MonacoEditorProps = {
-        theme: "vs-light",
-        editorDidMount: (editor) => {
-            if (disableFormatOnMount) {
-                return;
-            }
+    const onMount = (editor: editor.IStandaloneCodeEditor) => {
+        monacoRef.current = editor;
 
-            // Sadly it does not formatDocument when readOnly is true in the first place
-            // Also timeout seems to be needed, otherwise it does not work
-            // No other hook is available at time of writing
-            setTimeout(() => {
-                // Not sure what is the issue here. TS is not happy, need casting to any
-                // eslint-disable-next-line
-                (editor as any)
-                    .getAction("editor.action.formatDocument")
-                    .run()
-                    .then(() => editor.updateOptions({ readOnly: true }));
-            }, 100);
-        },
-        options: {
-            wordWrap: "on",
-            readOnly: false,
-            automaticLayout: true,
-            snippetSuggestions: "none",
-            codeLens: false,
-            contextmenu: false,
-            formatOnPaste: true,
-            inlayHints: {
-                enabled: "off",
-            },
-            inlineSuggest: {
-                enabled: false,
-            },
-            lightbulb: {
-                enabled: editor.ShowLightbulbIconMode.Off,
-            },
-            parameterHints: {
-                enabled: false,
-            },
-            quickSuggestions: false,
-            minimap: {
-                enabled: false,
-            },
-        },
-        value: resolvedContent,
+        if (disableFormatOnMount) {
+            return;
+        }
+
+        // Sadly it does not formatDocument when readOnly is true in the first place
+        // Also timeout seems to be needed, otherwise it does not work
+        // No other hook is available at time of writing
+        setTimeout(() => {
+            monacoRef.current
+                ?.getAction("editor.action.formatDocument")
+                ?.run()
+                .then(() => editor.updateOptions({ readOnly: true }));
+        }, 100);
+    };
+
+    const internalMonacoEditorProps: MonacoEditorProps = {
+        onMount,
+        defaultValue: resolvedContent,
     };
 
     if (resolvedLanguage === "json") {

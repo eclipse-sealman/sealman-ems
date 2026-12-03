@@ -50,10 +50,10 @@ class PkiScepEncodingTest extends AbstractTestCase
                             $hashAlgorithm->value
                         );
                         $resultArray[$testCaseName] = [
-                           'caPkiType' => $caPkiType,
-                           'pkiType' => $pkiType,
-                           'caHashAlgorithm' => $caHashAlgorithm,
-                           'hashAlgorithm' => $hashAlgorithm,
+                            'caPkiType' => $caPkiType,
+                            'pkiType' => $pkiType,
+                            'caHashAlgorithm' => $caHashAlgorithm,
+                            'hashAlgorithm' => $hashAlgorithm,
                         ];
                     }
                 }
@@ -155,10 +155,10 @@ authorityKeyIdentifier = keyid:always,issuer:always
             $scepPkiProvider,
             'generateScepRequestMessage',
             [
-               PkiHashAlgorithm::SHA512,
-               $selfSignPrivate,
-               $caPublicKey,
-               $csr,
+                PkiHashAlgorithm::SHA512,
+                $selfSignPrivate,
+                $caPublicKey,
+                $csr,
             ]
         );
 
@@ -219,10 +219,10 @@ authorityKeyIdentifier = keyid:always,issuer:always
             $scepPkiProvider,
             'generateScepRequestMessage',
             [
-               PkiHashAlgorithm::SHA512,
-               $selfSignPrivate,
-               $caPublicKey,
-               $csr,
+                PkiHashAlgorithm::SHA512,
+                $selfSignPrivate,
+                $caPublicKey,
+                $csr,
             ]
         );
 

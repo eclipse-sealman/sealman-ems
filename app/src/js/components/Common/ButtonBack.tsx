@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Button, ButtonProps } from "@arteneo/forge";
+import { Button, type ButtonProps } from "@arteneo/forge";
 import { KeyboardArrowLeftOutlined } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import { useNavigate } from "react-router";
 
 const ButtonBack = (props: ButtonProps) => {
     const navigate = useNavigate();

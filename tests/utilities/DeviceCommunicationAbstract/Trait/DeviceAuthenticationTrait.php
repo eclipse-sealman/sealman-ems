@@ -15,9 +15,9 @@ declare(strict_types=1);
 
 namespace Tests\Utilities\DeviceCommunicationAbstract\Trait;
 
-use App\Entity\Firmware;
 use App\Enum\AuthenticationMethod;
 use App\Enum\CredentialsSource;
+use App\Exception\UnsupportedValueException;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Utilities\DeviceCommunicationAbstract\Enum\DeviceCertificateState;
 use Tests\Utilities\DeviceCommunicationAbstract\Enum\DeviceSecretState;
@@ -215,9 +215,9 @@ trait DeviceAuthenticationTrait
             $validArray = [DeviceCertificateState::VALID, DeviceCertificateState::VALID_SELF_SIGNED];
             if (!in_array($credentials['certificateState'], $validArray, true)) {
                 return Response::HTTP_UNAUTHORIZED; // 401
-            } else {
-                return Response::HTTP_OK; // 200
             }
+
+            return Response::HTTP_OK; // 200
         }
 
         // Handling credential based authentications - BASIC and DIGEST
@@ -239,10 +239,10 @@ trait DeviceAuthenticationTrait
                 if ($credentials['useDeviceSecret']) {
                     // If device secret is used for authentication - device secret must be valid
                     return $this->getDeviceSecretCredentialsExpectedRequestResponseStatus($credentials);
-                } else {
-                    // Device user is used for authentication - device user must be valid
-                    return $this->getDeviceUserCredentialsExpectedRequestResponseStatus($credentials, true);
                 }
+
+                // Device user is used for authentication - device user must be valid
+                return $this->getDeviceUserCredentialsExpectedRequestResponseStatus($credentials, true);
             }
 
             // If device secret exists it has to be used for authentication if not user is used
@@ -251,10 +251,10 @@ trait DeviceAuthenticationTrait
                 if (in_array($credentials['deviceSecretState'], $nonExistentArray, true)) {
                     // Device secret does not exist - user must be used for authentication
                     return $this->getDeviceUserCredentialsExpectedRequestResponseStatus($credentials, true);
-                } else {
-                    // Device secret exists - it must be used for authentication
-                    return $this->getDeviceSecretCredentialsExpectedRequestResponseStatus($credentials);
                 }
+
+                // Device secret exists - it must be used for authentication
+                return $this->getDeviceSecretCredentialsExpectedRequestResponseStatus($credentials);
             }
         }
 
@@ -313,6 +313,8 @@ trait DeviceAuthenticationTrait
             case DeviceUserState::VALID:
                 return Response::HTTP_OK; // 200
         }
+
+        throw new UnsupportedValueException($credentials);
     }
 
     /**
@@ -331,8 +333,8 @@ trait DeviceAuthenticationTrait
         $validArray = [DeviceSecretState::VALID, DeviceSecretState::EXPIRED, DeviceSecretState::WILL_BE_RENEWED, DeviceSecretState::NAME_SAME_AS_USERNAME];
         if (!in_array($credentials['deviceSecretState'], $validArray, true)) {
             return Response::HTTP_UNAUTHORIZED; // 401
-        } else {
-            return Response::HTTP_OK; // 200
         }
+
+        return Response::HTTP_OK; // 200
     }
 }

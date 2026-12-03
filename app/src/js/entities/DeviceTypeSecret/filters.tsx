@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     BooleanFilter,
     DateTimeFromFilter,
@@ -19,6 +18,7 @@ import {
     SelectEnumFilter,
     TextFilter,
 } from "@arteneo/forge";
+import React from "react";
 import { secretValueBehaviour } from "~app/entities/DeviceTypeSecret/enums";
 
 const filters = {

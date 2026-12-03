@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, BatchFormAlert, BatchFormAlertProps, Text, Textarea, SelectEnum } from "@arteneo/forge";
+import React from "react";
 import { variableType } from "~app/enums/VariableType";
 
 type BatchVariableAddProps = Optional<BatchFormAlertProps, "dialogProps">;

@@ -26,7 +26,7 @@ class AssertDateTime
         /**
          * Leeway in seconds.
          */
-        private int $leeway = 1
+        private int $leeway = 1,
     ) {
     }
 

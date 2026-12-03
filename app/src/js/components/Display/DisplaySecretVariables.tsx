@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { TranslateVariablesInterface } from "@arteneo/forge";
 import { Alert } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { DisplayRowTitleProps } from "~app/components/Display/DisplayRowTitle";
-import VariableInterface from "~app/definitions/VariableInterface";
-import VariablePreColumn from "~app/components/Table/columns/VariablePreColumn";
 import DisplaySecretVariablePanel, {
     DisplaySecretVariablePanelProps,
     DisplaySecretVariablePanelRowsInterface,
 } from "~app/components/Display/DisplaySecretVariablePanel";
+import VariablePreColumn from "~app/components/Table/columns/VariablePreColumn";
+import VariableInterface from "~app/definitions/VariableInterface";
 
 interface DisplaySecretVariablesProps extends Omit<DisplaySecretVariablePanelProps, "result" | "rows"> {
     variables: VariableInterface[];

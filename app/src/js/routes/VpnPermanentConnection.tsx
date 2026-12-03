@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { SearchOffOutlined } from "@mui/icons-material";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
 import getColumns from "~app/entities/VpnPermanentConnection/columns";
 import getFilters from "~app/entities/VpnPermanentConnection/filters";
-import Builder from "~app/components/Crud/Builder";
 
 const VpnPermanentConnection = () => {
     const columns = getColumns();

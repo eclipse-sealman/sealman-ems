@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Dialog, DialogProps, Optional } from "@arteneo/forge";
-import DialogUrlContent, { DialogUrlContentProps } from "~app/components/Dialog/DialogUrlContent";
+import React from "react";
 import DialogButtonCopyToClipboard, {
     DialogButtonCopyToClipboardProps,
 } from "~app/components/Dialog/DialogButtonCopyToClipboard";
 import DialogButtonRedirect, { DialogButtonRedirectProps } from "~app/components/Dialog/DialogButtonRedirect";
+import DialogUrlContent, { DialogUrlContentProps } from "~app/components/Dialog/DialogUrlContent";
 
 type InternalDialogUrlProps = Optional<DialogProps, "children" | "title"> & DialogUrlContentProps;
 

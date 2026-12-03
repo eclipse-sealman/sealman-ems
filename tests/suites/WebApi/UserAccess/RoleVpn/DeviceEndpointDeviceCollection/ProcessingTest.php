@@ -19,8 +19,8 @@ use App\DataFixtures as ProdFixtures;
 use App\Entity\AccessTag;
 use App\Entity\Device;
 use App\Entity\DeviceEndpointDevice;
-use App\Entity\User;
 use App\Enum\AuditLogChangeType;
+use App\Exception\UnsupportedValueException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\DataFixtures as TestFixtures;
@@ -66,7 +66,7 @@ use Tests\Utilities\WebApi\UserAccess\ProcessingTestCase;
  * Note! Elements 1,3,5 should have a test with both UNCHANGED and UPDATE action. UNCHANGED action could pass the test due to invalid data being sent (UNCHANGED would send access tags that are invalid from VPN user perspective and trigger 400 solely based on that and not due to access denied).
  */
 #[Group('full')]
-#[Group('WebApiRoleVpn')] // To be used in CI parallel tests
+#[Group('WebApiRoleVpnC')] // To be used in CI parallel tests
 class ProcessingTest extends AbstractTestCase
 {
     use AssertAuditLogTrait;
@@ -261,7 +261,7 @@ class ProcessingTest extends AbstractTestCase
                 ];
                 break;
             default:
-                static::throwUnsupportedEnum($element->action);
+                throw new UnsupportedValueException($element->action);
         }
 
         return $payload;
@@ -306,7 +306,7 @@ class ProcessingTest extends AbstractTestCase
                 // Exclude from payload to delete
                 break;
             default:
-                static::throwUnsupportedEnum($element->action);
+                throw new UnsupportedValueException($element->action);
         }
 
         return $payload;
@@ -395,7 +395,7 @@ class ProcessingTest extends AbstractTestCase
                         ], null);
                         break;
                     default:
-                        static::throwUnsupportedEnum($element->action);
+                        throw new UnsupportedValueException($element->action);
                 }
 
                 continue;
@@ -461,7 +461,7 @@ class ProcessingTest extends AbstractTestCase
                         ++$endpointDevicesCount;
                         break;
                     default:
-                        static::throwUnsupportedEnum($element->action);
+                        throw new UnsupportedValueException($element->action);
                 }
 
                 continue;

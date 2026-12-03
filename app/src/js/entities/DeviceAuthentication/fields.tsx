@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, Checkbox } from "@arteneo/forge";
+import React from "react";
 import MultiselectDeviceTypeApi from "~app/components/Form/fields/MultiselectDeviceTypeApi";
 
 const fields = {

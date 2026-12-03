@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, DateTimeColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import DayOfWeekColumn from "~app/entities/MaintenanceSchedule/columns/DayOfWeekColumn";
 import SelectCronScheduleColumn from "~app/entities/MaintenanceSchedule/columns/SelectCronScheduleColumn";

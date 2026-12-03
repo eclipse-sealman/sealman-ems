@@ -27,6 +27,7 @@ use App\Service\CommunicationLogManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\HttpFoundation\Response;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 use Tests\Utilities\Utility\Accessor;
 use Tests\Utilities\WebApi\FirmwareUpdatePath\FirmwareUpdatePathTrait;
@@ -44,6 +45,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -127,6 +129,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -189,6 +192,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -255,6 +259,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -327,6 +332,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -401,6 +407,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -466,6 +473,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -534,6 +542,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -598,6 +607,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -658,6 +668,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -730,6 +741,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -804,6 +816,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -880,6 +893,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -966,6 +980,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -1180,6 +1195,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
     {
         if (FirmwareVersionSchema::ANY_SCHEMA === $firmwareSchema) {
             $this->assertSame('Skip any schema', 'Skip any schema');
+
             // Skip any schema - as any version is valid
             return;
         }
@@ -1267,7 +1283,7 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
         $queryBuilder->getQuery()->execute();
     }
 
-    protected function executeProcessFirmwareUpdatePathTest(DeviceType $deviceType, int $deviceId, int $firmwareId, ?string $firmwareVersion, string $feature, FirmwareVersionSchema $firmwareSchema, bool $expectedResult, array|string|null $expectedLogMessage = null, array $logVariables = []
+    protected function executeProcessFirmwareUpdatePathTest(DeviceType $deviceType, int $deviceId, int $firmwareId, ?string $firmwareVersion, string $feature, FirmwareVersionSchema $firmwareSchema, bool $expectedResult, array|string|null $expectedLogMessage = null, array $logVariables = [],
     ) {
         $deviceCommunicationFactory = $this->getService(DeviceCommunicationFactory::class);
         $communicationLogManager = $this->getService(CommunicationLogManager::class);
@@ -1346,7 +1362,6 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
         ?Device $device = null,
         ?Feature $feature = null,
         bool $translate = true,
-        bool $processVariables = true
     ): string {
         return Accessor::invoke(
             $communicationLogManager,
@@ -1357,7 +1372,6 @@ class ProcessFirmwareUpdatePathTest extends AbstractTestCase
                 $device,
                 $feature,
                 $translate,
-                $processVariables,
             ]
         );
     }

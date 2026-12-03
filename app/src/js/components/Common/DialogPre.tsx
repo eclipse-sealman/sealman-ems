@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useTranslation } from "react-i18next";
+import { Button, ButtonProps, Optional, TranslateVariablesInterface, useSnackbar } from "@arteneo/forge";
+import { Close, ContentCopy } from "@mui/icons-material";
 import {
     Dialog as MuiDialog,
     DialogActions,
@@ -19,10 +19,10 @@ import {
     DialogTitle,
     Tooltip,
 } from "@mui/material";
-import { Close, ContentCopy } from "@mui/icons-material";
-import { Button, ButtonProps, Optional, TranslateVariablesInterface, useSnackbar } from "@arteneo/forge";
-import Pre, { PreProps } from "~app/components/Common/Pre";
+import React from "react";
 import CopyToClipBoard from "react-copy-to-clipboard";
+import { useTranslation } from "react-i18next";
+import Pre, { PreProps } from "~app/components/Common/Pre";
 
 interface DialogPreProps {
     open: boolean;

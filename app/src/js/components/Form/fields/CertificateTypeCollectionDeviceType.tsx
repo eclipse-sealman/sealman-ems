@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
-import { Box, FormHelperText, SxProps, Typography } from "@mui/material";
 import { FieldInterface, FieldsInterface, OptionInterface, useForm } from "@arteneo/forge";
+import { Box, FormHelperText, SxProps, Typography } from "@mui/material";
+import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface RequiredHasFieldsForCertificateTypesInterface {
@@ -119,7 +119,7 @@ const CertificateTypeCollectionDeviceType = ({
         values: FormikValues,
         field: string,
         certificateType: OptionInterface,
-        key: string | number
+        key: string | number,
     ) => {
         if (checked) {
             onChange();
@@ -132,7 +132,7 @@ const CertificateTypeCollectionDeviceType = ({
                     return false;
                 }
                 return true;
-            }
+            },
         );
 
         falsifyFieldProps.forEach((row: FalsifyFieldsOnFalseForCertificateTypeInterface) => {
@@ -156,7 +156,7 @@ const CertificateTypeCollectionDeviceType = ({
                     return false;
                 }
                 return true;
-            }
+            },
         );
 
         falsifyCollectionFieldProps.forEach((row: FalsifyCollectionFieldsOnFalseInterface) => {
@@ -181,7 +181,7 @@ const CertificateTypeCollectionDeviceType = ({
                     return false;
                 }
                 return true;
-            }
+            },
         );
 
         const foundFalsifyCollectionFieldsOnChange = falsifyCollectionFieldsOnFalse.find(
@@ -190,7 +190,7 @@ const CertificateTypeCollectionDeviceType = ({
                     return false;
                 }
                 return true;
-            }
+            },
         );
 
         if (foundFalsifyFieldsOnChange || foundFalsifyCollectionFieldsOnChange) {
@@ -201,7 +201,7 @@ const CertificateTypeCollectionDeviceType = ({
                 event: React.SyntheticEvent,
                 checked: boolean,
                 onChange: () => void,
-                values: FormikValues
+                values: FormikValues,
             ) => falsifyFieldsValueOnChange(setFieldValue, checked, onChange, values, field, certificateType, key);
         }
 
@@ -212,13 +212,13 @@ const CertificateTypeCollectionDeviceType = ({
                 }
                 if (
                     row.certificateTypes.find(
-                        (requiredCertificateType) => requiredCertificateType.id == certificateType.id
+                        (requiredCertificateType) => requiredCertificateType.id == certificateType.id,
                     )
                 ) {
                     return true;
                 }
                 return false;
-            }
+            },
         );
 
         if (foundRequired) {

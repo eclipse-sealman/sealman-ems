@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, Form, FormProps, Optional, useHandleCatch } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
 import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 interface ChangePasswordProps extends Optional<FormProps, "endpoint" | "children"> {
     endpointPrefix: string;

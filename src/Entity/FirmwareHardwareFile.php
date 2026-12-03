@@ -103,7 +103,11 @@ class FirmwareHardwareFile implements DenyInterface, TimestampableEntityInterfac
     #[Groups(['representation', 'identification'])]
     public function getRepresentation(): string
     {
-        return (string) $this->getHardware()?->getRepresentation() ?? 'Firmware hardware file';
+        if (null === $this->getHardware()) {
+            return 'Firmware hardware file';
+        }
+
+        return $this->getHardware()->getRepresentation();
     }
 
     #[Groups(['firmwareHardwareFile:public'])]

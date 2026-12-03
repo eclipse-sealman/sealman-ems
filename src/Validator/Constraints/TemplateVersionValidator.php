@@ -24,6 +24,7 @@ use App\Service\Helper\UserTrait;
 use App\Validator\Constraints\Trait\AccessTagsValidatorTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class TemplateVersionValidator extends ConstraintValidator
 {
@@ -34,6 +35,10 @@ class TemplateVersionValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof TemplateVersion) {
+            throw new UnexpectedTypeException($constraint, TemplateVersion::class);
+        }
+
         $deviceType = $protocol->getDeviceType();
         if (!$deviceType) {
             return;
@@ -51,15 +56,20 @@ class TemplateVersionValidator extends ConstraintValidator
         }
     }
 
-    protected function validateVariables(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateVariables(DeviceType $deviceType, $protocol, TemplateVersion $constraint): void
     {
         if (!$deviceType->getHasVariables() && count($protocol->getVariables()) > 0) {
             $this->context->buildViolation($constraint->messageVariablesDisabled)->atPath('variables')->addViolation();
         }
     }
 
-    protected function validateMasquerade(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateMasquerade(DeviceType $deviceType, $protocol, TemplateVersion $constraint): void
     {
+        if (!$this->isAllVpnDevicesGranted()) {
+            // $masquerades and $masqueradeType fields has been removed. Skip validation
+            return;
+        }
+
         if (!$deviceType->getIsMasqueradeAvailable()) {
             if ($protocol->getMasqueradeType()) {
                 $this->context->buildViolation($constraint->messageMasqueradesDisabled)->atPath('masqueradeType')->addViolation();
@@ -93,7 +103,7 @@ class TemplateVersionValidator extends ConstraintValidator
         }
     }
 
-    protected function validateConfigs(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateConfigs(DeviceType $deviceType, $protocol, TemplateVersion $constraint): void
     {
         // Decided not to check hasAlwaysReinstallConfig flag for easier UX during API call
         // Cleanup code added to controller
@@ -164,7 +174,7 @@ class TemplateVersionValidator extends ConstraintValidator
         }
     }
 
-    protected function validateFirmwares(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateFirmwares(DeviceType $deviceType, $protocol, TemplateVersion $constraint): void
     {
         if (!$deviceType->getHasFirmware1()) {
             if ($protocol->getFirmware1()) {
@@ -233,8 +243,13 @@ class TemplateVersionValidator extends ConstraintValidator
         }
     }
 
-    protected function validateEndpointDevices(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateEndpointDevices(DeviceType $deviceType, $protocol, TemplateVersion $constraint): void
     {
+        if (!$this->isAllVpnDevicesGranted()) {
+            // $virtualSubnetCidr and endpointDevices fields has been removed. Skip validation
+            return;
+        }
+
         if (!$deviceType->getIsEndpointDevicesAvailable() && $protocol->getVirtualSubnetCidr()) {
             $this->context->buildViolation($constraint->messageVpnDisabled)->atPath('virtualSubnetCidr')->addViolation();
         }

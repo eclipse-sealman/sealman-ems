@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Alert, Box } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import DisplaySurface from "~app/components/Common/DisplaySurface";
-import TableStaging from "~app/components/Details/Template/TableStaging";
-import TableProduction from "~app/components/Details/Template/TableProduction";
-import { TemplateInterface } from "~app/entities/Template/definitions";
-import Create from "~app/components/Table/toolbar/Create";
-import TemplateVersionDisplay from "~app/components/Details/Template/TemplateVersionDisplay";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import TableProduction from "~app/components/Details/Template/TableProduction";
+import TableStaging from "~app/components/Details/Template/TableStaging";
+import TemplateVersionDisplay from "~app/components/Details/Template/TemplateVersionDisplay";
+import Create from "~app/components/Table/toolbar/Create";
 import { DeviceTypeProvider } from "~app/contexts/DeviceType";
+import { TemplateInterface } from "~app/entities/Template/definitions";
 
 interface TemplateDetailsProps {
     template: TemplateInterface;

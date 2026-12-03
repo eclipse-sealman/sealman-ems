@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import DeviceTypesListColumn from "~app/components/Table/columns/DeviceTypesListColumn";
 

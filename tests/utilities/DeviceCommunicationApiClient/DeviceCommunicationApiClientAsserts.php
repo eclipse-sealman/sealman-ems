@@ -152,7 +152,7 @@ trait DeviceCommunicationApiClientAsserts
 
         $this->testCase->$methodName(
             $device,
-           $this->getAssertMessageSuffix(__FUNCTION__, $request)
+            $this->getAssertMessageSuffix(__FUNCTION__, $request)
         );
     }
 
@@ -165,10 +165,12 @@ trait DeviceCommunicationApiClientAsserts
             $this->throw('ExpectedDeviceConnectionAmount is not set in the request variables', __FUNCTION__, $request);
         }
 
+        // Method available through use of traits. Not easily discoverable by PHPStan
+        /* @phpstan-ignore method.notFound */
         $this->testCase->assertDeviceConnectionsAmountCount(
-           $device,
-           $expectedDeviceConnectionAmount,
-           $this->getAssertMessageSuffix(__FUNCTION__, $request)
+            $device,
+            $expectedDeviceConnectionAmount,
+            $this->getAssertMessageSuffix(__FUNCTION__, $request)
         );
     }
 
@@ -215,7 +217,7 @@ trait DeviceCommunicationApiClientAsserts
         $device = $this->testCase->$methodName(
             $deviceType,
             $deviceIdentifier,
-           $this->getAssertMessageSuffix(__FUNCTION__, $request)
+            $this->getAssertMessageSuffix(__FUNCTION__, $request)
         );
 
         $this->provide(

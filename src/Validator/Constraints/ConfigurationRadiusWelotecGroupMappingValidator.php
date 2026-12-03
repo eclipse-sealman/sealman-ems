@@ -18,16 +18,21 @@ namespace App\Validator\Constraints;
 use App\Enum\RadiusUserRole;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ConfigurationRadiusWelotecGroupMappingValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ConfigurationRadiusWelotecGroupMapping) {
+            throw new UnexpectedTypeException($constraint, ConfigurationRadiusWelotecGroupMapping::class);
+        }
+
         $this->validateRoleVpnEndpointDevices($protocol, $constraint);
         $this->validateNameUniqueness($protocol, $constraint);
     }
 
-    protected function validateRoleVpnEndpointDevices($protocol, Constraint $constraint): void
+    protected function validateRoleVpnEndpointDevices($protocol, ConfigurationRadiusWelotecGroupMapping $constraint): void
     {
         $supportedRoles = [
             RadiusUserRole::VPN,
@@ -40,7 +45,7 @@ class ConfigurationRadiusWelotecGroupMappingValidator extends ConstraintValidato
         }
     }
 
-    protected function validateNameUniqueness($protocol, Constraint $constraint): void
+    protected function validateNameUniqueness($protocol, ConfigurationRadiusWelotecGroupMapping $constraint): void
     {
         $groupNameCount = 0;
 

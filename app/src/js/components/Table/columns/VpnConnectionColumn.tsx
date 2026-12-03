@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
+import { Box } from "@mui/material";
 import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
 import { format } from "date-fns";
-import { Box } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 const VpnConnectionColumn = ({ result, columnName }: ColumnPathInterface) => {

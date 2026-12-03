@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, ButtonProps } from "@arteneo/forge";
 import { VisibilityOutlined } from "@mui/icons-material";
+import React from "react";
 import DialogMonaco, { DialogMonacoProps } from "~app/components/Dialog/DialogMonaco";
 
 interface ButtonDialogMonacoProps extends ButtonProps {

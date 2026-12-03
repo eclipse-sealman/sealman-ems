@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { ButtonProps, ColumnActionInterface, GenericButtonDialog } from "@arteneo/forge";
+import { VisibilityOutlined } from "@mui/icons-material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { VisibilityOutlined } from "@mui/icons-material";
-import { ButtonProps, ColumnActionInterface, GenericButtonDialog } from "@arteneo/forge";
 import DialogDiffValues, { DialogDiffValuesProps } from "~app/entities/AuditLogChange/dialogs/DialogDiffValues";
 import { humanizeEncryptedValues } from "~app/entities/AuditLogChange/encrypted";
 
@@ -47,13 +47,13 @@ const ShowDiffValues = ({ result, ...props }: ShowNewValuesProps) => {
                         humanizeEncryptedValues(
                             payload?.oldValues ?? "{}",
                             t("auditLog.encryptedValue.unchanged"),
-                            t("auditLog.encryptedValue.old")
+                            t("auditLog.encryptedValue.old"),
                         ),
                     newValues: (payload) =>
                         humanizeEncryptedValues(
                             payload?.newValues ?? "{}",
                             t("auditLog.encryptedValue.unchanged"),
-                            t("auditLog.encryptedValue.new")
+                            t("auditLog.encryptedValue.new"),
                         ),
                 },
             }}

@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getFields, TextFilter } from "@arteneo/forge";
-import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
+import React from "react";
 import DeviceFilter from "~app/components/Table/filters/DeviceFilter";
+import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
 
 const filters = {
     deviceType: (

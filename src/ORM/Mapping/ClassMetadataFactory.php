@@ -38,9 +38,6 @@ use Doctrine\ORM\Mapping\ClassMetadataFactory as DoctrineClassMetadataFactory;
  */
 class ClassMetadataFactory extends DoctrineClassMetadataFactory
 {
-    /**
-     * {@inheritDoc}
-     */
     protected function newClassMetadataInstance($className): ClassMetadata
     {
         $classMetadata = parent::newClassMetadataInstance($className);

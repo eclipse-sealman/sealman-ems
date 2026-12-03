@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     getColumns,
     BooleanColumn,
@@ -17,23 +16,24 @@ import {
     CollectionRepresentationColumn,
     RepresentationColumn,
 } from "@arteneo/forge";
-import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
-import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
-import CertificateColumn from "~app/components/Table/columns/CertificateColumn";
-import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import CidrEnumColumn from "~app/components/Table/columns/CidrEnumColumn";
-import UptimeColumn from "~app/components/Table/columns/UptimeColumn";
-import VpnExpand from "~app/entities/Device/actions/VpnExpand";
-import LogsExpand from "~app/entities/Device/actions/LogsExpand";
-import FormatBytesColumn from "~app/components/Table/columns/FormatBytesColumn";
-import CertificateExpiredColumn from "~app/components/Table/columns/CertificateExpiredColumn";
+import React from "react";
 import CertificatesExpand from "~app/components/Table/actions/CertificatesExpand";
-import CertificateTextColumn from "~app/components/Table/columns/CertificateTextColumn";
+import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import CertificateBooleanColumn from "~app/components/Table/columns/CertificateBooleanColumn";
+import CertificateColumn from "~app/components/Table/columns/CertificateColumn";
 import CertificateDateTimeSecondsColumn from "~app/components/Table/columns/CertificateDateTimeSecondsColumn";
+import CertificateExpiredColumn from "~app/components/Table/columns/CertificateExpiredColumn";
+import CertificateTextColumn from "~app/components/Table/columns/CertificateTextColumn";
+import CidrEnumColumn from "~app/components/Table/columns/CidrEnumColumn";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
+import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
+import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
+import FormatBytesColumn from "~app/components/Table/columns/FormatBytesColumn";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import UptimeColumn from "~app/components/Table/columns/UptimeColumn";
+import LogsExpand from "~app/entities/Device/actions/LogsExpand";
+import VpnExpand from "~app/entities/Device/actions/VpnExpand";
 
 const columns = {
     deviceType: <DeviceTypeColumn />,

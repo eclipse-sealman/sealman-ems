@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import _ from "lodash";
-import { GppBadOutlined } from "@mui/icons-material";
 import {
     ResultButtonDialogAlertConfirm,
     ResultButtonDialogAlertConfirmProps,
     Optional,
     DenyInterface,
 } from "@arteneo/forge";
-import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
+import { GppBadOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import _ from "lodash";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 import { CertificateTypeProps } from "~app/definitions/CertificateTypeDefinitions";
+import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
 import { isDenyHidden } from "~app/utilities/common";
 
 type ResultCertificateDeleteProps = Optional<ResultButtonDialogAlertConfirmProps, "dialogProps"> &

@@ -17,6 +17,7 @@ namespace App\Service;
 
 use App\Entity\CommunicationLog;
 use App\Entity\ConfigLog;
+use App\Entity\Device;
 use App\Entity\DeviceSecret;
 use App\Entity\DiagnoseLog;
 use App\Entity\SecretLog;
@@ -49,6 +50,21 @@ class DeviceSecretManager
         }
 
         $decryptedSecret = $this->encryptionManager->decrypt($deviceSecret->getSecretValue());
+
+        if (false === $decryptedSecret) {
+            return null;
+        }
+
+        return $decryptedSecret;
+    }
+
+    public function getDecryptedFallbackSecretValue(DeviceSecret $deviceSecret): ?string
+    {
+        if (null === $deviceSecret->getFallbackSecretValue()) {
+            return null;
+        }
+
+        $decryptedSecret = $this->encryptionManager->decrypt($deviceSecret->getFallbackSecretValue());
 
         if (false === $decryptedSecret) {
             return null;
@@ -130,6 +146,23 @@ class DeviceSecretManager
         }
 
         return $decryptedContent;
+    }
+
+    public function clearFallbackDeviceSecrets(Device $device): bool
+    {
+        $fallbackCleared = false;
+
+        foreach ($device->getDeviceSecrets() as $deviceSecret) {
+            if (null !== $deviceSecret->getFallbackSecretValue() || $deviceSecret->getFallbackEnabled()) {
+                $this->createCommunicationClearFallbackSecretLog($deviceSecret);
+                $deviceSecret->setFallbackSecretValue(null);
+                $deviceSecret->setFallbackEnabled(false);
+                $fallbackCleared = true;
+                $this->entityManager->persist($deviceSecret);
+            }
+        }
+
+        return $fallbackCleared;
     }
 
     public function generateRandomSecret(DeviceSecret $deviceSecret): string
@@ -214,6 +247,11 @@ class DeviceSecretManager
         return $this->createSecretLog($deviceSecret, SecretOperation::USER_SHOW, 'log.secretLog.userShow');
     }
 
+    public function createUserShowFallbackSecretLog(DeviceSecret $deviceSecret): SecretLog
+    {
+        return $this->createSecretLog($deviceSecret, SecretOperation::USER_SHOW_FALLBACK, 'log.secretLog.userShowFallback');
+    }
+
     public function createUserCreateSecretLog(DeviceSecret $deviceSecret): SecretLog
     {
         return $this->createSecretLog($deviceSecret, SecretOperation::USER_CREATE, 'log.secretLog.userCreate', [], $deviceSecret->getSecretValue());
@@ -222,6 +260,11 @@ class DeviceSecretManager
     public function createUserClearSecretLog(DeviceSecret $deviceSecret): SecretLog
     {
         return $this->createSecretLog($deviceSecret, SecretOperation::USER_CLEAR, 'log.secretLog.userClear', [], null, $deviceSecret->getSecretValue());
+    }
+
+    public function createCommunicationClearFallbackSecretLog(DeviceSecret $deviceSecret): SecretLog
+    {
+        return $this->createSecretLog($deviceSecret, SecretOperation::COMMUNICATION_CLEAR_FALLBACK, 'log.secretLog.communicationClearFallback', [], null, $deviceSecret->getFallbackSecretValue());
     }
 
     public function createUserEditSecretLog(DeviceSecret $deviceSecret, string $previousSecretValue): SecretLog
@@ -236,33 +279,35 @@ class DeviceSecretManager
         switch (true) {
             case $object instanceof DeviceSecret:
                 $secretLog->setDeviceSecret($object);
-                $secretLog->setDevice($object?->getDevice());
-                $secretLog->setDeviceTypeSecret($object?->getDeviceTypeSecret());
-                $secretLog->setDeviceType($object?->getDeviceTypeSecret()?->getDeviceType());
+                $secretLog->setDevice($object->getDevice());
+                $secretLog->setDeviceTypeSecret($object->getDeviceTypeSecret());
+                $secretLog->setDeviceType($object->getDeviceTypeSecret()?->getDeviceType());
                 break;
             case $object instanceof SecretLog:
-                $secretLog->setDeviceSecret($object?->getDeviceSecret());
-                $secretLog->setDevice($object?->getDevice());
-                $secretLog->setDeviceTypeSecret($object?->getDeviceTypeSecret());
-                $secretLog->setDeviceType($object?->getDeviceType());
+                $secretLog->setDeviceSecret($object->getDeviceSecret());
+                $secretLog->setDevice($object->getDevice());
+                $secretLog->setDeviceTypeSecret($object->getDeviceTypeSecret());
+                $secretLog->setDeviceType($object->getDeviceType());
                 break;
             case $object instanceof CommunicationLog:
                 $secretLog->setDeviceSecret(null);
-                $secretLog->setDevice($object?->getDevice());
+                $secretLog->setDevice($object->getDevice());
                 $secretLog->setDeviceTypeSecret(null);
-                $secretLog->setDeviceType($object?->getDevice()?->getDeviceType());
+                $secretLog->setDeviceType($object->getDevice()?->getDeviceType());
                 break;
             case $object instanceof ConfigLog:
                 $secretLog->setDeviceSecret(null);
-                $secretLog->setDevice($object?->getDevice());
+                $secretLog->setDevice($object->getDevice());
                 $secretLog->setDeviceTypeSecret(null);
-                $secretLog->setDeviceType($object?->getDevice()?->getDeviceType());
+                $secretLog->setDeviceType($object->getDevice()?->getDeviceType());
                 break;
+                // Keep case $object instanceof DiagnoseLog for consistency
+                // @phpstan-ignore instanceof.alwaysTrue
             case $object instanceof DiagnoseLog:
                 $secretLog->setDeviceSecret(null);
-                $secretLog->setDevice($object?->getDevice());
+                $secretLog->setDevice($object->getDevice());
                 $secretLog->setDeviceTypeSecret(null);
-                $secretLog->setDeviceType($object?->getDevice()?->getDeviceType());
+                $secretLog->setDeviceType($object->getDevice()?->getDeviceType());
                 break;
             default:
                 throw new \Exception('Unsupported object type: '.get_class($object).'.');
@@ -274,23 +319,17 @@ class DeviceSecretManager
         $secretLog->setPreviousSecretValue($previousSecretValue);
 
         $translateMessageVariables = [
-            '{{ userName }}' => $this->getUser()?->getRepresentation() ?: 'N/A',
-            '{{ identifier }}' => $secretLog?->getDevice()?->getRepresentation() ?: 'N/A',
-            '{{ name }}' => $secretLog?->getDevice()?->getName() ?: 'N/A',
-            '{{ deviceType }}' => $secretLog?->getDeviceType()?->getName() ?: 'N/A',
-            '{{ deviceName }}' => $secretLog?->getDeviceType()?->getDeviceName() ?: 'N/A',
-            '{{ deviceTypeSecretName }}' => $secretLog?->getDeviceTypeSecret()?->getRepresentation() ?: 'N/A',
+            'userName' => $this->getUser()?->getRepresentation() ?: 'N/A',
+            'identifier' => $secretLog->getDevice()?->getRepresentation() ?: 'N/A',
+            'name' => $secretLog->getDevice()?->getName() ?: 'N/A',
+            'deviceType' => $secretLog->getDeviceType()?->getName() ?: 'N/A',
+            'deviceName' => $secretLog->getDeviceType()?->getDeviceName() ?: 'N/A',
+            'deviceTypeSecretName' => $secretLog->getDeviceTypeSecret()?->getRepresentation() ?: 'N/A',
         ];
 
-        $processedMessageVariables = [];
-        foreach ($messageVariables as $messageVariableName => $messageVariableValue) {
-            // Processing variable names from "variableName" to "{{ variableName }}" for convenience
-            $processedMessageVariables['{{ '.$messageVariableName.' }}'] = $messageVariableValue;
-        }
+        $translateMessageVariables = array_merge($translateMessageVariables, $messageVariables);
 
-        $translateMessageVariables = array_merge($translateMessageVariables, $processedMessageVariables);
-
-        $translatedMessage = $this->trans($message, $translateMessageVariables);
+        $translatedMessage = $this->trans($message, $translateMessageVariables, adjustParameterNames: true);
 
         $secretLog->setMessage($translatedMessage);
 

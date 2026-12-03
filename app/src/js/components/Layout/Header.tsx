@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { AppBar, Box, IconButton, Toolbar } from "@mui/material";
 import { MenuOutlined } from "@mui/icons-material";
+import { AppBar, Box, IconButton, Toolbar } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import HeaderVpnConnection from "~app/components/Layout/HeaderVpnConnection";
+import HeaderDiskAlert from "~app/components/Layout/HeaderDiskAlert";
 import HeaderProfile from "~app/components/Layout/HeaderProfile";
 import HeaderSession from "~app/components/Layout/HeaderSession";
-import HeaderDiskAlert from "~app/components/Layout/HeaderDiskAlert";
+import HeaderVpnConnection from "~app/components/Layout/HeaderVpnConnection";
 import { useSidebar } from "~app/contexts/Sidebar";
 import { useUser } from "~app/contexts/User";
 import logoSidebar from "~images/logo-sidebar.svg";

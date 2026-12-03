@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultInterface } from "@arteneo/forge";
+import React from "react";
 import ResultDownload, { ResultDownloadProps } from "~app/components/Table/actions/ResultDownload";
 
 type MaintenanceDownloadProps = Omit<ResultDownloadProps, "endpoint">;

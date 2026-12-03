@@ -43,10 +43,6 @@ class FirmwareHardwareFileDeny extends AbstractApiDuplicateObjectDeny
             }
         }
 
-        if ($this->isAnyProductionTemplateVersionUsingTemplateComponent($firmware)) {
-            return 'accessDeniedUsedByProductionTemplateVersion';
-        }
-
         return null;
     }
 

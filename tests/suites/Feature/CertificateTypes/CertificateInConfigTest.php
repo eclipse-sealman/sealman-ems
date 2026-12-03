@@ -21,6 +21,7 @@ use App\Entity\TemplateVersion;
 use App\Enum\ConfigGenerator;
 use App\Enum\Feature;
 use App\Enum\TemplateVersionType;
+use App\Exception\UnsupportedValueException;
 use Carve\ApiBundle\Helper\Arr;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
@@ -287,6 +288,8 @@ class CertificateInConfigTest extends AbstractCertificateTypeTestCase
             case 'VPN Container Client': return $this->getJsonCertificateValueFromResponse();
             case 'Edge gateway with VPN Container Client': return $this->getJsonCertificateValueFromResponse();
         }
+
+        throw new UnsupportedValueException($this->deviceType->getName());
     }
 
     public function getConfigContent(): string
@@ -298,6 +301,8 @@ class CertificateInConfigTest extends AbstractCertificateTypeTestCase
             case 'VPN Container Client': return '{"certificate":"{{ scepCertificatePlain }}"}';
             case 'Edge gateway with VPN Container Client': return '{"certificate":"{{ scepCertificatePlain }}"}';
         }
+
+        throw new UnsupportedValueException($this->deviceType->getName());
     }
 
     public function getDeviceUsername(): string
@@ -309,6 +314,8 @@ class CertificateInConfigTest extends AbstractCertificateTypeTestCase
             case 'VPN Container Client': return 'vpnContainerClient';
             case 'Edge gateway with VPN Container Client': return 'edgeGateway';
         }
+
+        throw new UnsupportedValueException($this->deviceType->getName());
     }
 
     public function getDeviceUserPassword(): string
@@ -320,6 +327,8 @@ class CertificateInConfigTest extends AbstractCertificateTypeTestCase
             case 'VPN Container Client': return '123456';
             case 'Edge gateway with VPN Container Client': return '123456';
         }
+
+        throw new UnsupportedValueException($this->deviceType->getName());
     }
 
     public function getDeviceCommunicationUrl(): string
@@ -331,6 +340,8 @@ class CertificateInConfigTest extends AbstractCertificateTypeTestCase
             case 'VPN Container Client': return $this->deviceType->getRoutePrefix().'/configuration/'.$this->device->getUuid();
             case 'Edge gateway with VPN Container Client': return $this->deviceType->getRoutePrefix().'/configuration';
         }
+
+        throw new UnsupportedValueException($this->deviceType->getName());
     }
 
     public function requestDeviceCommunication(): void

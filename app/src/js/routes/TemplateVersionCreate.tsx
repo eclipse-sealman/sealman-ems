@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { ContentCopyOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
+import { ContentCopyOutlined } from "@mui/icons-material";
+import axios from "axios";
 import { FormikValues } from "formik";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import composeGetFields from "~app/entities/TemplateVersion/fields";
-import { TemplateInterface } from "~app/entities/Template/definitions";
 import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
 import { useUser } from "~app/contexts/User";
+import { TemplateInterface } from "~app/entities/Template/definitions";
+import composeGetFields from "~app/entities/TemplateVersion/fields";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const TemplateVersionCreate = () => {
     const { isAccessGranted } = useUser();
@@ -54,7 +54,7 @@ const TemplateVersionCreate = () => {
         const getFields = composeGetFields(
             template.deviceType,
             !isAccessGranted({ admin: true }),
-            !isAccessGranted({ adminVpn: true })
+            !isAccessGranted({ adminVpn: true }),
         );
         const fields = getFields();
 

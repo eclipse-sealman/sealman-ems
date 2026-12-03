@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { TranslateVariablesInterface } from "@arteneo/forge";
 import { Alert } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import { VariableValueInterface } from "~app/components/Details/Device/DevicePredefinedVariablesDisplay";
 import Display, { DisplayProps, DisplayRowsInterface } from "~app/components/Display/Display";
 import { DisplayRowTitleProps } from "~app/components/Display/DisplayRowTitle";
 import VariablePreColumn from "~app/components/Table/columns/VariablePreColumn";
-import { VariableValueInterface } from "~app/components/Details/Device/DevicePredefinedVariablesDisplay";
 
 interface DisplayVariablesProps extends Omit<DisplayProps, "result" | "rows"> {
     variables: VariableValueInterface[];

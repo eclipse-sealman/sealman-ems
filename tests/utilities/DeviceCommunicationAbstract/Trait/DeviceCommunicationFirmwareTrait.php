@@ -30,8 +30,6 @@ trait DeviceCommunicationFirmwareTrait
 {
     /**
      * Method assumes that DeviceType and Device are already setup for $testScenario - to increase performance.
-     *
-     * @return array<DeviceType, Device, array>
      */
     public function executeDeviceFirmwareAuthenticationTest(AuthenticationMethod $deviceTypeAuthenticationMethod, AuthenticationMethod $requestAuthenticationMethod, array $credentials): void
     {

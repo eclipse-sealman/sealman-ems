@@ -14,7 +14,7 @@ import { Enum } from "@arteneo/forge";
 type FieldRequirementType = "unused" | "optional" | "requiredInCommunication" | "required";
 const fieldRequirement = new Enum(
     ["unused", "optional", "requiredInCommunication", "required"],
-    "enum.common.fieldRequirement."
+    "enum.common.fieldRequirement.",
 );
 
 const isFieldHidden = (fieldRequirement: FieldRequirementType) => {

@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultButtonDialogAlertConfirm, ResultButtonDialogAlertConfirmProps, Optional } from "@arteneo/forge";
 import { ContentCopyOutlined } from "@mui/icons-material";
+import { AxiosResponse } from "axios";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
-import { AxiosResponse } from "axios";
 
 type CopyDefaultCustomDataMappingsProps = Optional<ResultButtonDialogAlertConfirmProps, "dialogProps"> & {
     deviceType: DeviceTypeInterface;
     onSuccess?: (
         defaultOnSuccess: () => void,
         response: AxiosResponse,
-        setLoading: React.Dispatch<React.SetStateAction<boolean>>
+        setLoading: React.Dispatch<React.SetStateAction<boolean>>,
     ) => void;
 };
 

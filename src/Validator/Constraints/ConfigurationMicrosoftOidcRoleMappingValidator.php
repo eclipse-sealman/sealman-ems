@@ -18,17 +18,22 @@ namespace App\Validator\Constraints;
 use App\Enum\MicrosoftOidcRole;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ConfigurationMicrosoftOidcRoleMappingValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ConfigurationMicrosoftOidcRoleMapping) {
+            throw new UnexpectedTypeException($constraint, ConfigurationMicrosoftOidcRoleMapping::class);
+        }
+
         $this->validateRoleVpnEndpointDevices($protocol, $constraint);
         $this->validateAccessTags($protocol, $constraint);
         $this->validateRoleNameUniqueness($protocol, $constraint);
     }
 
-    protected function validateRoleVpnEndpointDevices($protocol, Constraint $constraint): void
+    protected function validateRoleVpnEndpointDevices($protocol, ConfigurationMicrosoftOidcRoleMapping $constraint): void
     {
         $supportedRoles = [
             MicrosoftOidcRole::VPN,
@@ -41,7 +46,7 @@ class ConfigurationMicrosoftOidcRoleMappingValidator extends ConstraintValidator
         }
     }
 
-    protected function validateAccessTags($protocol, Constraint $constraint): void
+    protected function validateAccessTags($protocol, ConfigurationMicrosoftOidcRoleMapping $constraint): void
     {
         $supportedRoles = [
             MicrosoftOidcRole::SMARTEMS,
@@ -60,7 +65,7 @@ class ConfigurationMicrosoftOidcRoleMappingValidator extends ConstraintValidator
         }
     }
 
-    protected function validateRoleNameUniqueness($protocol, Constraint $constraint): void
+    protected function validateRoleNameUniqueness($protocol, ConfigurationMicrosoftOidcRoleMapping $constraint): void
     {
         $roleNameCount = 0;
 

@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ContentCopyOutlined } from "@mui/icons-material";
+import React from "react";
 import SelectDeviceType from "~app/components/Page/SelectDeviceType";
 
 const TemplateCreateSelectDeviceType = () => {

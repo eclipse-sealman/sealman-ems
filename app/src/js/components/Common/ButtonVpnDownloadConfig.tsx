@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ButtonDownload, ButtonDownloadProps } from "@arteneo/forge";
+import { ButtonDownload, type ButtonDownloadProps } from "@arteneo/forge";
 import { DownloadOutlined } from "@mui/icons-material";
+import React from "react";
 
 const ButtonVpnDownloadConfig = ({ ...props }: ButtonDownloadProps) => {
     return (

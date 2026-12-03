@@ -17,11 +17,16 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class CustomDataVariablePathValidator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof CustomDataVariablePath) {
+            throw new UnexpectedTypeException($constraint, CustomDataVariablePath::class);
+        }
+
         if (null === $value || '' === $value) {
             return;
         }

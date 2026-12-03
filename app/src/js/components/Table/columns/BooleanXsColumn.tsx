@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { BooleanColumn, type BooleanColumnProps } from "@arteneo/forge";
 import React from "react";
-import { BooleanColumn, BooleanColumnProps } from "@arteneo/forge";
 
 const BooleanXsColumn = (props: BooleanColumnProps) => {
     return <BooleanColumn {...{ chipProps: { sx: { fontSize: 12, height: 18 } }, ...props }} />;

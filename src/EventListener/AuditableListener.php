@@ -24,7 +24,6 @@ use App\Model\AuditableInterface;
 use App\Serializer\Normalizer\AuditableNormalizer;
 use App\Service\AuditableManager;
 use App\Service\Helper\EntityManagerTrait;
-use Carve\ApiBundle\Helper\Arr;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
@@ -34,7 +33,6 @@ use Doctrine\ORM\PersistentCollection;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Serializer\Mapping\Factory\ClassMetadataFactoryInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
-use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
 /**
@@ -136,10 +134,10 @@ class AuditableListener
             }
 
             $mapping = $classMetadata->getFieldMapping($field);
-            switch ($mapping['type']) {
+            switch ($mapping->type) {
                 case Types::STRING:
-                    if (null !== Arr::get($mapping, 'enumType')) {
-                        $enumClass = $mapping['enumType'];
+                    $enumClass = $mapping->enumType;
+                    if (null !== $enumClass) {
                         // tryFrom will return null when it fails to create enum from value
                         $oldValue = null !== $changeSet[0] ? $enumClass::tryFrom($changeSet[0]) : null;
                         $oldEntity->$setter($oldValue);
@@ -315,9 +313,9 @@ class AuditableListener
 
                     if (!$hasChanged) {
                         return AuditableInterface::VALUE_ENCRYPTED_UNCHANGED;
-                    } else {
-                        return AuditableInterface::VALUE_ENCRYPTED_CHANGED;
                     }
+
+                    return AuditableInterface::VALUE_ENCRYPTED_CHANGED;
                 };
             }
         }

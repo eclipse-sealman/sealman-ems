@@ -26,7 +26,7 @@ class AppController extends AbstractController
      * Priority allows it to be loaded last (-100 is just an arbitrary value).
      */
     #[Route('/{any}', requirements: ['any' => '.+'], priority: -100)]
-    public function app(null|string $any = null): Response
+    public function app(?string $any = null): Response
     {
         return $this->render('app.html.twig');
     }

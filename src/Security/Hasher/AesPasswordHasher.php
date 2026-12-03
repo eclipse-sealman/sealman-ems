@@ -49,7 +49,7 @@ class AesPasswordHasher implements LegacyPasswordHasherInterface
         return false;
     }
 
-    public function hash(string $plainPassword, null|string $salt = null): string
+    public function hash(string $plainPassword, ?string $salt = null): string
     {
         if ($this->isPasswordTooLong($plainPassword)) {
             throw new InvalidPasswordException();
@@ -60,14 +60,14 @@ class AesPasswordHasher implements LegacyPasswordHasherInterface
         return openssl_encrypt($plainPassword, self::CIPHER, $this->aesPasswordEncryptionKey, 0, $salt ? substr($salt, 0, $ivlen) : '');
     }
 
-    public function unHash($hashedPassword, null|string $salt = null)
+    public function unHash($hashedPassword, ?string $salt = null)
     {
         $ivlen = $this->getRequiredSaltLength();
 
         return openssl_decrypt($hashedPassword, self::CIPHER, $this->aesPasswordEncryptionKey, 0, $salt ? substr($salt, 0, $ivlen) : '');
     }
 
-    public function verify(string $hashedPassword, string $plainPassword, null|string $salt = null): bool
+    public function verify(string $hashedPassword, string $plainPassword, ?string $salt = null): bool
     {
         if ('' === $plainPassword || $this->isPasswordTooLong($plainPassword)) {
             return false;

@@ -18,11 +18,16 @@ namespace App\Validator\Constraints;
 use App\Entity\DeviceType;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class DeviceTemplateApplyValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof DeviceTemplateApply) {
+            throw new UnexpectedTypeException($constraint, DeviceTemplateApply::class);
+        }
+
         $template = $protocol->getTemplate();
 
         if (!$template) {
@@ -97,7 +102,7 @@ class DeviceTemplateApplyValidator extends ConstraintValidator
         $this->validateFirmwares($deviceType, $protocol, $constraint);
     }
 
-    protected function validateConfigs(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateConfigs(DeviceType $deviceType, $protocol, DeviceTemplateApply $constraint): void
     {
         // Decided not to check hasAlwaysReinstallConfig flag for easier UX during API call
         // Cleanup code added to controller
@@ -114,7 +119,7 @@ class DeviceTemplateApplyValidator extends ConstraintValidator
         }
     }
 
-    protected function validateFirmwares(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateFirmwares(DeviceType $deviceType, $protocol, DeviceTemplateApply $constraint): void
     {
         if (!$deviceType->getHasFirmware1() && $protocol->getReinstallFirmware1()) {
             $this->context->buildViolation($constraint->messageFirmware1Disabled)->atPath('reinstallFirmware1')->addViolation();

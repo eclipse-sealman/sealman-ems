@@ -55,6 +55,7 @@ class Scenario2Test extends AbstractTestCase
         return [
             'prod',
             TestFixtures\Configuration\DisablePasswordRequirementsFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

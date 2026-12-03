@@ -13,6 +13,7 @@
 
 namespace App\EventSubscriber;
 
+use App\Entity\User;
 use App\Exception\MissingGroupException;
 use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\RadiusManagerTrait;
@@ -35,20 +36,25 @@ class RadiusCheckCredentialsSubscriber implements EventSubscriberInterface
 
     public function onCheckPassport(CheckPassportEvent $event)
     {
-        if (!$event->getPassport() || !$event->getPassport()->hasBadge(UserBadge::class)) {
+        $passport = $event->getPassport();
+        if (!$passport->hasBadge(UserBadge::class)) {
             return;
         }
 
-        $user = $event->getPassport()->getBadge(UserBadge::class)->getUser();
+        $user = $passport->getBadge(UserBadge::class)->getUser();
+        if (!$user instanceof User) {
+            return;
+        }
+
         if (!$user->getRadiusUser()) {
             return;
         }
 
-        if (!$event->getPassport()->hasBadge(PasswordCredentials::class)) {
+        if (!$passport->hasBadge(PasswordCredentials::class)) {
             return;
         }
 
-        $passwordCredentials = $event->getPassport()->getBadge(PasswordCredentials::class);
+        $passwordCredentials = $passport->getBadge(PasswordCredentials::class);
 
         if ($passwordCredentials->isResolved()) {
             return;

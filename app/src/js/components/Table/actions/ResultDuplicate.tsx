@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import _ from "lodash";
-import { ContentCopyOutlined } from "@mui/icons-material";
 import { ResultInterface, Optional, useTable } from "@arteneo/forge";
+import { ContentCopyOutlined } from "@mui/icons-material";
+import _ from "lodash";
+import React from "react";
 import ButtonDialogAlertBoldConfirm, {
     ButtonDialogAlertBoldConfirmProps,
 } from "~app/components/Common/ButtonDialogAlertBoldConfirm";
@@ -63,7 +63,7 @@ const ResultDuplicate = ({ result, dialogProps, ...props }: ResultDuplicateProps
                 denyKey: "duplicate",
                 dialogProps: _.merge(
                     internalDialogProps,
-                    dialogProps(result)
+                    dialogProps(result),
                 ) as ButtonDialogAlertBoldConfirmProps["dialogProps"],
                 ...props,
             }}

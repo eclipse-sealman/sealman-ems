@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { ExportQueryFieldInterface } from "@arteneo/forge";
 import { HistoryOutlined } from "@mui/icons-material";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
 import getColumns from "~app/entities/CommunicationLog/columns";
 import getFilters from "~app/entities/CommunicationLog/filters";
-import Builder from "~app/components/Crud/Builder";
-import { ExportQueryFieldInterface } from "@arteneo/forge";
 
 const CommunicationLog = () => {
     const columns = getColumns();

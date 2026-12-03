@@ -43,29 +43,29 @@ class CertificateTypeManager
 
     // Event listener might generate or revoke certificate
     #[AsEventListener()]
-     public function onDeviceUpdatedEvent(DeviceUpdatedEvent $event)
-     {
-         $this->executeCertificateTypeAutomaticBehavior($event->getDevice());
-     }
+    public function onDeviceUpdatedEvent(DeviceUpdatedEvent $event)
+    {
+        $this->executeCertificateTypeAutomaticBehavior($event->getDevice());
+    }
 
     // Event listener might generate or revoke certificate
     #[AsEventListener()]
-     public function onUserUpdatedEvent(UserUpdatedEvent $event)
-     {
-         $this->executeCertificateTypeAutomaticBehavior($event->getUser());
-     }
+    public function onUserUpdatedEvent(UserUpdatedEvent $event)
+    {
+        $this->executeCertificateTypeAutomaticBehavior($event->getUser());
+    }
 
     #[AsEventListener()]
-     public function onDevicePreRemoveEvent(DevicePreRemoveEvent $event)
-     {
-         $this->onPreRemove($event->getDevice());
-     }
+    public function onDevicePreRemoveEvent(DevicePreRemoveEvent $event)
+    {
+        $this->onPreRemove($event->getDevice());
+    }
 
     #[AsEventListener()]
-     public function onUserPreRemoveEvent(UserPreRemoveEvent $event)
-     {
-         $this->onPreRemove($event->getUser());
-     }
+    public function onUserPreRemoveEvent(UserPreRemoveEvent $event)
+    {
+        $this->onPreRemove($event->getUser());
+    }
 
     // use on every deleted device and user- onDelete
     public function onPreRemove(Device|User $target)
@@ -215,7 +215,7 @@ class CertificateTypeManager
                     if ($target->getRoleVpn()) {
                         return true;
                     }
-                    if ($target->getRoleSmartems() && !$target->getRoleVpn()) {
+                    if ($target->getRoleSmartems()) {
                         return false;
                     }
 
@@ -246,9 +246,10 @@ class CertificateTypeManager
                         return true;
                     }
                     // other roles are false
-                    if (!$target->getRoleAdmin() && !$target->getRoleVpn()) {
+                    if (!$target->getRoleAdmin()) {
                         return false;
                     }
+
                     // admin role is on demand
                     return $useableCertificate->getRevokeCertificate();
                 }

@@ -74,7 +74,7 @@ class VpnProvidersManager
         $provider = $this->getVpnProvider();
 
         try {
-            $vpnConnectedClientsCollection = $provider->updateVpnServerCrl($serverDescription, $crlContentPem);
+            $provider->updateVpnServerCrl($serverDescription, $crlContentPem);
 
             $this->vpnLogManager->createLogs($provider->getLogs(), target: $target);
 
@@ -167,7 +167,7 @@ class VpnProvidersManager
             if (!$provider->isCscInVpnServer($cscCommonName)) {
                 // Making sure logs are created in correct order
                 $this->vpnLogManager->createLogs($provider->getLogs(), target: $target);
-                $provider->addLogModel($this->vpnLogManager->createLogError('log.vpnProviders.deleteCsc.expectedCscMissing', ['cscCommonName' => $cscCommonName ?: 'N/A'], target: $target));
+                $provider->addLogModel($this->vpnLogManager->createLogError('log.vpnProviders.deleteCsc.expectedCscMissing', ['cscCommonName' => $cscCommonName], target: $target));
 
                 // throwing exception, because User/Device might be not deleted if CSC is not removed
                 if ($throwIfCscNotExists) {
@@ -527,10 +527,10 @@ class VpnProvidersManager
     protected function isVpnCscConfigurationDeployed(VpnProviderInterface $provider, VpnCscConfiguration $vpnCscConfiguration, Device|User $target): bool
     {
         if (
-            $target->getCscCertificateSubject() !== $vpnCscConfiguration->getCscCommonName() ||
-            $target->getCscVpnIp() !== $vpnCscConfiguration->getTunnelNetwork() ||
-            $target->getCscVirtualSubnet() !== $vpnCscConfiguration->getCommaDelimitedRemoteNetworks() ||
-            $target->getCscHash() !== $provider->getVpnCscConfigurationHash($vpnCscConfiguration)
+            $target->getCscCertificateSubject() !== $vpnCscConfiguration->getCscCommonName()
+            || $target->getCscVpnIp() !== $vpnCscConfiguration->getTunnelNetwork()
+            || $target->getCscVirtualSubnet() !== $vpnCscConfiguration->getCommaDelimitedRemoteNetworks()
+            || $target->getCscHash() !== $provider->getVpnCscConfigurationHash($vpnCscConfiguration)
         ) {
             return false;
         }
@@ -562,33 +562,21 @@ class VpnProvidersManager
 
     protected function getVpnServerDescription(Device|User $target): ?string
     {
-        switch (true) {
-            case $target instanceof User:
-                return $this->getConfiguration()->getTechniciansOpenvpnServerDescription();
-            case $target instanceof Device:
-                return $this->getConfiguration()->getDevicesOpenvpnServerDescription();
-            default:
-                throw new \Exception('Unsupported object type: '.get_class($target).'. Must be one of: User, Device');
-        }
+        return match (true) {
+            $target instanceof User => $this->getConfiguration()->getTechniciansOpenvpnServerDescription(),
+            $target instanceof Device => $this->getConfiguration()->getDevicesOpenvpnServerDescription(),
+        };
     }
 
     protected function getVpnServerName(VpnProviderInterface $provider, Device|User $target): string
     {
-        switch (true) {
-            case $target instanceof User:
-                $serverName = $this->getConfiguration()->getTechniciansOpenvpnServerIndex();
-                if ($serverName) {
-                    return $serverName;
-                }
-                break;
-            case $target instanceof Device:
-                $serverName = $this->getConfiguration()->getDevicesOpenvpnServerIndex();
-                if ($serverName) {
-                    return $serverName;
-                }
-                break;
-            default:
-                throw new \Exception('Unsupported object type: '.get_class($target).'. Must be one of: User, Device');
+        $serverName = match (true) {
+            $target instanceof User => $this->getConfiguration()->getTechniciansOpenvpnServerIndex(),
+            $target instanceof Device => $this->getConfiguration()->getDevicesOpenvpnServerIndex(),
+        };
+
+        if ($serverName) {
+            return $serverName;
         }
 
         // No server name cached - need to get if via provider
@@ -600,17 +588,10 @@ class VpnProvidersManager
 
         $serverName = $provider->getVpnServerNameByDescription($serverDescription);
 
-        // Persist server name in cache
-        switch (true) {
-            case $target instanceof User:
-                $this->getConfiguration()->setTechniciansOpenvpnServerIndex($serverName);
-                break;
-            case $target instanceof Device:
-                $this->getConfiguration()->setDevicesOpenvpnServerIndex($serverName);
-                break;
-            default:
-                throw new \Exception('Unsupported object type: '.get_class($target).'. Must be one of: User, Device');
-        }
+        match (true) {
+            $target instanceof User => $this->getConfiguration()->setTechniciansOpenvpnServerIndex($serverName),
+            $target instanceof Device => $this->getConfiguration()->setDevicesOpenvpnServerIndex($serverName),
+        };
 
         $this->entityManager->persist($this->getConfiguration());
         $this->entityManager->flush();

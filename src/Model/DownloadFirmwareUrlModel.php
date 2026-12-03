@@ -25,7 +25,7 @@ class DownloadFirmwareUrlModel
         private string $firmwareSecret,
         private string $deviceTypeSlug,
         private string $firmwareUuid,
-        private string $firmwareFilename
+        private string $firmwareFilename,
     ) {
     }
 

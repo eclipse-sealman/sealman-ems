@@ -20,8 +20,26 @@ enum AuthenticationMethod: string
     case NONE = 'none';
     case BASIC = 'basic';
     case DIGEST = 'digest';
-    // case JWT = 'jwt';// TODO remove or implement
     case X509 = 'x509';
     case MTLS = 'mTls';
     case MTLS_SCEP = 'mTlsScep';
+
+    /**
+     * The methods served by the single certificate-based device firewall.
+     *
+     * Kept here so the request matcher, the credential resolver and the passport factory all
+     * agree on one definition instead of repeating the same X509/MTLS/MTLS_SCEP list; adding a
+     * new certificate method then means touching this one place.
+     *
+     * @return list<self>
+     */
+    public static function certificateBased(): array
+    {
+        return [self::X509, self::MTLS, self::MTLS_SCEP];
+    }
+
+    public function isCertificateBased(): bool
+    {
+        return in_array($this, self::certificateBased(), true);
+    }
 }

@@ -16,11 +16,11 @@ declare(strict_types=1);
 namespace Tests\Utilities\DeviceCommunicationApiClient\Requests;
 
 use App\Enum\CommunicationProcedure;
+use Tests\Utilities\ApiClient\ApiClientAssert as Assert;
+use Tests\Utilities\DeviceCommunicationApiClient\DeviceCommunicationApiClientAssert;
 use Tests\Utilities\DeviceCommunicationApiClient\DeviceCommunicationApiClientRequest;
 use Tests\Utilities\DeviceCommunicationApiClient\Enum\DeviceCommunicationRequestTypeEnum;
 use Tests\Utilities\DeviceCommunicationApiClient\Model\DeviceTypeModel;
-use Tests\Utilities\ApiClient\ApiClientAssert as Assert;
-use Tests\Utilities\DeviceCommunicationApiClient\DeviceCommunicationApiClientAssert;
 
 trait EdgeGatewayRequests
 {
@@ -73,7 +73,7 @@ trait EdgeGatewayRequests
                 requestType: DeviceCommunicationRequestTypeEnum::SUCCESSFUL_RESPONSE,
                 asserts: [
                     Assert::RESPONSE_200,
-                     Assert::RESPONSE_JSON,
+                    Assert::RESPONSE_JSON,
                 ],
             );
     }

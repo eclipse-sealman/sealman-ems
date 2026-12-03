@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import { TemplateInterface } from "~app/entities/Template/definitions";
+import React from "react";
 import List, { ListProps } from "~app/components/Crud/List";
+import { TemplateInterface } from "~app/entities/Template/definitions";
 
 interface TableProps extends Optional<ListProps, "endpointPrefix"> {
     template: TemplateInterface;

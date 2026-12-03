@@ -57,7 +57,7 @@ class DeviceAuthenticationManager
     /**
      * @var ?string
      */
-    protected $userIdentifier = null;
+    protected $userIdentifier;
 
     public function getDeviceFailedLoginAttempt(): DeviceFailedLoginAttempt
     {
@@ -147,16 +147,24 @@ class DeviceAuthenticationManager
         $firewallName = $event->getFirewallName();
         $deviceType = $this->deviceCommunicationFactory->getRequestedDeviceType($request);
 
-        // Communication firewall suffix has to match App\Enum\AuthenticationMethod enum to register device failed login attempts
-        $authenticationMethod = null;
+        // Only register failed attempts coming from one of the communication_* firewalls; the
+        // firewall suffix has to start with 'communication_'.<AuthenticationMethod enum value>.
+        $isCommunicationFirewall = false;
         foreach (AuthenticationMethod::cases() as $authenticationMethodCase) {
             if (str_starts_with($firewallName, 'communication_'.$authenticationMethodCase->value)) {
-                $authenticationMethod = $authenticationMethodCase;
+                $isCommunicationFirewall = true;
                 break;
             }
         }
 
         // This means that user failed to login using different firewall than one of communication_* ones
+        if (!$isCommunicationFirewall) {
+            return;
+        }
+
+        // A single firewall can now serve several methods (X509 / mTLS / mTLS-SCEP), so the method
+        // is taken from the resolved DeviceType rather than the firewall name.
+        $authenticationMethod = $deviceType?->getAuthenticationMethod();
         if (!$authenticationMethod) {
             return;
         }

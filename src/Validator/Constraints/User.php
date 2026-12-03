@@ -22,6 +22,7 @@ class User extends Constraint
 {
     public string $messageCannotDisableYourself = 'validation.user.cannotDisableYourself';
     public string $messageCannotDemoteYourself = 'validation.user.cannotDemoteYourself';
+    public string $messageCannotForcePasswordChangeOnYourself = 'validation.user.cannotForcePasswordChangeOnYourself';
     public string $messageOneRoleRequired = 'validation.user.oneRoleRequired';
     public string $messageOneAccessTagRequired = 'validation.user.oneAccessTagRequired';
     public string $messageDisabledExpireAtNotNull = 'validation.user.disabledExpireAtNotNull';

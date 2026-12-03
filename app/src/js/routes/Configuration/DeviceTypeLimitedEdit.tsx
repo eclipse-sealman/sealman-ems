@@ -9,23 +9,23 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios, { AxiosResponse } from "axios";
-import { RouterOutlined } from "@mui/icons-material";
 import { FieldsInterface, Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
+import { RouterOutlined } from "@mui/icons-material";
+import axios, { AxiosResponse } from "axios";
 import { FormikValues } from "formik";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
+import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import EntityInterface from "~app/definitions/EntityInterface";
+import { type CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
 import composeGetFields from "~app/entities/DeviceType/limitedFields";
-import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
-import DeviceTypeLimitedFieldset from "~app/fieldsets/DeviceTypeLimitedFieldset";
 import {
     hasNoneCommunicationProcedure,
     processDeviceTypeLimitedSubmitValues,
     processDeviceTypeCertificateTypesInitialValues,
 } from "~app/entities/DeviceType/utilities";
-import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
-import EntityInterface from "~app/definitions/EntityInterface";
+import DeviceTypeLimitedFieldset from "~app/fieldsets/DeviceTypeLimitedFieldset";
 
 const DeviceTypeLimitedEdit = () => {
     const navigate = useNavigate();
@@ -100,7 +100,7 @@ const DeviceTypeLimitedEdit = () => {
                     processInitialValues: (
                         fields: FieldsInterface,
                         initialValues?: FormikValues,
-                        response?: AxiosResponse
+                        response?: AxiosResponse,
                     ) => processDeviceTypeCertificateTypesInitialValues(fields, requirements, initialValues, response),
                     changeSubmitValues: (values) =>
                         processDeviceTypeLimitedSubmitValues(
@@ -114,7 +114,7 @@ const DeviceTypeLimitedEdit = () => {
                             initialValues.hasFirmware1,
                             initialValues.hasFirmware2,
                             initialValues.hasFirmware3,
-                            hasNoneCommunicationProcedure(initialValues.communicationProcedure)
+                            hasNoneCommunicationProcedure(initialValues.communicationProcedure),
                         ),
                     onSubmitSuccess: (defaultOnSubmitSuccess) => {
                         defaultOnSubmitSuccess();

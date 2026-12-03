@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { getFeatureName } from "~app/entities/Config/utilities";
 

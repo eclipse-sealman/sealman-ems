@@ -15,10 +15,10 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Traits\BlameableEntityTrait;
 use App\Entity\Traits\BlameableEntityInterface;
-use App\Entity\Traits\TimestampableEntityTrait;
+use App\Entity\Traits\BlameableEntityTrait;
 use App\Entity\Traits\TimestampableEntityInterface;
+use App\Entity\Traits\TimestampableEntityTrait;
 use App\Model\AuditableInterface;
 use App\Validator\Constraints\AvailableDeviceType;
 use App\Validator\Constraints\Template as TemplateValidator;

@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import { ColumnPathInterface } from "@arteneo/forge";
-import { useTranslation } from "react-i18next";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { RadarOutlined, SyncLockOutlined } from "@mui/icons-material";
 import { Box, Tooltip } from "@mui/material";
+import { getIn } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 type UsernameColumnProps = ColumnPathInterface;
 

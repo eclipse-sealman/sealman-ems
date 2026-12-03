@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useLocation, useParams } from "react-router-dom";
 import axios from "axios";
+import React from "react";
+import { useLocation, useParams } from "react-router";
 import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
 import { useDetails } from "~app/contexts/Details";
 

@@ -32,6 +32,7 @@ class DeviceAuthenticationTest extends AbstractTestCase
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
             TestFixtures\Configuration\DisablePasswordRequirementsFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

@@ -22,6 +22,7 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\ConstraintDefinitionException;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class TusX509CheckPrivateKeyValidator extends ConstraintValidator
 {
@@ -29,6 +30,10 @@ class TusX509CheckPrivateKeyValidator extends ConstraintValidator
 
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof TusX509CheckPrivateKey) {
+            throw new UnexpectedTypeException($constraint, TusX509CheckPrivateKey::class);
+        }
+
         if (!$value) {
             return;
         }

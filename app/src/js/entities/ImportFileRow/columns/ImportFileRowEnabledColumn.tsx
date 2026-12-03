@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Checkbox, Optional } from "@arteneo/forge";
+import React from "react";
 import FormColumn, { FormColumnProps } from "~app/components/Table/columns/FormColumn";
 
 type ImportFileRowEnabledClumnProps = Optional<FormColumnProps, "formProps">;

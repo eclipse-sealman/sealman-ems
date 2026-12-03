@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, TextColumn } from "@arteneo/forge";
-import MaintenanceNameColumn from "~app/entities/Maintenance/columns/MaintenanceNameColumn";
+import React from "react";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
 import LogLevelColumn from "~app/components/Table/columns/LogLevelColumn";
+import MaintenanceNameColumn from "~app/entities/Maintenance/columns/MaintenanceNameColumn";
 
 const columns = {
     maintenanceId: <TextColumn {...{ path: "maintenance.id" }} />,

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, BatchFormMultiAlert, BatchFormMultiAlertProps, Checkbox, FieldsInterface } from "@arteneo/forge";
-import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
-import { useUser } from "~app/contexts/User";
+import React from "react";
 import SelectApiGroupedByDeviceType from "~app/components/Form/fields/SelectApiGroupedByDeviceType";
+import { useUser } from "~app/contexts/User";
+import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
 
 type BatchTemplateApplyProps = Optional<BatchFormMultiAlertProps, "dialogProps">;
 

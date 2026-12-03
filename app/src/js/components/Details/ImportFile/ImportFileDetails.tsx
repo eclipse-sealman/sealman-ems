@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Box } from "@mui/material";
-import { ImportFileInterface } from "~app/entities/ImportFile/definitions";
-import TableImportFileRowUploaded from "~app/components/Details/ImportFile/TableImportFileRowUploaded";
-import TableImportFileRowFinished from "~app/components/Details/ImportFile/TableImportFileRowFinished";
+import React from "react";
 import ImportFileStart from "~app/components/Details/ImportFile/ImportFileStart";
+import TableImportFileRowFinished from "~app/components/Details/ImportFile/TableImportFileRowFinished";
+import TableImportFileRowUploaded from "~app/components/Details/ImportFile/TableImportFileRowUploaded";
 import { ImportFileProvider } from "~app/contexts/ImportFile";
+import { ImportFileInterface } from "~app/entities/ImportFile/definitions";
 
 interface ImportFileDetailsProps {
     importFile: ImportFileInterface;

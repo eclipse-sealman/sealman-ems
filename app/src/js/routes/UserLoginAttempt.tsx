@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { LoginOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/UserLoginAttempt/columns";
-import getFilters from "~app/entities/UserLoginAttempt/filters";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
 import { useConfiguration } from "~app/contexts/Configuration";
+import getColumns from "~app/entities/UserLoginAttempt/columns";
+import getFilters from "~app/entities/UserLoginAttempt/filters";
 
 const UserLoginAttempt = () => {
     const { isTotpEnabled } = useConfiguration();

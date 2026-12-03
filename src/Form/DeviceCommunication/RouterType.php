@@ -41,6 +41,8 @@ class RouterType extends AbstractType
         $builder->add('Cellular1_uptime');
         $builder->add('Cellular2_IP');
         $builder->add('Cellular2_uptime');
+
+        $builder->add('module_version');
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -49,7 +51,7 @@ class RouterType extends AbstractType
             'data_class' => RouterModel::class,
             'csrf_protection' => false,
             'allow_extra_fields' => true,
-            //Validation groups provided in controller
+            // Validation groups provided in controller
         ]);
     }
 }

@@ -29,9 +29,9 @@ trait TemplateManagerTrait
                 }
 
                 return $device->getTemplate()->getProductionTemplate();
-            } else {
-                return $device->getTemplate()->getProductionTemplate();
             }
+
+            return $device->getTemplate()->getProductionTemplate();
         }
 
         return null;

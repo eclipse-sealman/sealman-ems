@@ -56,8 +56,8 @@ const DialogPreEndpoint = ({
                         setError(
                             t(
                                 response.data.errorMessage,
-                                response.data.errorMessageParameters ?? {}
-                            ) as unknown as string
+                                response.data.errorMessageParameters ?? {},
+                            ) as unknown as string,
                         );
                     } else {
                         setError(t("error.unknownError"));

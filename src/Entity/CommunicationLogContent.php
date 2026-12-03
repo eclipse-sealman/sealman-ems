@@ -36,7 +36,7 @@ class CommunicationLogContent
     #[Groups(['representation', 'identification'])]
     public function getRepresentation(): string
     {
-        return (string) ('CommunicationLogContent');
+        return (string) 'CommunicationLogContent';
     }
 
     public function __construct()

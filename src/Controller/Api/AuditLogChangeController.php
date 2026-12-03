@@ -67,6 +67,6 @@ class AuditLogChangeController extends AbstractApiController
     {
         $object = $this->find($id);
 
-        return $object?->getAuditLogChangeValues();
+        return $object->getAuditLogChangeValues();
     }
 }

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, getColumns, RepresentationColumn, TextColumn } from "@arteneo/forge";
+import React from "react";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
 import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 
 const columns = {
     name: <TextColumn />,

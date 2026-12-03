@@ -30,7 +30,7 @@ trait RouterControllerTrait
 
     abstract protected function getDeviceType(): ?DeviceType;
 
-    abstract protected function preAction(Request $request, null|callable $customApplyDenyAccess = null): Response|ResponseModel|null;
+    abstract protected function preAction(Request $request, ?callable $customApplyDenyAccess = null): Response|ResponseModel|null;
 
     abstract protected function postAction(Request $request, Response|ResponseModel $response): ?Response;
 

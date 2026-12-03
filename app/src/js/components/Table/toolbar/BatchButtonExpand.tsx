@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useTable } from "@arteneo/forge";
-import ButtonExpand, { ButtonExpandProps } from "~app/components/Common/ButtonExpand";
+import React from "react";
+import ButtonExpand, { type ButtonExpandProps } from "~app/components/Common/ButtonExpand";
 
 const BatchButtonExpand = (props: ButtonExpandProps) => {
     const { selected } = useTable();

@@ -19,6 +19,7 @@ use App\DataFixtures as ProdFixtures;
 use App\Entity\Configuration;
 use App\Entity\VpnSubnet;
 use App\Enum\VpnSubnetType;
+use App\Exception\UnsupportedValueException;
 use App\Service\VpnAddressManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -52,6 +53,7 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
             TestFixtures\Configuration\VpnFixtures::class,
             TestFixtures\Device\DeviceFixtures::class,
             TestFixtures\User\AdminFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -1053,6 +1055,8 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
     public function testConfigurationChangeMethodOnlyValidTestCases(array $previousSubnetsConfiguration, array $newSubnetsConfiguration, bool $expectedToBeValid)
     {
         if (!$expectedToBeValid) {
+            // Keep assertTrue to avoid no asserts warning
+            /* @phpstan-ignore method.alreadyNarrowedType */
             $this->assertTrue(true);
 
             return;
@@ -1087,8 +1091,6 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
 
         $this->getEntityManager()->flush();
 
-        $this->getEntityManager()->clear();
-
         $this->assertVpnSubnetsSameAsSubnetsConfiguration($previousConfiguration);
 
         return $configuration;
@@ -1097,8 +1099,6 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
     private function updateConfigurationState(array $subnetsConfiguration): Configuration
     {
         $configurationManager = $this->getConfigurationManager();
-        $this->assertNotNull($configurationManager);
-
         $configuration = $configurationManager->getConfiguration();
         $configuration->setDevicesVpnNetworks($subnetsConfiguration[static::DEV__VPN_IP__SUBNETS]);
         $configuration->setDevicesVpnNetworksRanges($subnetsConfiguration[static::DEV__VPN_IP__RANGES_]);
@@ -1109,8 +1109,6 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
 
         $this->getEntityManager()->persist($configuration);
         $this->getEntityManager()->flush();
-
-        $this->getEntityManager()->clear();
 
         $configurationManager->refreshConfiguration();
 
@@ -1221,8 +1219,6 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
                 $vpnSubnetsArray[$rangeKey] = $this->fillRangeArray($vpnSubnetsArray[$rangeKey], $vpnSubnet);
             }
         } while (1);
-
-        return $vpnSubnetsArray;
     }
 
     private function fillSubnetArray(array $subnetsArray, VpnSubnet $vpnSubnet): array
@@ -1259,6 +1255,8 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
             case VpnSubnetType::DEVICE_VIRTUAL_IP:
                 return static::DEV__VIRTUAL_SUBNETS;
         }
+
+        throw new UnsupportedValueException($vpnSubnet->getType());
     }
 
     private function getRangeKey(VpnSubnet $vpnSubnet): string
@@ -1271,5 +1269,7 @@ class VpnAddressManagerProcessConfigurationTest extends AbstractTestCase
             case VpnSubnetType::DEVICE_VIRTUAL_IP:
                 return static::DEV__VIRTUAL_RANGES_;
         }
+
+        throw new UnsupportedValueException($vpnSubnet->getType());
     }
 }

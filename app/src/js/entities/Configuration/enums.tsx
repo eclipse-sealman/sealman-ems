@@ -37,13 +37,13 @@ export { singleSignOn, SingleSignOnType };
 type MicrosoftOidcCredentialType = "clientSecret" | "certificateUpload" | "certificateGenerate";
 const microsoftOidcCredential = new Enum(
     ["clientSecret", "certificateUpload", "certificateGenerate"],
-    "enum.configuration.microsoftOidcCredential."
+    "enum.configuration.microsoftOidcCredential.",
 );
 export { microsoftOidcCredential, MicrosoftOidcCredentialType };
 
 type MicrosoftOidcRoleType = "admin" | "smartems" | "vpn" | "smartemsVpn";
 const microsoftOidcRole = new Enum(
     ["admin", "smartems", "vpn", "smartemsVpn"],
-    "enum.configuration.microsoftOidcRole."
+    "enum.configuration.microsoftOidcRole.",
 );
 export { microsoftOidcRole, MicrosoftOidcRoleType };

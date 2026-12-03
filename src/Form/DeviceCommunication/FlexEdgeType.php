@@ -37,7 +37,7 @@ class FlexEdgeType extends AbstractType
             'data_class' => FlexEdgeModel::class,
             'csrf_protection' => false,
             'allow_extra_fields' => true,
-            //Validation groups provided in controller
+            // Validation groups provided in controller
         ]);
     }
 }

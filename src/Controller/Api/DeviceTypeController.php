@@ -261,9 +261,9 @@ class DeviceTypeController extends AbstractApiController
                 continue;
             }
 
-            if ($certificateType->getEnableSubjectAltName() == $previousCertificateType->getEnableSubjectAltName() &&
-                $certificateType->getSubjectAltNameType() == $previousCertificateType->getSubjectAltNameType() &&
-                $certificateType->getSubjectAltNameValue() == $previousCertificateType->getSubjectAltNameValue()
+            if ($certificateType->getEnableSubjectAltName() == $previousCertificateType->getEnableSubjectAltName()
+                && $certificateType->getSubjectAltNameType() == $previousCertificateType->getSubjectAltNameType()
+                && $certificateType->getSubjectAltNameValue() == $previousCertificateType->getSubjectAltNameValue()
             ) {
                 continue;
             }
@@ -361,11 +361,6 @@ class DeviceTypeController extends AbstractApiController
     public function getDefaultDeviceTypeValues(string $communicationProcedureName)
     {
         $communicationProcedure = $this->deviceCommunicationFactory->getDeviceCommunicationByName($communicationProcedureName);
-
-        if (!$communicationProcedure) {
-            throw new NotFoundHttpException();
-        }
-
         $deviceType = new DeviceType();
 
         foreach (CommunicationProcedureRequirement::cases() as $requirement) {
@@ -423,10 +418,6 @@ class DeviceTypeController extends AbstractApiController
     public function communicationProcedureRequirements(string $communicationProcedureName)
     {
         $communicationProcedure = $this->deviceCommunicationFactory->getDeviceCommunicationByName($communicationProcedureName);
-
-        if (!$communicationProcedure) {
-            throw new NotFoundHttpException();
-        }
 
         return [
             'communicationProcedureRequirementsRequired' => $communicationProcedure->getCommunicationProcedureRequirementsRequired(),

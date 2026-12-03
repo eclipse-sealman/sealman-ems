@@ -28,6 +28,7 @@ use App\Entity\DeviceTypeSecret;
 use App\Entity\DeviceVariable;
 use App\Enum\CertificateEntity;
 use App\Enum\Feature;
+use App\Enum\MasqueradeType;
 use App\Enum\VariableType;
 use App\Exception\LogsException;
 use App\Form\BatchAccessTagsType;
@@ -834,13 +835,15 @@ class DeviceController extends AbstractApiController
                 throw new RequestExecutionException('batch.device.templateApply.error.deviceTypeMismatch');
             }
 
-            $templateVersion = $template->getStagingTemplate();
-            $staging = $device->getStaging();
-            if (!$templateVersion || !$staging) {
+            $templateVersion = null;
+            if ($device->getStaging()) {
+                $templateVersion = $template->getStagingTemplate() ?? $template->getProductionTemplate();
+            } else {
                 $templateVersion = $template->getProductionTemplate();
             }
 
             if (!$templateVersion) {
+                $staging = $device->getStaging();
                 throw new RequestExecutionException('batch.device.templateApply.error.'.($staging ? 'templateVersionMissing' : 'templateVersionProductionMissing'));
             }
 
@@ -1206,16 +1209,16 @@ class DeviceController extends AbstractApiController
 
     #[Rest\Get('/{id}/certificates')]
     #[Rest\View(serializerGroups: [
-            'identification',
-            'device:public',
-            'certificate:admin',
-            'certificate:vpn',
-            'certificate:smartems',
-            'certificate:private',
-            'timestampable',
-            'blameable',
-            'deny',
-        ]
+        'identification',
+        'device:public',
+        'certificate:admin',
+        'certificate:vpn',
+        'certificate:smartems',
+        'certificate:private',
+        'timestampable',
+        'blameable',
+        'deny',
+    ]
     )]
     #[Api\Summary('Get device certificate information')]
     #[Api\Response200Groups(description: 'Returns device certificate information', content: new NA\Model(type: Device::class))]
@@ -1294,6 +1297,23 @@ class DeviceController extends AbstractApiController
 
         if (!$object->getMasqueradeType()) {
             $object->setMasqueradeType($object->getDeviceType()->getMasqueradeType());
+
+            // Not sure how to type hint this correctly, just ignore
+            /* @phpstan-ignore identical.alwaysFalse */
+            if (MasqueradeType::ADVANCED === $object->getMasqueradeType()) {
+                $masquerade1 = new DeviceMasquerade();
+                $masquerade1->setSubnet($this->vpnManager->getDevicesVpnNetwork());
+
+                $masquerade2 = new DeviceMasquerade();
+                $masquerade2->setSubnet($this->vpnManager->getTechniciansVpnNetwork());
+
+                $object->setMasquerades(new ArrayCollection());
+                $object->addMasquerade($masquerade1);
+                $object->addMasquerade($masquerade2);
+
+                $this->entityManager->persist($masquerade1);
+                $this->entityManager->persist($masquerade2);
+            }
         }
 
         // Just to keep it clean

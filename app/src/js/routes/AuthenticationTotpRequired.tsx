@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Form, useLoader } from "@arteneo/forge";
+import React from "react";
+import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
+import { useUser } from "~app/contexts/User";
 import getFields from "~app/fields/TotpRequiredFields";
 import AuthenticationFieldset from "~app/fieldsets/AuthenticationFieldset";
-import { useUser } from "~app/contexts/User";
-import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
 
 const AuthenticationTotpRequired = () => {
     const { login } = useUser();

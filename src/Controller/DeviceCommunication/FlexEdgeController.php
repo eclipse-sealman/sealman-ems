@@ -91,16 +91,13 @@ class FlexEdgeController extends AbstractDeviceController
         }
 
         $fileColnParts = explode(':', $fileName);
-        if (!isset($fileColnParts[0])) {
-            return new Response('Invalid filename');
-        }
         $fileParts = explode('[[ID]]', $fileColnParts[0]);
         if (!isset($fileParts[1])) {
             return new Response('Invalid filename');
         }
         $fileSubParts = explode('.', $fileParts[1]);
 
-        if (!isset($fileSubParts[0]) || !isset($fileSubParts[1])) {
+        if (!isset($fileSubParts[1])) {
             return new Response('Invalid filename');
         }
         if ('ci3' == $fileSubParts[1]) {

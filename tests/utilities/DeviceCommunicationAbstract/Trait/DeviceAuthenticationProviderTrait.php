@@ -121,7 +121,7 @@ trait DeviceAuthenticationProviderTrait
 
         $generatedAuthCredentialCases = TestCaseMatrixBuilder::withParameter(
             'credentials',
-             // In case request will use X509 - valid certificate will be used
+            // In case request will use X509 - valid certificate will be used
             $credentialAuthentication,
             $generatedAuthCredentialCases
         );
@@ -143,7 +143,7 @@ trait DeviceAuthenticationProviderTrait
 
         $generatedX509CredentialCases = TestCaseMatrixBuilder::withParameter(
             'credentials',
-             // In case request will use other authentication method , valid credentials will be use in case of BASIC DIGEST
+            // In case request will use other authentication method , valid credentials will be use in case of BASIC DIGEST
             $x509Authentication,
             $generatedX509CredentialCases
         );

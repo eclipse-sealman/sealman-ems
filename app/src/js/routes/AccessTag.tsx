@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { LockOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/AccessTag/columns";
-import getFilters from "~app/entities/AccessTag/filters";
-import getFields from "~app/entities/AccessTag/fields";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
+import getColumns from "~app/entities/AccessTag/columns";
+import getFields from "~app/entities/AccessTag/fields";
+import getFilters from "~app/entities/AccessTag/filters";
 
 const AccessTag = () => {
     const columns = getColumns();

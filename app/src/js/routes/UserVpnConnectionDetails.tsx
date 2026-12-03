@@ -9,23 +9,23 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
 import { useHandleCatch, useLoader } from "@arteneo/forge";
-import { Alert, Box } from "@mui/material";
 import { SettingsInputHdmi } from "@mui/icons-material";
+import { Alert, Box } from "@mui/material";
+import axios from "axios";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { UserInterface } from "~app/entities/User/definitions";
-import Pre from "~app/components/Common/Pre";
+import ButtonCopyToClipboard from "~app/components/Common/ButtonCopyToClipboard";
 import ButtonVpnDownloadConfig from "~app/components/Common/ButtonVpnDownloadConfig";
 import DisplaySurface from "~app/components/Common/DisplaySurface";
-import SurfaceTitle from "~app/components/Common/SurfaceTitle";
-import ButtonCopyToClipboard from "~app/components/Common/ButtonCopyToClipboard";
-import CertificateXsColumn from "~app/components/Table/columns/CertificateXsColumn";
-import Display from "~app/components/Display/Display";
-import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
-import CertificateVariablePreColumn from "~app/components/Table/columns/CertificateVariablePreColumn";
+import Pre from "~app/components/Common/Pre";
 import Surface from "~app/components/Common/Surface";
+import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import Display from "~app/components/Display/Display";
+import CertificateVariablePreColumn from "~app/components/Table/columns/CertificateVariablePreColumn";
+import CertificateXsColumn from "~app/components/Table/columns/CertificateXsColumn";
+import { UserInterface } from "~app/entities/User/definitions";
+import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
 
 const UserVpnConnectionDetails = () => {
     const { t } = useTranslation();

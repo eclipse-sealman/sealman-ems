@@ -25,28 +25,20 @@ class RadiusUserProvider implements UserProviderInterface
 {
     use RadiusManagerTrait;
 
-    /**
-     * {@inheritdoc}
-     */
     public function refreshUser(UserInterface $user): UserInterface
     {
         /*
          * If your firewall is "stateless: true" (for a pure API), this
          * method is not called.
          */
+        return $user; // noop
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function supportsClass(string $class): bool
     {
         return User::class === $class;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function loadUserByUsername(string $username): UserInterface
     {
         trigger_deprecation('symfony/ldap', '5.3', 'Method "%s()" is deprecated, use loadUserByIdentifier() instead.', __METHOD__);
@@ -54,9 +46,6 @@ class RadiusUserProvider implements UserProviderInterface
         return $this->loadUserByIdentifier($username);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
         // If user was not found by previous user provider (entity_provider), let's assume that this user exists in Radius.

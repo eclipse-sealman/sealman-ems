@@ -136,6 +136,10 @@ class User implements UserInterface, DenyInterface, TimestampableEntityInterface
     #[ORM\Column(type: Types::BOOLEAN)]
     private ?bool $disablePasswordExpire = false;
 
+    #[Groups(['user:public', AuditableInterface::GROUP])]
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private ?bool $forcePasswordChange = false;
+
     #[Groups([AuditableInterface::GROUP])]
     #[Gedmo\Timestampable(on: 'create')]
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true, options: ['default' => 'CURRENT_TIMESTAMP'])]
@@ -341,6 +345,10 @@ class User implements UserInterface, DenyInterface, TimestampableEntityInterface
         return ['ROLE_USER'];
     }
 
+    /**
+     * Deprecated since Symfony 7.3. Remove when UserInterface stops requiring it.
+     */
+    #[\Deprecated]
     public function eraseCredentials(): void
     {
     }
@@ -838,5 +846,15 @@ class User implements UserInterface, DenyInterface, TimestampableEntityInterface
     public function setRoleDeviceMTlsCredential(?bool $roleDeviceMTlsCredential)
     {
         $this->roleDeviceMTlsCredential = $roleDeviceMTlsCredential;
+    }
+
+    public function getForcePasswordChange(): ?bool
+    {
+        return $this->forcePasswordChange;
+    }
+
+    public function setForcePasswordChange(?bool $forcePasswordChange)
+    {
+        $this->forcePasswordChange = $forcePasswordChange;
     }
 }

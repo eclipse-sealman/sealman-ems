@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EnumColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
 import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
 import { authenticationMethod } from "~app/entities/DeviceType/enums";

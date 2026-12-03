@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { RadarOutlined } from "@mui/icons-material";
-import getFields from "~app/entities/Configuration/radiusFields";
-import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
 import { FormikValues } from "formik";
+import React from "react";
+import getFields from "~app/entities/Configuration/radiusFields";
 import ConfigurationRadiusFieldset from "~app/fieldsets/ConfigurationRadiusFieldset";
+import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
 
 const radiusConfiguration: ConfigurationChangeInterface = {
     endpoint: "/radius",

@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, EnumColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import IsAvailableColumn from "~app/entities/CertificateType/columns/IsAvailableColumn";
 import { certificateCategory } from "~app/entities/CertificateType/enums";
 import { certificateEntity } from "~app/entities/CertificateType/enums";
-import IsAvailableColumn from "~app/entities/CertificateType/columns/IsAvailableColumn";
 
 const columns = {
     isAvailable: <IsAvailableColumn disableSorting />,

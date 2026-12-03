@@ -15,6 +15,8 @@ declare(strict_types=1);
 
 namespace App\Entity\Traits;
 
+// Unused trait keep for consistency
+/** @phpstan-ignore trait.unused */
 trait UpdatedAtByEntityTrait
 {
     use UpdatedAtEntityTrait;

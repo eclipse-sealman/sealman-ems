@@ -197,7 +197,6 @@ trait DeviceCredentialsSetupTrait
     public function setupUserRoleState(string $username, string $password, DeviceType $deviceType, bool $enabled = true, bool $roleDevice = true, bool $roleDeviceType = true)
     {
         $user = $this->createDeviceAuthenticationUser($username, $password);
-        $this->assertNotNull($user);
 
         $user->setEnabled($enabled);
         $user->setRoleDevice($roleDevice);
@@ -439,7 +438,7 @@ trait DeviceCredentialsSetupTrait
                 break;
             default:
                 break;
-            // Do nothing if null
+                // Do nothing if null
         }
 
         $this->getApiClient()->provide(

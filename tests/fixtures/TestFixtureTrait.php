@@ -371,7 +371,10 @@ trait TestFixtureTrait
 
     protected function getRepository($entity): EntityRepository
     {
-        return $this->manager->getRepository($entity);
+        /** @var EntityRepository $repository */
+        $repository = $this->manager->getRepository($entity);
+
+        return $repository;
     }
 
     protected function persist($entity): void

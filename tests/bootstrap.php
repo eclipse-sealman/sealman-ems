@@ -11,14 +11,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+use Doctrine\Deprecations\Deprecation;
 use Symfony\Component\Dotenv\Dotenv;
+
+// When fixing deprecations deduplication is not helpful
+Deprecation::withoutDeduplication();
 
 require dirname(__DIR__).'/vendor/autoload.php';
 require dirname(__DIR__).'/vendor/autoload_runtime.php';
 
-// Folder loaded using composer:
-// tests/fixtures
-// tests/utilities
+// Folders tests/fixtures and tests/utilities are loaded by composer autoload-dev
 
 if (file_exists(dirname(__DIR__).'/config/bootstrap.php')) {
     require dirname(__DIR__).'/config/bootstrap.php';

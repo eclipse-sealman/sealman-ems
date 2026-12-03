@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface, IconButton, IconButtonDialog } from "@arteneo/forge";
-import { getIn } from "formik";
-import { importStatus as importStatusEnum, ImportStatusType } from "~app/entities/ImportFileRow/enums";
+import { type ColumnPathInterface, IconButton, IconButtonDialog } from "@arteneo/forge";
 import { CheckCircleOutlined, ErrorOutlineOutlined, WarningAmberOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import React from "react";
 import TableImportFileRowLog from "~app/components/Common/TableImportFileRowLog";
+import { importStatus as importStatusEnum, ImportStatusType } from "~app/entities/ImportFileRow/enums";
 
 const ImportFileRowImportStatusColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     if (typeof columnName === "undefined") {

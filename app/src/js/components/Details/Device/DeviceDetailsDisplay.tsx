@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Box } from "@mui/material";
+import React from "react";
+import { useNavigate } from "react-router";
 import Display from "~app/components/Display/Display";
-import { useNavigate } from "react-router-dom";
-import composeGetRows, { composeGetTitleProps } from "~app/entities/Device/rows";
-import ResultEdit from "~app/components/Table/actions/ResultEdit";
-import { DeviceInterface } from "~app/entities/Device/definitions";
+import CertificatesExpand from "~app/components/Table/actions/CertificatesExpand";
 import ResultDelete from "~app/components/Table/actions/ResultDelete";
+import ResultEdit from "~app/components/Table/actions/ResultEdit";
+import { useUser } from "~app/contexts/User";
 import ShowConfigExpand from "~app/entities/Device/actions/ShowConfigExpand";
 import VpnExpand from "~app/entities/Device/actions/VpnExpand";
-import { useUser } from "~app/contexts/User";
-import CertificatesExpand from "~app/components/Table/actions/CertificatesExpand";
+import { DeviceInterface } from "~app/entities/Device/definitions";
+import composeGetRows, { composeGetTitleProps } from "~app/entities/Device/rows";
 
 interface DeviceDetailsDisplayProps {
     device: DeviceInterface;

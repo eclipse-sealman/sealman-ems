@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     DateTimeFromFilter,
     DateTimeToFilter,
@@ -18,9 +17,10 @@ import {
     SelectEnumFilter,
     TextFilter,
 } from "@arteneo/forge";
-import { sourceType } from "~app/entities/Firmware/enums";
+import React from "react";
 import FeatureNameFilter from "~app/components/Table/filters/FeatureNameFilter";
 import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
+import { sourceType } from "~app/entities/Firmware/enums";
 
 const filters = {
     deviceType: <MultiselectDeviceTypeFilter {...{ endpoint: "/options/firmware/device/types" }} />,

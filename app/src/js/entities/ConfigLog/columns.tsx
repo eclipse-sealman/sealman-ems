@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ActionsColumn, getColumns } from "@arteneo/forge";
-import LogLevelColumn from "~app/components/Table/columns/LogLevelColumn";
-import FeatureNameConfigColumn from "~app/components/Table/columns/FeatureNameConfigColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import VpnDeviceColumn from "~app/components/Table/columns/VpnDeviceColumn";
+import React from "react";
 import RedirectLogs from "~app/components/Table/actions/RedirectLogs";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
+import FeatureNameConfigColumn from "~app/components/Table/columns/FeatureNameConfigColumn";
+import LogLevelColumn from "~app/components/Table/columns/LogLevelColumn";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import VpnDeviceColumn from "~app/components/Table/columns/VpnDeviceColumn";
 import ShowConfigLogContent from "~app/entities/ConfigLog/actions/ShowConfigLogContent";
 
 const columns = {

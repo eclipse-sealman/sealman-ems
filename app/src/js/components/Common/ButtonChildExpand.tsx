@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, ButtonProps } from "@arteneo/forge";
-import { Box, Menu } from "@mui/material";
 import { KeyboardArrowRightOutlined } from "@mui/icons-material";
+import { Box, Menu } from "@mui/material";
 import { PopupState, bindMenu, bindTrigger, usePopupState } from "material-ui-popup-state/hooks";
+import React from "react";
 
 interface ButtonChildExpandProps extends Omit<ButtonProps, "children"> {
     children: React.ReactNode;

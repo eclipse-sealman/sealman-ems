@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { VpnLockOutlined } from "@mui/icons-material";
-import { DeviceInterface } from "~app/entities/Device/definitions";
-import ResultVpnDownloadConfig from "~app/components/Table/actions/ResultVpnDownloadConfig";
-import ResultVpnOpenConnection from "~app/components/Table/actions/ResultVpnOpenConnection";
-import ResultVpnOpenAllConnections from "~app/components/Table/actions/ResultVpnOpenAllConnections";
+import React from "react";
 import ResultButtonExpand from "~app/components/Common/ResultButtonExpand";
-import VpnCloseOwnedConnection from "~app/entities/Device/actions/VpnCloseOwnedConnection";
 import ResultVpnCloseMultipleConnections from "~app/components/Table/actions/ResultVpnCloseMultipleConnections";
+import ResultVpnDownloadConfig from "~app/components/Table/actions/ResultVpnDownloadConfig";
+import ResultVpnOpenAllConnections from "~app/components/Table/actions/ResultVpnOpenAllConnections";
+import ResultVpnOpenConnection from "~app/components/Table/actions/ResultVpnOpenConnection";
+import VpnCloseOwnedConnection from "~app/entities/Device/actions/VpnCloseOwnedConnection";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface VpnExpandProps {
     result?: DeviceInterface;

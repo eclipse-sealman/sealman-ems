@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Alert, Box, FormControlLabel, Radio, RadioGroup } from "@mui/material";
-import { useTranslation } from "react-i18next";
 import { Resizable } from "re-resizable";
-import DialogDiffValuesContentValues from "~app/entities/AuditLogChange/dialogs/DialogDiffValuesContentValues";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import DialogDiffValuesContentDiff from "~app/entities/AuditLogChange/dialogs/DialogDiffValuesContentDiff";
+import DialogDiffValuesContentValues from "~app/entities/AuditLogChange/dialogs/DialogDiffValuesContentValues";
 
 interface DialogDiffValuesContentProps {
     oldValues: string;

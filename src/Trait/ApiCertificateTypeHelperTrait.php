@@ -45,9 +45,9 @@ trait ApiCertificateTypeHelperTrait
             if ($usableCertificate->getCertificateType()->getId() == $certificateTypeId) {
                 if (!isset($usableCertificate->getDeny()[$denyKey])) {
                     return $usableCertificate;
-                } else {
-                    throw new AccessDeniedHttpException();
                 }
+
+                throw new AccessDeniedHttpException();
             }
         }
 

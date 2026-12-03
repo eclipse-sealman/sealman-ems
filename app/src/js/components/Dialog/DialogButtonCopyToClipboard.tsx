@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useDialog, resolveDialogPayload, ResolveDialogPayloadType } from "@arteneo/forge";
+import React from "react";
 import ButtonCopyToClipboard, { ButtonCopyToClipboardProps } from "~app/components/Common/ButtonCopyToClipboard";
 
 interface DialogButtonCopyToClipboardProps extends Omit<ButtonCopyToClipboardProps, "text" | "content"> {

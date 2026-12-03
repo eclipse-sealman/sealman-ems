@@ -10,9 +10,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
+import CrudEdit, { type EditProps as CrudEditProps } from "~app/components/Crud/Edit";
 import CrudFieldset from "~app/fieldsets/CrudFieldset";
-import CrudEdit, { EditProps as CrudEditProps } from "~app/components/Crud/Edit";
 
 const Edit = ({ endpointPrefix, titleProps, ...formProps }: CrudEditProps) => {
     const { id } = useParams();

@@ -316,12 +316,12 @@ class DeviceDeny extends AbstractApiDuplicateCertificateTypeObjectDeny implement
     public function logsDeny(Device $device): ?string
     {
         if (
-            null !== $this->communicationLogsDeny($device) &&
-            null !== $this->deviceCommandsDeny($device) &&
-            null !== $this->diagnoseLogsDeny($device) &&
-            null !== $this->configLogsDeny($device) &&
-            null !== $this->secretLogsDeny($device) &&
-            null !== $this->vpnLogsDeny($device)
+            null !== $this->communicationLogsDeny($device)
+            && null !== $this->deviceCommandsDeny($device)
+            && null !== $this->diagnoseLogsDeny($device)
+            && null !== $this->configLogsDeny($device)
+            && null !== $this->secretLogsDeny($device)
+            && null !== $this->vpnLogsDeny($device)
         ) {
             return 'accessDenied';
         }

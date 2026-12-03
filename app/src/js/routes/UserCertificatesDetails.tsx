@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
 import { useHandleCatch, useLoader } from "@arteneo/forge";
-import { Alert, Box } from "@mui/material";
 import { ShieldOutlined } from "@mui/icons-material";
+import { Alert, Box } from "@mui/material";
+import axios from "axios";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { UserInterface } from "~app/entities/User/definitions";
-import SurfaceTitle from "~app/components/Common/SurfaceTitle";
 import CertificateDetails from "~app/components/Common/CertificateDetails";
+import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { UserInterface } from "~app/entities/User/definitions";
 
 const UserCertificatesDetails = () => {
     const { t } = useTranslation();

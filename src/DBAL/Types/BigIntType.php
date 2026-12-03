@@ -24,9 +24,6 @@ use Doctrine\DBAL\Types\Type;
  */
 class BigIntType extends DoctrineBigIntType
 {
-    /**
-     * {@inheritDoc}
-     */
     public function convertToPHPValue($value, AbstractPlatform $platform): string|int|null
     {
         return null === $value ? null : (int) $value;

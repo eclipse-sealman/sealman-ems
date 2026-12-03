@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { DenyBehaviorType, Optional } from "@arteneo/forge";
+import { AppBlockingOutlined } from "@mui/icons-material";
 import { getIn } from "formik";
 import _ from "lodash";
-import { AppBlockingOutlined } from "@mui/icons-material";
-import { DenyBehaviorType, Optional } from "@arteneo/forge";
-import { useConfiguration } from "~app/contexts/Configuration";
+import React from "react";
 import ResultButtonDialogAlertBoldConfirm, {
     ResultButtonDialogAlertBoldConfirmProps,
 } from "~app/components/Table/actions/ResultButtonDialogAlertBoldConfirm";
+import { useConfiguration } from "~app/contexts/Configuration";
 
 type ResultResetTotpSecretProps = Optional<ResultButtonDialogAlertBoldConfirmProps, "dialogProps">;
 

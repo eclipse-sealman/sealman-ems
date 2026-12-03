@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn, useFormikContext } from "formik";
-import { OpenInNewOutlined } from "@mui/icons-material";
 import { ButtonProps, Optional, OptionsType, TranslateVariablesInterface } from "@arteneo/forge";
+import { OpenInNewOutlined } from "@mui/icons-material";
+import { getIn, useFormikContext } from "formik";
+import React from "react";
 import RadioButton, { RadioButtonProps } from "~app/components/Form/fields/RadioButton";
 
 interface RadioDisableDocumentationProps extends Optional<RadioButtonProps, "options"> {

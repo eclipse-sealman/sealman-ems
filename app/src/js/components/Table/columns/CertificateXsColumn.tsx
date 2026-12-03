@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import CertificateColumn, { CertificateColumnProps } from "~app/components/Table/columns/CertificateColumn";
+import CertificateColumn, { type CertificateColumnProps } from "~app/components/Table/columns/CertificateColumn";
 
 const CertificateXsColumn = (props: CertificateColumnProps) => {
     return (

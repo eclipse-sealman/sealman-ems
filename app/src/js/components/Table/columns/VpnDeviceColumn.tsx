@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { Box, Tooltip, Link as MuiLink } from "@mui/material";
-import DeviceTypeIconRepresentation from "~app/components/Common/DeviceTypeIconRepresentation";
-import { useTranslation } from "react-i18next";
 import { getIn } from "formik";
-import { Link } from "react-router-dom";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import DeviceTypeIconRepresentation from "~app/components/Common/DeviceTypeIconRepresentation";
 
 const VpnDeviceColumn = ({ path, result, columnName }: ColumnPathInterface) => {
     const { t } = useTranslation();

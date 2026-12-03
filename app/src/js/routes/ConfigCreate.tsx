@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { SettingsOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { SettingsOutlined } from "@mui/icons-material";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
+import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import { useConfiguration } from "~app/contexts/Configuration";
 import composeGetFields from "~app/entities/Config/fields";
 import {
     getDefaultConfigGenerator,
@@ -24,9 +24,9 @@ import {
     getFormatConfig,
     getHasAlwaysReinstallConfig,
 } from "~app/entities/Config/utilities";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 import { FeatureType } from "~app/enums/Feature";
-import { useConfiguration } from "~app/contexts/Configuration";
-import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const ConfigCreate = () => {
     const navigate = useNavigate();
@@ -66,7 +66,7 @@ const ConfigCreate = () => {
             formatConfig,
             hasAlwaysReinstallConfig,
             configGeneratorPhp,
-            configGeneratorTwig
+            configGeneratorTwig,
         );
         const fields = getFields();
 

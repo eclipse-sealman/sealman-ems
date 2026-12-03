@@ -540,7 +540,6 @@ class VpnAddressManagerTest extends AbstractTestCase
         $vpnAddressManager = $this->getService(VpnAddressManager::class);
         $this->assertNotNull($vpnAddressManager);
         $configurationManager = $this->getConfigurationManager();
-        $this->assertNotNull($configurationManager);
 
         $configuration = $configurationManager->getConfiguration();
         $configuration->setDevicesVirtualVpnNetworks('10.0.0.0/14');

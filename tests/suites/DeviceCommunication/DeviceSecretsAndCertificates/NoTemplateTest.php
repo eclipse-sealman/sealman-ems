@@ -65,7 +65,7 @@ class NoTemplateTest extends AbstractDeviceCommunicationTestCase
         $this->getApiClient()->requestDeviceCommunication(
             requestType: DeviceCommunicationRequestTypeEnum::DISABLED,
             variables: [
-              'expectedDeviceConnectionAmount' => 0,
+                'expectedDeviceConnectionAmount' => 0,
             ],
             asserts: [
                 // Asserting that device entity exists in database (was created), and is disabled

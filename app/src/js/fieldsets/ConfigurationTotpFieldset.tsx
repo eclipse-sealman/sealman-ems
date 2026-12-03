@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField } from "@arteneo/forge";
 import { Alert, Box } from "@mui/material";
+import { FormikValues, useFormikContext } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useConfiguration } from "~app/contexts/Configuration";
 import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
-import { FormikValues, useFormikContext } from "formik";
 
 interface ConfigurationTotpFieldsetProps extends Omit<CrudFormViewProps, "children"> {
     fields: FieldsInterface;

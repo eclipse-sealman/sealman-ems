@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { editor } from "monaco-editor/esm/vs/editor/editor.api";
-import * as Yup from "yup";
+import { useForm, FieldInterface, Button } from "@arteneo/forge";
+import { CodeOutlined, SearchOutlined } from "@mui/icons-material";
 import { FormControl, FormControlProps, FormHelperText, FormLabel, FormLabelProps, Box, Chip } from "@mui/material";
 import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
-import { useTranslation } from "react-i18next";
-import { useForm, FieldInterface, Button } from "@arteneo/forge";
+import { type editor } from "monaco-editor";
 import { Resizable } from "re-resizable";
-import MonacoEditor, { MonacoEditorProps } from "react-monaco-editor";
-import { CodeOutlined, SearchOutlined } from "@mui/icons-material";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import * as Yup from "yup";
+import { MonacoEditor, MonacoEditorProps } from "~app/components/Common/MonacoEditor";
 
 interface MonacoSpecificProps {
     languageInformation?: string;
@@ -32,7 +32,7 @@ interface MonacoSpecificProps {
         value: string,
         onChange: () => void,
         values: FormikValues,
-        name: string
+        name: string,
     ) => void;
     monacoEditorProps?: MonacoEditorProps;
     formLabelProps?: FormLabelProps;
@@ -43,7 +43,7 @@ type MonacoProps = MonacoSpecificProps & FieldInterface;
 
 /**
  * Documentation of Monaco:
- * https://github.com/react-monaco-editor/react-monaco-editor
+ * https://github.com/suren-atoyan/monaco-react
  * https://microsoft.github.io/monaco-editor/api/modules/monaco.html
  */
 const Monaco = ({
@@ -83,7 +83,7 @@ const Monaco = ({
         validate: fieldValidate,
         ...field,
     });
-    const monacoRef = React.useRef(null);
+    const monacoRef = React.useRef<null | editor.IStandaloneCodeEditor>(null);
 
     React.useEffect(() => {
         if (hidden || typeof validate === "undefined") {
@@ -103,17 +103,30 @@ const Monaco = ({
         return null;
     }
 
+    const onMount = (editor: editor.IStandaloneCodeEditor) => {
+        monacoRef.current = editor;
+    };
+
     const defaultOnChange = (value: string) => {
         setFieldValue(path, value);
     };
 
-    const callableOnChange = (value: string, event: editor.IModelContentChangedEvent) => {
+    const callableOnChange = (value: string | undefined, event: editor.IModelContentChangedEvent) => {
+        const valueAsString = value ?? "";
         if (onChange) {
-            onChange(path, setFieldValue, event, value, () => defaultOnChange(value), values, name);
+            onChange(
+                path,
+                setFieldValue,
+                event,
+                valueAsString ?? "",
+                () => defaultOnChange(valueAsString),
+                values,
+                name,
+            );
             return;
         }
 
-        defaultOnChange(value);
+        defaultOnChange(valueAsString);
     };
 
     const internalFormControlProps: FormControlProps = {
@@ -139,38 +152,12 @@ const Monaco = ({
     }
 
     const internalMonacoEditorProps: MonacoEditorProps = {
-        theme: "vs-light",
         options: {
-            wordWrap: "on",
             readOnly: disabled,
-            automaticLayout: true,
-            snippetSuggestions: "none",
-            codeLens: false,
-            contextmenu: false,
-            // Config can be a mix of JSON and Twig syntax.
-            // We are formatting as JSON and Twig syntax will be broken. Disable formatting on paste.
-            // plain formatting is unaffected as it does not do anything.
-            // User can still format manually using a button.
-            formatOnPaste: false,
-            inlayHints: {
-                enabled: "off",
-            },
-            inlineSuggest: {
-                enabled: false,
-            },
-            lightbulb: {
-                enabled: editor.ShowLightbulbIconMode.Off,
-            },
-            parameterHints: {
-                enabled: false,
-            },
-            quickSuggestions: false,
-            minimap: {
-                enabled: false,
-            },
         },
+        onMount,
         onChange: callableOnChange,
-        value: getIn(values, path, ""),
+        defaultValue: getIn(values, path, ""),
     };
     const mergedMonacoEditorProps = Object.assign(internalMonacoEditorProps, monacoEditorProps);
 
@@ -181,10 +168,6 @@ const Monaco = ({
             {label && <FormLabel {...mergedFormLabelProps}>{label}</FormLabel>}
             <Box
                 {...{
-                    // contentEditable: true enables copy/paste from default context menu on right click (might not work in all browsers)
-                    // suppressContentEditableWarning: true prevents warning from React that user can change content directly in browser as we are handling it with MonacoEditor
-                    contentEditable: true,
-                    suppressContentEditableWarning: true,
                     sx: {
                         overflow: "hidden",
                         borderRadius: 1,
@@ -223,10 +206,7 @@ const Monaco = ({
                                     size: "small",
                                     variant: "contained",
                                     color: "info",
-                                    onClick: () => {
-                                        // eslint-disable-next-line
-                                        (monacoRef.current as any).editor.getAction("actions.find").run();
-                                    },
+                                    onClick: () => monacoRef.current?.getAction("actions.find")?.run(),
                                 }}
                             >
                                 {t("monaco.action.find")}
@@ -239,12 +219,7 @@ const Monaco = ({
                                     size: "small",
                                     variant: "contained",
                                     color: "info",
-                                    onClick: () => {
-                                        // eslint-disable-next-line
-                                        (monacoRef.current as any).editor
-                                            .getAction("editor.action.formatDocument")
-                                            .run();
-                                    },
+                                    onClick: () => monacoRef.current?.getAction("editor.action.formatDocument")?.run(),
                                 }}
                             >
                                 {t("monaco.action.format")}
@@ -270,7 +245,7 @@ const Monaco = ({
                         },
                     }}
                 >
-                    <MonacoEditor ref={monacoRef} {...mergedMonacoEditorProps} />
+                    <MonacoEditor {...mergedMonacoEditorProps} />
                 </Resizable>
             </Box>
             {helperText && <FormHelperText>{helperText}</FormHelperText>}

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { getIn } from "formik";
-import { ColumnPathInterface } from "@arteneo/forge";
+import React from "react";
 import CertificateStatus, { CertificateStatusProps } from "~app/components/Common/CertificateStatus";
 
 type CertificateColumnProps = CertificateStatusProps & ColumnPathInterface;

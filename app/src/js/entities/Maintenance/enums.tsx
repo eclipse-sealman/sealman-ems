@@ -16,7 +16,7 @@ type StatusType = "pending" | "inProgress" | "success" | "failed";
 const status = new EnumColor(
     ["pending", "inProgress", "success", "failed"],
     ["info", "warning", "success", "error"],
-    "enum.maintenance.status."
+    "enum.maintenance.status.",
 );
 export { status, StatusType };
 

@@ -29,7 +29,7 @@ trait ActorProviderTrait
     #[Required]
     public function setActorProvider(
         #[Autowire(service: 'stof_doctrine_extensions.tool.actor_provider')]
-        ActorProvider $actorProvider
+        ActorProvider $actorProvider,
     ) {
         $this->actorProvider = $actorProvider;
     }

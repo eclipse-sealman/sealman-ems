@@ -18,6 +18,7 @@ namespace App\Validator\Constraints;
 use App\Service\Helper\VpnAddressManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\CidrValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class SubnetValidator extends CidrValidator
 {
@@ -25,6 +26,10 @@ class SubnetValidator extends CidrValidator
 
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof Subnet) {
+            throw new UnexpectedTypeException($constraint, Subnet::class);
+        }
+
         parent::validate($value, $constraint);
 
         if ($value && !$this->hasViolation()) {

@@ -15,6 +15,6 @@ type StatusType = "uploaded" | "importing" | "finished";
 const status = new EnumColor(
     ["uploaded", "importing", "finished"],
     ["info", "warning", "success"],
-    "enum.importFile.status."
+    "enum.importFile.status.",
 );
 export { status, StatusType };

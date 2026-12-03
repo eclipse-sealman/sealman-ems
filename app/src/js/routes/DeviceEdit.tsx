@@ -9,20 +9,20 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { Box } from "@mui/material";
-import { RouterOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { RouterOutlined } from "@mui/icons-material";
+import { Box } from "@mui/material";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import composeGetFields from "~app/entities/Device/fields";
-import { DeviceInterface } from "~app/entities/Device/definitions";
-import { useUser } from "~app/contexts/User";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
 import { changeSubmitValuesCertificateAutomaticBehaviorCollection } from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
 import { VirtualIpHostPartProps } from "~app/components/Form/fields/VirtualIpHostPart";
+import { useUser } from "~app/contexts/User";
+import { DeviceInterface } from "~app/entities/Device/definitions";
+import composeGetFields from "~app/entities/Device/fields";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const DeviceEdit = () => {
     const { isAccessGranted } = useUser();
@@ -65,7 +65,7 @@ const DeviceEdit = () => {
         isAccessGranted({ smartems: true }),
         device.virtualSubnetIpSortable,
         getVirtualSubnetCidr,
-        isAccessGranted({ vpnEndpointDevices: true })
+        isAccessGranted({ vpnEndpointDevices: true }),
     );
 
     const adminVpnFieldNames = ["virtualSubnetCidr", "masqueradeType", "masquerades"];

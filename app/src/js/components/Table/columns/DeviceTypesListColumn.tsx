@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import { ColumnPathInterface, OptionInterface } from "@arteneo/forge";
-import DeviceTypeIconRepresentation from "~app/components/Common/DeviceTypeIconRepresentation";
+import { type ColumnPathInterface, type OptionInterface } from "@arteneo/forge";
 import { Box } from "@mui/material";
+import { getIn } from "formik";
+import React from "react";
+import DeviceTypeIconRepresentation from "~app/components/Common/DeviceTypeIconRepresentation";
 
 const DeviceTypesListColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     if (typeof columnName === "undefined") {

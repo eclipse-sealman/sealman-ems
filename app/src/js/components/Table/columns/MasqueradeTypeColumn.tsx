@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { getIn } from "formik";
-import { ColumnPathInterface } from "@arteneo/forge";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { masqueradeType as masqueradeTypeEnum } from "~app/enums/MasqueradeType";
 import { TemplateVersionMasqueradeInterface } from "~app/entities/TemplateVersion/definitions";
+import { masqueradeType as masqueradeTypeEnum } from "~app/enums/MasqueradeType";
 
 interface MasqueradeTypeColumnProps extends ColumnPathInterface {
     masqueradeTypePath?: string;

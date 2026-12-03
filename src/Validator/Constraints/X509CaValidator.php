@@ -17,11 +17,16 @@ namespace App\Validator\Constraints;
 
 use Carve\ApiBundle\Helper\Arr;
 use Symfony\Component\Validator\Constraint;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class X509CaValidator extends X509Validator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof X509Ca) {
+            throw new UnexpectedTypeException($constraint, X509Ca::class);
+        }
+
         // Common validation logic for X.509 certificates
         $certificateArray = $this->getNotExpiredCertificateArrayOrBuildViolation($value, $constraint);
 

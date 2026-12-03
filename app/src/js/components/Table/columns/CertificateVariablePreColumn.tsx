@@ -10,9 +10,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
+import VariablePreColumn, { VariablePreColumnProps } from "~app/components/Table/columns/VariablePreColumn";
 import { CertificateCategoryProps } from "~app/definitions/CertificateTypeDefinitions";
 import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
-import VariablePreColumn, { VariablePreColumnProps } from "~app/components/Table/columns/VariablePreColumn";
 
 type CertificateVariablePreColumnProps = VariablePreColumnProps & CertificateCategoryProps;
 

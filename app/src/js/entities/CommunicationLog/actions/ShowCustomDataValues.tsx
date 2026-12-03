@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, ResultButtonDialog, ResultButtonDialogProps } from "@arteneo/forge";
-import DialogShowCustomDataValues from "~app/components/Dialog/DialogShowCustomDataValues";
 import { DataObjectOutlined } from "@mui/icons-material";
+import React from "react";
+import DialogShowCustomDataValues from "~app/components/Dialog/DialogShowCustomDataValues";
 
 type ShowCustomDataValuesProps = Optional<ResultButtonDialogProps, "dialogProps">;
 

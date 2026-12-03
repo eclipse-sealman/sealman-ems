@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Table as ForgeTable, type TableProps } from "@arteneo/forge";
 import React from "react";
-import { Table as ForgeTable, TableProps } from "@arteneo/forge";
 import TableContent from "~app/components/Table/components/TableContent";
 
 const Table = (props: TableProps) => {

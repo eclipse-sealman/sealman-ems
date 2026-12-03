@@ -22,6 +22,7 @@ use App\Provider\Interface\PkiProviderInterface;
 use App\Service\OpenSslManager;
 use App\Trait\LogsCollectorTrait;
 use Carve\ApiBundle\Helper\Arr;
+use Symfony\Component\Process\Exception\ProcessFailedException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ScepPkiProvider implements PkiProviderInterface
@@ -158,10 +159,6 @@ class ScepPkiProvider implements PkiProviderInterface
             csr: $csr
         );
 
-        if (!$scepRequest) {
-            throw new ProviderException($this->addLogError('log.scepPkiProvider.signCsr.certificateRequestFailed', ['url' => $this->scepUrl, 'exceptionMessage' => $output ? $output : 'N/A']));
-        }
-
         return $scepRequest;
     }
 
@@ -198,9 +195,9 @@ class ScepPkiProvider implements PkiProviderInterface
 
         // 3. Send SCEP request message to SCEP server and get response
         $data = [
-                'operation' => 'PKIOperation',
-                'message' => $scepRequest,
-            ];
+            'operation' => 'PKIOperation',
+            'message' => $scepRequest,
+        ];
 
         try {
             // GET request with basic auth
@@ -226,9 +223,9 @@ class ScepPkiProvider implements PkiProviderInterface
 
         // 5. Verify and extract SCEP response message using CA certificate
         $scepResponseMessage = $this->openSslManager->extractVerifiedScepResponseMessage(
-                scepResponse: $scepResponse,
-                caPublic: $caCertificatePem,
-            );
+            scepResponse: $scepResponse,
+            caPublic: $caCertificatePem,
+        );
 
         // Arbitrary length check to make sure that response message is not empty or too short (can be error message)
         if (strlen($scepResponseMessage) < 10) {
@@ -237,9 +234,9 @@ class ScepPkiProvider implements PkiProviderInterface
 
         // 6. Decrypt SCEP envelope with self signed private key
         $scepEnvelope = $this->openSslManager->extractScepEnvelope(
-                scepResponseMessage: $scepResponseMessage,
-                selfSignPrivate: $selfSignPrivate,
-            );
+            scepResponseMessage: $scepResponseMessage,
+            selfSignPrivate: $selfSignPrivate,
+        );
 
         // Arbitrary length check to make sure that response message is not empty or too short (can be error message)F
         if (strlen($scepEnvelope) < 10) {

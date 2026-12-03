@@ -39,24 +39,20 @@ class ConfigManager
 
     /**
      * Twig environment used to generate configs with variables.
-     *
-     * @var Environment
      */
-    protected $deviceTwig;
+    protected ?Environment $deviceTwig = null;
 
     /**
      * Twig environment used to validate configs without variables.
-     *
-     * @var Environment
      */
-    protected $configTwig;
+    protected ?Environment $configTwig = null;
 
     /**
      * Currently used deviceCommunication.
      *
      * @var ?DeviceCommunicationInterface
      */
-    protected $deviceCommunication = null;
+    protected $deviceCommunication;
 
     public function getDeviceCommunication(): ?DeviceCommunicationInterface
     {
@@ -94,12 +90,12 @@ class ConfigManager
         $configDevice = new ConfigDevice();
         $configDevice->setErrorMessageTemplate('log.configDeviceSystemError');
         $configDevice->setErrorMessageTemplateVariables([
-            '{{ identifier }}' => $device && $device->getIdentifier() ? $device->getIdentifier() : 'N/A',
-            '{{ deviceName }}' => $deviceType && $deviceType->getDeviceName() ? $deviceType->getDeviceName() : 'N/A',
-            '{{ nameConfig }}' => $deviceType && $deviceType->$getNameConfig() ? $deviceType->$getNameConfig() : 'N/A',
+            'identifier' => $device->getIdentifier() ? $device->getIdentifier() : 'N/A',
+            'deviceName' => $deviceType->getDeviceName() ? $deviceType->getDeviceName() : 'N/A',
+            'nameConfig' => $deviceType->$getNameConfig() ? $deviceType->$getNameConfig() : 'N/A',
         ]);
 
-        if (!$device || !$deviceType || !$deviceType->$getHasConfig()) {
+        if (!$deviceType->$getHasConfig()) {
             return $configDevice;
         }
 
@@ -139,7 +135,6 @@ class ConfigManager
             $this->communicationLogManager->createLogError(
                 message: $configDevice->getErrorMessage(),
                 translate: false,
-                processVariables: false,
                 createLog: $createLogs
             );
         }
@@ -151,7 +146,14 @@ class ConfigManager
     {
         $configDevice->setStatus(ConfigDeviceStatus::ERROR);
         $configDevice->setErrorMessageTemplate($message);
-        $configDevice->setErrorMessage($this->trans($configDevice->getErrorMessageTemplate(), $configDevice->getErrorMessageTemplateVariables()));
+
+        $translatedMessage = $this->trans(
+            $configDevice->getErrorMessageTemplate(),
+            $configDevice->getErrorMessageTemplateVariables(),
+            adjustParameterNames: true
+        );
+
+        $configDevice->setErrorMessage($translatedMessage);
     }
 
     protected function generatePlainConfig(ConfigDevice $configDevice): ConfigDevice
@@ -216,6 +218,7 @@ class ConfigManager
             case 'integer':
             case 'double':
             case 'NULL':
+            case 'object':
                 return $variable;
             case 'string':
                 return $this->escapeJsonString($variable);
@@ -325,11 +328,13 @@ class ConfigManager
         $patterns = [
             '/"__string_template__([a-z0-9]{32})"/',
             '/ in \/var\/www\/(.*)/',
+            '/Object of class stdClass/',
         ];
 
         $replacements = [
             'Twig template',
             '.',
+            'JSON object',
         ];
 
         return preg_replace($patterns, $replacements, $message);

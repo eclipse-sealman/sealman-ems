@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, BatchFormAlert, BatchFormAlertProps, FieldEndpointType, RadioFalseTrue } from "@arteneo/forge";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface BatchFlagProps extends Optional<BatchFormAlertProps, "dialogProps"> {

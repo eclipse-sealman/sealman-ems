@@ -18,6 +18,7 @@ namespace App\Validator\Constraints;
 use App\Service\Helper\ConfigurationManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class RouterCommunicationIdentifierValidator extends ConstraintValidator
 {
@@ -25,6 +26,10 @@ class RouterCommunicationIdentifierValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof RouterCommunicationIdentifier) {
+            throw new UnexpectedTypeException($constraint, RouterCommunicationIdentifier::class);
+        }
+
         if ($this->configurationManager->isSerialRouterIdentifier()) {
             if (!$protocol->getSerial()) {
                 $this->context->buildViolation($constraint->message)->atPath('Serial')->addViolation();

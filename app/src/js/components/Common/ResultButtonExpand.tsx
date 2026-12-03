@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ColumnActionInterface } from "@arteneo/forge";
+import React from "react";
 import ButtonExpand, { ButtonExpandProps } from "~app/components/Common/ButtonExpand";
 
 type ResultButtonExpandProps = ButtonExpandProps & ColumnActionInterface;

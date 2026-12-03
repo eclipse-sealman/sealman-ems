@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { type ColumnPathInterface, Form, FormProps, Optional, ResultInterface, useLoader } from "@arteneo/forge";
 import { getIn } from "formik";
-import { ColumnPathInterface, Form, FormProps, Optional, ResultInterface, useLoader } from "@arteneo/forge";
+import React from "react";
 import ColumnFieldset from "~app/fieldsets/ColumnFieldset";
 
 type FormColumnFormProps = Optional<FormProps, "children"> & ColumnPathInterface;

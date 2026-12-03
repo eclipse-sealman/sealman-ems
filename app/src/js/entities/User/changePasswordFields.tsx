@@ -9,14 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Checkbox, getFields } from "@arteneo/forge";
 import React from "react";
-import { getFields } from "@arteneo/forge";
 import PasswordComplexityHelp from "~app/components/Form/fields/PasswordComplexityHelp";
 import PasswordWithObfuscatedValue from "~app/components/Form/fields/PasswordWithObfuscatedValue";
 
 const fields = {
     newPlainPassword: <PasswordComplexityHelp {...{ required: true }} />,
     newPlainPasswordRepeat: <PasswordWithObfuscatedValue {...{ required: true }} />,
+    forcePasswordChange: <Checkbox />,
 };
 
 export default getFields(fields);

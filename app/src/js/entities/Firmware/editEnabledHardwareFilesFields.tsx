@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, SelectApi, Text, getFields } from "@arteneo/forge";
+import React from "react";
 import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
-import { FeatureType } from "~app/enums/Feature";
 import { getFirmwareSchema } from "~app/entities/Firmware/utilities";
+import { FeatureType } from "~app/enums/Feature";
 
 const composeGetFields = (
     deviceType: DeviceConfigurationTypeInterface,
     feature: FeatureType,
     allowEditRequiredFirmware: boolean,
-    firmwareId: number
+    firmwareId: number,
 ) => {
     const firmwareSchema = getFirmwareSchema(deviceType, feature);
     const isFirmwareSchemaAny = firmwareSchema === "anySchema";

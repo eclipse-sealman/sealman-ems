@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ButtonLink, ButtonLinkProps, ColumnInterface, Optional } from "@arteneo/forge";
 import { PasswordOutlined } from "@mui/icons-material";
+import React from "react";
 
 type ResultChangePasswordProps = Optional<ButtonLinkProps, "to"> & ColumnInterface;
 

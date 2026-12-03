@@ -15,12 +15,17 @@ declare(strict_types=1);
 
 namespace App\DeviceCommunication;
 
+use App\Entity\Device;
 use App\Entity\DeviceType;
 use App\Enum\CertificateCategory;
 use App\Enum\CommunicationProcedureRequirement;
 use App\Enum\FieldRequirement;
 use App\Model\FieldRequirementsModel;
+use App\Model\ResponseModel;
 use App\Model\VariableInterface;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\RouteCollection;
 
 class EmptyScepCommunication extends AbstractDeviceCommunication
@@ -98,5 +103,15 @@ class EmptyScepCommunication extends AbstractDeviceCommunication
         }
 
         return [];
+    }
+
+    protected function handleErrorResponse(DeviceType $deviceType, Request $request, FormInterface $form, array $messages, string $message): Response|ResponseModel
+    {
+        return new Response();
+    }
+
+    public function getRequestedDevice(Request $request): ?Device
+    {
+        return null;
     }
 }

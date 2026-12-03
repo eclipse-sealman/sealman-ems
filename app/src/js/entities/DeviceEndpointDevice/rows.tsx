@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { CollectionRepresentationColumn, TextColumn } from "@arteneo/forge";
-import { getRows } from "~app/utilities/common";
+import React from "react";
 import CreatedAtByLineColumn from "~app/components/Table/columns/CreatedAtByLineColumn";
-import UpdatedAtByLineColumn from "~app/components/Table/columns/UpdatedAtByLineColumn";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
-import VirtualIpColumn from "~app/components/Table/columns/VirtualIpColumn";
 import DeviceAndDeviceTypeColumn from "~app/components/Table/columns/DeviceAndDeviceTypeColumn";
+import UpdatedAtByLineColumn from "~app/components/Table/columns/UpdatedAtByLineColumn";
+import VirtualIpColumn from "~app/components/Table/columns/VirtualIpColumn";
+import { getRows } from "~app/utilities/common";
 
 const rows = {
     name: <TextColumn />,

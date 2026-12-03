@@ -14,7 +14,7 @@ import { Enum } from "@arteneo/forge";
 type SecretValueBehaviourType = "none" | "generate" | "renew" | "generateRenew";
 const secretValueBehaviour = new Enum(
     ["none", "generate", "renew", "generateRenew"],
-    "enum.deviceTypeSecret.secretValueBehaviour."
+    "enum.deviceTypeSecret.secretValueBehaviour.",
 );
 
 // eslint-disable-next-line

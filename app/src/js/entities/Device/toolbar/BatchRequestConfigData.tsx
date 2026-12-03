@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
+import React from "react";
 import BatchFlag, { BatchFlagProps } from "~app/entities/Device/toolbar/BatchFlag";
 
 type BatchRequestConfigDataProps = Optional<BatchFlagProps, "prefix" | "endpoint">;

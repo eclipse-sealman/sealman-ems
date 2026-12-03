@@ -28,6 +28,7 @@ class DeviceSecretDeny extends AbstractApiObjectDeny
 
     public const CREATE = 'create';
     public const SHOW = 'show';
+    public const SHOW_FALLBACK_SECRET_VALUE = 'showFallbackSecretValue';
     public const SHOW_VARIABLES = 'showVariables';
     public const CLEAR = 'clear';
     public const ENABLE_FORCE_RENEWAL = 'enableForceRenewal';
@@ -96,6 +97,20 @@ class DeviceSecretDeny extends AbstractApiObjectDeny
         }
 
         return $this->checkUserAccess($deviceSecret);
+    }
+
+    public function showFallbackSecretValueDeny(DeviceSecret $deviceSecret): ?string
+    {
+        $showDeny = $this->showDeny($deviceSecret);
+        if ($showDeny) {
+            return $showDeny;
+        }
+
+        if (!$deviceSecret->getFallbackSecretValue()) {
+            return 'fallbackSecretValueDoesNotExist';
+        }
+
+        return null;
     }
 
     public function showVariablesDeny(DeviceSecret $deviceSecret): ?string

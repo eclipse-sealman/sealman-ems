@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ButtonLink, ResultRedirectTableQueryProps } from "@arteneo/forge";
 import { VpnKeyOutlined } from "@mui/icons-material";
+import React from "react";
 
 type RedirectDeviceTypeSecretsProps = Omit<ResultRedirectTableQueryProps, "to">;
 
@@ -28,6 +28,8 @@ const RedirectDeviceTypeSecrets = ({ result, ...props }: RedirectDeviceTypeSecre
                 size: "small",
                 variant: "contained",
                 to: "/configuration/devicetypesecret/" + result.id + "/list",
+                denyKey: "hasSecrets",
+                deny: result.deny,
                 startIcon: <VpnKeyOutlined />,
                 ...props,
             }}

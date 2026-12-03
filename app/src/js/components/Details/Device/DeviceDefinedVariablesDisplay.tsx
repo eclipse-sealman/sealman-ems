@@ -10,8 +10,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { DeviceInterface } from "~app/entities/Device/definitions";
 import DisplayVariables from "~app/components/Display/DisplayVariables";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface DeviceDefinedVariablesDisplayProps {
     device: DeviceInterface;

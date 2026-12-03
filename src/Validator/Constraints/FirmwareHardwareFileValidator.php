@@ -17,17 +17,22 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class FirmwareHardwareFileValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof FirmwareHardwareFile) {
+            throw new UnexpectedTypeException($constraint, FirmwareHardwareFile::class);
+        }
+
         $firmware = $protocol->getFirmware();
         if (!$firmware) {
             return;
         }
 
-        $firmwareDeviceType = $firmware?->getDeviceType();
+        $firmwareDeviceType = $firmware->getDeviceType();
         $hardwareDeviceType = $protocol->getHardware()?->getDeviceType();
         if (!$firmwareDeviceType || !$hardwareDeviceType) {
             return;

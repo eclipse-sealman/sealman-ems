@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField } from "@arteneo/forge";
 import { Box } from "@mui/material";
+import React from "react";
 import AuthenticationView, { AuthenticationViewProps } from "~app/views/AuthenticationView";
 
 interface AuthenticationFieldsetProps extends Omit<AuthenticationViewProps, "children"> {

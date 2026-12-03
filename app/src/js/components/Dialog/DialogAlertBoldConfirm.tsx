@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { DialogButtonEndpoint, DialogButtonEndpointProps, Optional } from "@arteneo/forge";
+import { CheckOutlined } from "@mui/icons-material";
 import React from "react";
 import DialogAlertBold, { DialogAlertBoldProps } from "~app/components/Dialog/DialogAlertBold";
-import { CheckOutlined } from "@mui/icons-material";
-import { DialogButtonEndpoint, DialogButtonEndpointProps, Optional } from "@arteneo/forge";
 
 interface DialogAlertBoldConfirmProps extends Optional<DialogAlertBoldProps, "title"> {
     confirmProps: DialogButtonEndpointProps;

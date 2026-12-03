@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { DeviceHubOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { DeviceHubOutlined } from "@mui/icons-material";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import composeGetFields from "~app/entities/DeviceEndpointDevice/fields";
-import { DeviceEndpointDeviceInterface } from "~app/entities/DeviceEndpointDevice/definitions";
-import { useUser } from "~app/contexts/User";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { useUser } from "~app/contexts/User";
+import { DeviceEndpointDeviceInterface } from "~app/entities/DeviceEndpointDevice/definitions";
+import composeGetFields from "~app/entities/DeviceEndpointDevice/fields";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const DeviceEndpointDeviceEdit = () => {
     const { isAccessGranted } = useUser();
@@ -29,7 +29,7 @@ const DeviceEndpointDeviceEdit = () => {
     const { showLoader, hideLoader } = useLoader();
 
     const [deviceEndpointDevice, setDeviceEndpointDevice] = React.useState<undefined | DeviceEndpointDeviceInterface>(
-        undefined
+        undefined,
     );
 
     React.useEffect(() => load(), []);
@@ -65,7 +65,7 @@ const DeviceEndpointDeviceEdit = () => {
     const getFields = composeGetFields(
         device.virtualSubnetCidr,
         device.endpointDevices,
-        device.virtualSubnetIpSortable
+        device.virtualSubnetIpSortable,
     );
 
     const fields = getFields(isAccessGranted({ admin: true, vpnEndpointDevices: true }) ? undefined : ["description"]);

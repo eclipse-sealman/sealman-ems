@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Box } from "@mui/material";
+import React from "react";
 import DisplaySurface from "~app/components/Common/DisplaySurface";
-import { DeviceEndpointDeviceInterface } from "~app/entities/DeviceEndpointDevice/definitions";
-import DeviceEndpointDeviceDetailsDisplay from "~app/components/Details/DeviceEndpointDevice/DeviceEndpointDeviceDetailsDisplay";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import DeviceEndpointDeviceDetailsDisplay from "~app/components/Details/DeviceEndpointDevice/DeviceEndpointDeviceDetailsDisplay";
 import TableVpnLogs from "~app/components/Details/DeviceEndpointDevice/TableVpnLogs";
+import { DeviceEndpointDeviceInterface } from "~app/entities/DeviceEndpointDevice/definitions";
 
 interface DeviceEndpointDeviceDetailsProps {
     deviceEndpointDevice: DeviceEndpointDeviceInterface;

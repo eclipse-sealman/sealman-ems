@@ -108,7 +108,7 @@ class HttpClient
 
             return $response->getContent(false);
         } catch (DecodingExceptionInterface $exception) {
-            $content = $response->getContent(false);
+            $content = isset($response) ? $response->getContent(false) : '';
             throw new HttpClientException('log.httpClient.decodingException', ['service' => $this->service, 'url' => $url, 'response' => '' !== $content ?: '(empty response)', 'message' => $exception->getMessage()]);
         } catch (TransportExceptionInterface $exception) {
             throw new HttpClientException('log.httpClient.transportException', ['service' => $this->service, 'url' => $url, 'message' => $exception->getMessage()]);

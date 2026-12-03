@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { ColumnActionPathInterface, ResultInterface, useTable } from "@arteneo/forge";
 import { getIn } from "formik";
 import _ from "lodash";
-import { ColumnActionPathInterface, ResultInterface, useTable } from "@arteneo/forge";
+import React from "react";
 import ButtonDialogAlertBoldConfirm, {
     ButtonDialogAlertBoldConfirmProps,
 } from "~app/components/Common/ButtonDialogAlertBoldConfirm";
@@ -48,7 +48,7 @@ const ResultButtonDialogAlertBoldConfirm = ({
     const onSuccess: ButtonDialogAlertBoldConfirmProps["dialogProps"]["confirmProps"]["onSuccess"] = (
         defaultOnSuccess,
         response,
-        setLoading
+        setLoading,
     ) => {
         const internalDefaultOnSuccess = () => {
             defaultOnSuccess();

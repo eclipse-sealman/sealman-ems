@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import { useDetails } from "~app/contexts/Details";
+import React from "react";
 import ResultDuplicate, { ResultDuplicateProps } from "~app/components/Table/actions/ResultDuplicate";
+import { useDetails } from "~app/contexts/Details";
 
 type TemplateVersionResultDuplicateProps = Optional<ResultDuplicateProps, "dialogProps">;
 

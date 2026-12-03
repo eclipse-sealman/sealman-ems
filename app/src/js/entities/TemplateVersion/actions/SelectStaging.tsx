@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ScienceOutlined } from "@mui/icons-material";
 import { Optional } from "@arteneo/forge";
+import { ScienceOutlined } from "@mui/icons-material";
+import React from "react";
 import SelectTemplateVersion, {
     SelectTemplateVersionProps,
 } from "~app/entities/TemplateVersion/actions/SelectTemplateVersion";

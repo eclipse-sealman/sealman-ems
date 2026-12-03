@@ -17,10 +17,10 @@ SPDX-License-Identifier: Apache-2.0
 		<meta charset="UTF-8">
 		<meta name="viewport" content="initial-scale=1, width=device-width"/>
 		<title>{{ 'common.loading'|trans }}</title>
+		{{ vite_entry_script_tags('app', { dependency: 'react' }) }}
+		{{ vite_entry_link_tags('app') }}
 	</head>
 	<body>
 		<div id="root"></div>
-		{# Query string is used to prevent caching between different versions #}
-		<script src="/app/main.js?{{ appVersion }}"></script>
 	</body>
 </html>

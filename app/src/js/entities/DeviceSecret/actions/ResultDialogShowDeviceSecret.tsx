@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
 import { ColumnActionPathInterface } from "@arteneo/forge";
+import { RemoveRedEyeOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import React from "react";
 import ButtonDialogShowDeviceSecret, {
     ButtonDialogShowDeviceSecretProps,
 } from "~app/components/Common/ButtonDialogShowDeviceSecret";
-import { RemoveRedEyeOutlined } from "@mui/icons-material";
 
 type ResultDialogShowDeviceSecretProps = Omit<ButtonDialogShowDeviceSecretProps, "dialogProps"> &
     ColumnActionPathInterface;
@@ -43,8 +43,6 @@ const ResultDialogShowDeviceSecret = ({ result, path, ...props }: ResultDialogSh
                     },
                     initializeEndpoint: "/devicesecret/" + value?.id + "/show",
                 },
-                ...props,
-
                 deny: value?.deny,
                 open: showDialog,
                 onClose: () => setShowDialog(false),

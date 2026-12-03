@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { MemoryOutlined } from "@mui/icons-material";
 import { FieldsInterface, Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { MemoryOutlined } from "@mui/icons-material";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import editEnabledHardwareFilesFields from "~app/entities/Firmware/editEnabledHardwareFilesFields";
-import getEditSourceUploadFields from "~app/entities/Firmware/editSourceUpload";
-import getEditSourceExternalUrlFields from "~app/entities/Firmware/editSourceExternalUrl";
-import { FirmwareInterface } from "~app/entities/Firmware/definitions";
-import { getFeatureName } from "~app/entities/Firmware/utilities";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { FirmwareInterface } from "~app/entities/Firmware/definitions";
+import editEnabledHardwareFilesFields from "~app/entities/Firmware/editEnabledHardwareFilesFields";
+import getEditSourceExternalUrlFields from "~app/entities/Firmware/editSourceExternalUrl";
+import getEditSourceUploadFields from "~app/entities/Firmware/editSourceUpload";
+import { getFeatureName } from "~app/entities/Firmware/utilities";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const FirmwareEdit = () => {
     const navigate = useNavigate();
@@ -62,7 +62,7 @@ const FirmwareEdit = () => {
             firmware.deviceType,
             firmware.feature,
             allowEditRequiredFirmware,
-            firmware.id
+            firmware.id,
         );
         fields = getFields();
         endpoint = "/firmware/" + firmware.id + "/enabledhardwarefiles/edit";
@@ -73,7 +73,7 @@ const FirmwareEdit = () => {
             firmware.deviceType,
             firmware.feature,
             allowEditRequiredFirmware,
-            firmware.id
+            firmware.id,
         );
         fields = getFields();
         endpoint = "/firmware/" + firmware.id + "/source/upload/edit";
@@ -84,7 +84,7 @@ const FirmwareEdit = () => {
             firmware.deviceType,
             firmware.feature,
             allowEditRequiredFirmware,
-            firmware.id
+            firmware.id,
         );
         fields = getFields();
         endpoint = "/firmware/" + firmware.id + "/source/externalurl/edit";

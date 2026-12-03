@@ -19,7 +19,9 @@ enum SecretOperation: string
 {
     case COMMUNICATION_SHOW = 'communicationShow';
     case COMMUNICATION_RENEW = 'communicationRenew';
+    case COMMUNICATION_CLEAR_FALLBACK = 'communicationClearFallback';
     case USER_SHOW = 'userShow';
+    case USER_SHOW_FALLBACK = 'userShowFallback';
     case USER_SHOW_PREVIOUS_LOG = 'userShowPreviousLog';
     case USER_SHOW_UPDATED_LOG = 'userShowUpdatedLog';
     case USER_SHOW_COMMUNICATION_LOG = 'userShowCommunicationLog';

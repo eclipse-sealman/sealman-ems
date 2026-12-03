@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useForm } from "@arteneo/forge";
 import { getIn, useFormikContext } from "formik";
+import React from "react";
 import Reinstall, { ReinstallProps } from "~app/components/Form/fields/Reinstall";
 import getColumns from "~app/entities/Device/reinstallColumns";
 

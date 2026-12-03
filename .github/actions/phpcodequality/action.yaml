@@ -1,0 +1,41 @@
+name: "Run PHP code quality"
+description: "Run PHP code quality (PHPStan and PHP CS Fixer)"
+
+inputs:
+    version:
+        description: "Image version"
+        required: true
+
+runs:
+    using: "composite"
+    steps:
+        - name: PHP code quality
+          shell: sh
+          run: |
+              status=0
+
+              sh run.sh test upd ${{ inputs.version }}
+              sh run.sh test ready ${{ inputs.version }}
+              # Disable crontab to avoid errors caused by scripts running in the background
+              # Observed with "app:device:connection-aggregation" command which causes deadlocks when DAMA is clearing database between tests
+              # while running Tests\Suites\Feature\CertificateTypes\CertificateInConfig
+              sh run.sh test exec ${{ inputs.version }} "crontab -r"
+
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "## PHP CS Fixer check" >> $GITHUB_STEP_SUMMARY
+              echo '```'
+              sh run.sh test execq ${{ inputs.version }} "php vendor/bin/php-cs-fixer check --show-progress=none --format=txt -v --no-ansi" >> $GITHUB_STEP_SUMMARY || 
+              status=1
+              echo '```'
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "## PHPStan analyse" >> $GITHUB_STEP_SUMMARY
+              echo '```'
+              sh run.sh test execq ${{ inputs.version }} "php vendor/bin/phpstan analyse --no-progress --no-ansi --error-format=raw" >> $GITHUB_STEP_SUMMARY || status=1
+              echo '```'
+
+              exit $status
+        - name: Clear after running PHP code quality
+          shell: sh
+          if: always()
+          run: |
+              sh run.sh test clear ${{ inputs.version }}

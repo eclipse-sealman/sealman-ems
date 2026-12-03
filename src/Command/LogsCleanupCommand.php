@@ -44,7 +44,7 @@ class LogsCleanupCommand extends Command
     use EntityManagerTrait;
     use ConfigurationManagerTrait;
 
-    protected null|SymfonyStyle $io = null;
+    protected ?SymfonyStyle $io = null;
 
     protected function configure(): void
     {
@@ -264,7 +264,7 @@ class LogsCleanupCommand extends Command
         $deleteQuery = 'DELETE FROM '.$tableName.' ORDER BY id ASC LIMIT :deleteLimit';
 
         $stmt = $this->entityManager->getConnection()->prepare($deleteQuery);
-        $stmt->bindParam('deleteLimit', $deleteLimit, ParameterType::INTEGER);
+        $stmt->bindValue('deleteLimit', $deleteLimit, ParameterType::INTEGER);
         $stmt->executeQuery();
 
         return true;

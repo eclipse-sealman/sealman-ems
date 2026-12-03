@@ -22,6 +22,7 @@ use App\Service\Helper\VpnAddressManagerTrait;
 use App\Validator\Constraints\Trait\AccessTagsValidatorTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class EndpointDeviceValidator extends ConstraintValidator
 {
@@ -31,6 +32,10 @@ class EndpointDeviceValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof EndpointDevice) {
+            throw new UnexpectedTypeException($constraint, EndpointDevice::class);
+        }
+
         if ($protocol instanceof TemplateVersionEndpointDevice) {
             $origin = $protocol->getTemplateVersion();
         } elseif ($protocol instanceof DeviceEndpointDevice) {

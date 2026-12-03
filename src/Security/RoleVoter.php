@@ -250,6 +250,8 @@ class RoleVoter extends Voter
             case 'ROLE_DOCS_ADMIN':
             case 'ROLE_DOCS_ADMIN_VPN':
             case 'ROLE_DOCS_ADMIN_SCEP':
+                $supportedRoutes[] = '/web/doc/admin';
+                break;
             case 'ROLE_DOCS_VPN':
                 $supportedRoutes[] = '/web/doc/vpnsecuritysuite';
                 $supportedRoutes[] = '/web/doc/smartemsvpnsecuritysuite';

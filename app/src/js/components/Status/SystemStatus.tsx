@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch } from "@arteneo/forge";
-import CircularLoader from "~app/components/Layout/CircularLoader";
+import axios from "axios";
+import React from "react";
 import Display from "~app/components/Display/Display";
+import CircularLoader from "~app/components/Layout/CircularLoader";
 import getRows from "~app/components/Status/SystemStatusRows";
 import { StatusProps } from "~app/routes/Status";
 

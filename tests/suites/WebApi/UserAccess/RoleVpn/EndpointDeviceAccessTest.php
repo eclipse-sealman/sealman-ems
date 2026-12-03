@@ -49,7 +49,7 @@ enum EndpointDeviceAccessTestCase: string
  * This class is not testing access to specific endpoints based on roles (security).
  */
 #[Group('full')]
-#[Group('WebApiRoleVpn')] // To be used in CI parallel tests
+#[Group('WebApiRoleVpnA')] // To be used in CI parallel tests
 class EndpointDeviceAccessTest extends AbstractTestCase
 {
     public static function getFixtureGroups(): array
@@ -263,7 +263,7 @@ class EndpointDeviceAccessTest extends AbstractTestCase
                 $this->assertResponseIsSuccessfulJson(self::humanizeError('Endpoint device NOT found using get endpoint', $endpointDevice, $access));
                 break;
             default:
-                self::throwUnexpectedAccess($access);
+                throw new UnsupportedValueException($access);
         }
     }
 
@@ -294,7 +294,7 @@ class EndpointDeviceAccessTest extends AbstractTestCase
                 $this->assertNotNull($foundEndpointDevice, self::humanizeError('Endpoint device NOT found in list endpoint results', $endpointDevice, $access));
                 break;
             default:
-                self::throwUnexpectedAccess($access);
+                throw new UnsupportedValueException($access);
         }
     }
 
@@ -432,7 +432,7 @@ class EndpointDeviceAccessTest extends AbstractTestCase
         $this->assertEquals($expectedName, $name, self::humanizeError('Endpoint device name "'.$name.'" different then expected "'.$expectedName.'"', $endpointDevice));
     }
 
-    protected static function humanizeError(string $message, object $object, null|DeviceAccess|EndpointDeviceAccess $access = null): string
+    protected static function humanizeError(string $message, object $object, DeviceAccess|EndpointDeviceAccess|null $access = null): string
     {
         $parts = [];
         $parts[] = $message;

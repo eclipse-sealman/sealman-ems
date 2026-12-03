@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box, Container, Typography } from "@mui/material";
-import { useTranslation } from "react-i18next";
 import { TranslateVariablesInterface } from "@arteneo/forge";
-import GlobalLoader from "~app/components/Layout/GlobalLoader";
+import { Box, Container, Typography } from "@mui/material";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import Footer from "~app/components/Layout/Footer";
-import logo from "~images/logo.svg";
+import GlobalLoader from "~app/components/Layout/GlobalLoader";
 import backgroundLoginImage from "~images/background-login-image.jpg";
+import logo from "~images/logo.svg";
 
 interface LayoutAuthenticationProps {
     title: string;

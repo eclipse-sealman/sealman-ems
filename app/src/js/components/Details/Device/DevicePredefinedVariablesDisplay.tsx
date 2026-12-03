@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch } from "@arteneo/forge";
 import { Box, CircularProgress } from "@mui/material";
 import axios from "axios";
-import { DeviceInterface } from "~app/entities/Device/definitions";
+import React from "react";
 import DisplayVariables from "~app/components/Display/DisplayVariables";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface VariableValueInterface {
     name: string;

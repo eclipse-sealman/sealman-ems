@@ -46,6 +46,8 @@ class TestDatabaseConnectionCommand extends Command
 
         // Doing this is recommended to avoid memory leaks
         $this->entityManager->close();
+        // Ignore PHPStan and assume that this in fact helps
+        // @phpstan-ignore assign.propertyType
         $this->entityManager = null;
 
         return $result;

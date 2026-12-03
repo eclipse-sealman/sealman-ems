@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { IconButton, Text, TextProps } from "@arteneo/forge";
 import { VisibilityOutlined, VisibilityOffOutlined } from "@mui/icons-material";
+import React from "react";
 
 interface TextWithObfuscatedValueProps extends TextProps {
     additionalEndAdornment?: React.ReactNode;

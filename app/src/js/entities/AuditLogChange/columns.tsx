@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { TextColumn, getColumns } from "@arteneo/forge";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import { type } from "~app/entities/AuditLogChange/enums";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
-import ShowOldValues from "~app/entities/AuditLogChange/actions/ShowOldValues";
-import ShowNewValues from "~app/entities/AuditLogChange/actions/ShowNewValues";
-import ShowDiffValues from "~app/entities/AuditLogChange/actions/ShowDiffValues";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 import EnumColorColumn from "~app/components/Table/columns/EnumColorColumn";
+import ShowDiffValues from "~app/entities/AuditLogChange/actions/ShowDiffValues";
+import ShowNewValues from "~app/entities/AuditLogChange/actions/ShowNewValues";
+import ShowOldValues from "~app/entities/AuditLogChange/actions/ShowOldValues";
+import { type } from "~app/entities/AuditLogChange/enums";
 
 const columns = {
     changeId: <TextColumn path="log.id" disableSorting />,

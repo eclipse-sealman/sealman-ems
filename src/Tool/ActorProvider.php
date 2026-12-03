@@ -13,6 +13,7 @@
 
 namespace App\Tool;
 
+use App\Entity\User;
 use App\Service\Helper\SystemUserTrait;
 use Gedmo\Tool\ActorProviderInterface;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
@@ -54,6 +55,12 @@ class ActorProvider implements ActorProviderInterface
     public function getActor(): ?UserInterface
     {
         if (null !== $this->customActor) {
+            // Entity manager could be cleared since actor has been set (i.e. fixtures executor clears it after each fixture).
+            // Detached actor would be persisted again by blameable listener as a new entity
+            if ($this->customActor instanceof User && null !== $this->customActor->getId() && !$this->entityManager->contains($this->customActor)) {
+                $this->customActor = $this->entityManager->getReference(User::class, $this->customActor->getId());
+            }
+
             return $this->customActor;
         }
 

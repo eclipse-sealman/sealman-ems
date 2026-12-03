@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
+import React from "react";
 import List, { ListProps } from "~app/components/Crud/List";
+import { useUser } from "~app/contexts/User";
 import { DeviceInterface } from "~app/entities/Device/definitions";
 import getColumns from "~app/entities/DeviceEndpointDevice/columns";
-import { useUser } from "~app/contexts/User";
 
 interface TableEndpointDevicesProps extends Optional<ListProps, "endpointPrefix" | "columns"> {
     device: DeviceInterface;

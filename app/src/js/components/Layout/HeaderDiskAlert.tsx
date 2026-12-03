@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Tooltip } from "@mui/material";
-import { useTranslation } from "react-i18next";
-import { WarningOutlined } from "@mui/icons-material";
-import { formatBytes } from "~app/utilities/format";
-import axios from "axios";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch } from "@arteneo/forge";
+import { WarningOutlined } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
+import axios from "axios";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { formatBytes } from "~app/utilities/format";
 
 interface DiskAlertInterface {
     alert: boolean;

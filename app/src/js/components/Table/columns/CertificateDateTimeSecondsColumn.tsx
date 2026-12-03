@@ -10,9 +10,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
+import DateTimeSecondsColumn, { DateTimeSecondsColumnProps } from "~app/components/Table/columns/DateTimeSecondsColumn";
 import { CertificateCategoryProps } from "~app/definitions/CertificateTypeDefinitions";
 import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
-import DateTimeSecondsColumn, { DateTimeSecondsColumnProps } from "~app/components/Table/columns/DateTimeSecondsColumn";
 
 type CertificateDateTimeSecondsColumnProps = DateTimeSecondsColumnProps & CertificateCategoryProps;
 

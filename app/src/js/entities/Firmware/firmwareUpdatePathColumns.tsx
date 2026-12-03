@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, RepresentationColumn, TextColumn } from "@arteneo/forge";
-import FirmwareNameColumn from "~app/entities/Firmware/columns/FirmwareNameColumn";
+import React from "react";
 import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import FirmwareNameColumn from "~app/entities/Firmware/columns/FirmwareNameColumn";
 
 const columns = {
     deviceType: <DeviceTypeColumn />,

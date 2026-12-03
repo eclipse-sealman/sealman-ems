@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ContentCopyOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/Template/columns";
-import getFilters from "~app/entities/Template/filters";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
 import TemplateDetails from "~app/components/Details/Template/TemplateDetails";
 import { useUser } from "~app/contexts/User";
+import getColumns from "~app/entities/Template/columns";
+import getFilters from "~app/entities/Template/filters";
 
 const Template = () => {
     const { isAccessGranted } = useUser();

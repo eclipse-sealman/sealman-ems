@@ -9,21 +9,21 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Alert, Box } from "@mui/material";
 import { ResultInterface } from "@arteneo/forge";
+import { Alert, Box } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import DisplaySurface from "~app/components/Common/DisplaySurface";
 import Display from "~app/components/Display/Display";
-import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
-import { UseableCertificateInterface } from "~app/entities/Common/definitions";
-import CertificateXsColumn from "~app/components/Table/columns/CertificateXsColumn";
-import VariablePreColumn from "~app/components/Table/columns/VariablePreColumn";
-import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
+import ResultCertificateDownloadCa from "~app/components/Table/actions/ResultCertificateDownloadCa";
 import ResultCertificateDownloadCertificate from "~app/components/Table/actions/ResultCertificateDownloadCertificate";
 import ResultCertificateDownloadKey from "~app/components/Table/actions/ResultCertificateDownloadKey";
-import ResultCertificateDownloadCa from "~app/components/Table/actions/ResultCertificateDownloadCa";
 import ResultCertificateDownloadPkcs12 from "~app/components/Table/actions/ResultCertificateDownloadPkcs12";
+import CertificateXsColumn from "~app/components/Table/columns/CertificateXsColumn";
+import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
+import VariablePreColumn from "~app/components/Table/columns/VariablePreColumn";
+import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
+import { UseableCertificateInterface } from "~app/entities/Common/definitions";
 
 interface CertificateDetailsProps extends EntityButtonInterface {
     useableCertificate: UseableCertificateInterface;

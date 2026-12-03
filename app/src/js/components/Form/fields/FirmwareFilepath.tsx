@@ -9,11 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { UploadResult } from "@uppy/core";
-import { UploadSingleInputFile, UploadSingleInputFileProps } from "@arteneo/forge-uppy";
-import { uppyTusOptions } from "~app/utilities/uppy";
+import { UploadSingleInputFile, UploadSingleInputFileProps, UppyUploadResult } from "@arteneo/forge-uppy";
 import { FormikValues, useFormikContext } from "formik";
+import React from "react";
+import { uppyTusOptions } from "~app/utilities/uppy";
 
 interface FirmwareFilepathProps extends UploadSingleInputFileProps {
     enableGuessVersion?: boolean;
@@ -31,7 +30,7 @@ const FirmwareFilepath = ({ enableGuessVersion = false, ...uploadSingleInputFile
                         return;
                     }
 
-                    uppy.on("complete", (result: UploadResult) => {
+                    uppy.on("complete", (result: UppyUploadResult) => {
                         // We are working with a single upload. Always take first element
                         const fileName = result.successful?.[0]?.name;
                         if (fileName) {

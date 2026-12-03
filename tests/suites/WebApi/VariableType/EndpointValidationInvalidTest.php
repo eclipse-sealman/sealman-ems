@@ -29,6 +29,7 @@ use App\Enum\VariableType;
 use Carve\ApiBundle\Helper\Arr;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 use Tests\Utilities\ApiClient\ApiClientAssert;
 
@@ -52,6 +53,7 @@ class EndpointValidationInvalidTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

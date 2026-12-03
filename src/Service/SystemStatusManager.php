@@ -28,10 +28,7 @@ class SystemStatusManager
     use ConfigurationManagerTrait;
     use EntityManagerTrait;
 
-    /**
-     * @var Linfo
-     */
-    protected $linfo;
+    protected ?Linfo $linfo = null;
 
     public function getLinfo(): Linfo
     {
@@ -116,6 +113,8 @@ class SystemStatusManager
 
     public function getCpu(): string
     {
+        // Magic method undetected by PHPStan
+        // @phpstan-ignore method.notFound
         return round($this->getLinfo()->getCpuUsage()).'%';
     }
 

@@ -29,6 +29,7 @@ use App\Enum\VariableType;
 use Carve\ApiBundle\Helper\Arr;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 
 /**
@@ -51,6 +52,7 @@ class ValueNormalizationTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -78,6 +80,38 @@ class ValueNormalizationTest extends AbstractTestCase
             type: VariableType::JSON_OBJECT,
             value: ' {"key1": "value1" } ',
             normalizedValue: '{"key1":"value1"}',
+        );
+        // Regression: an empty object nested in another object must stay an object ("{}"), not
+        // collapse to an array ("[]"), after normalization.
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"o":{}}',
+            normalizedValue: '{"o":{}}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{}',
+            normalizedValue: '{}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"o":[]}',
+            normalizedValue: '{"o":[]}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"c":1,"d":2}',
+            normalizedValue: '{"c":1,"d":2}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"notArray":{"0":"element0","1":"element1"}}',
+            normalizedValue: '{"notArray":{"0":"element0","1":"element1"}}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"list":[1,2,3],"obj":{}}',
+            normalizedValue: '{"list":[1,2,3],"obj":{}}',
         );
 
         return $data;

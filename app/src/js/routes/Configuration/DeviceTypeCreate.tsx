@@ -9,23 +9,23 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios, { AxiosResponse } from "axios";
-import { RouterOutlined } from "@mui/icons-material";
 import { FieldsInterface, Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
+import { RouterOutlined } from "@mui/icons-material";
+import axios, { AxiosResponse } from "axios";
+import { FormikValues } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
+import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
 import composeGetFields, { getIsEnableField } from "~app/entities/DeviceType/fields";
-import DeviceTypeFieldset from "~app/fieldsets/DeviceTypeFieldset";
 import {
     hasNoneCommunicationProcedure,
     processDeviceTypeSubmitValues,
     processDeviceTypeCertificateTypesInitialValues,
 } from "~app/entities/DeviceType/utilities";
-import SurfaceTitle from "~app/components/Common/SurfaceTitle";
-import { FormikValues } from "formik";
-import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
+import DeviceTypeFieldset from "~app/fieldsets/DeviceTypeFieldset";
 
 const DeviceTypeCreate = () => {
     const navigate = useNavigate();
@@ -81,7 +81,7 @@ const DeviceTypeCreate = () => {
                     processInitialValues: (
                         fields: FieldsInterface,
                         initialValues?: FormikValues,
-                        response?: AxiosResponse
+                        response?: AxiosResponse,
                     ) => processDeviceTypeCertificateTypesInitialValues(fields, requirements, initialValues, response),
 
                     changeSubmitValues: (values) => {
@@ -89,7 +89,7 @@ const DeviceTypeCreate = () => {
                         return processDeviceTypeSubmitValues(
                             values,
                             communicationProcedure ? communicationProcedure : "none",
-                            requirements
+                            requirements,
                         );
                     },
                     onSubmitSuccess: (defaultOnSubmitSuccess) => {

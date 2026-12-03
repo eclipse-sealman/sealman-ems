@@ -72,7 +72,7 @@ class DiagnoseLog implements DenyInterface, CreatedAtEntityInterface, LogLevelIn
     #[Groups(['representation', 'identification'])]
     public function getRepresentation(): string
     {
-        return (string) ('DiagnoseLog');
+        return (string) 'DiagnoseLog';
     }
 
     public function addAccessTag(AccessTag $accessTag)

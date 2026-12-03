@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { MemoryOutlined } from "@mui/icons-material";
 import { Form } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { MemoryOutlined } from "@mui/icons-material";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import getEditSourceExternalUrlFields from "~app/entities/FirmwareHardwareFile/editSourceExternalUrlFields";
-import { getFeatureName } from "~app/entities/Firmware/utilities";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
-import useEndpoint from "~app/hooks/useEndpoint";
-import { FirmwareHardwareFileInterface } from "~app/entities/FirmwareHardwareFile/definitions";
 import { FirmwareInterface } from "~app/entities/Firmware/definitions";
+import { getFeatureName } from "~app/entities/Firmware/utilities";
+import { FirmwareHardwareFileInterface } from "~app/entities/FirmwareHardwareFile/definitions";
+import getEditSourceExternalUrlFields from "~app/entities/FirmwareHardwareFile/editSourceExternalUrlFields";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import useEndpoint from "~app/hooks/useEndpoint";
 
 const FirmwareHardwareFileEditExternalUrl = () => {
     const navigate = useNavigate();

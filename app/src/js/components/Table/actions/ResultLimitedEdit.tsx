@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ResultEdit as ForgeResultEdit, ResultEditProps } from "@arteneo/forge";
+import { ResultEdit as ForgeResultEdit, type ResultEditProps } from "@arteneo/forge";
 import { EditOutlined } from "@mui/icons-material";
+import React from "react";
 
 const ResultLimitedEdit = (props: ResultEditProps) => {
     return (

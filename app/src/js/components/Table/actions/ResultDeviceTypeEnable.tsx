@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import _ from "lodash";
-import { PowerSettingsNew } from "@mui/icons-material";
 import { ResultInterface, Optional, useTable } from "@arteneo/forge";
+import { PowerSettingsNew } from "@mui/icons-material";
+import _ from "lodash";
+import React from "react";
 import ButtonDialogAlertBoldConfirm, {
     ButtonDialogAlertBoldConfirmProps,
 } from "~app/components/Common/ButtonDialogAlertBoldConfirm";
@@ -70,7 +70,7 @@ const ResultDeviceTypeEnable = ({ result, dialogProps, denyKey = "enable", ...pr
                 denyKey: denyKey,
                 dialogProps: _.merge(
                     internalDialogProps,
-                    typeof dialogProps !== "undefined" ? dialogProps(result) : {}
+                    typeof dialogProps !== "undefined" ? dialogProps(result) : {},
                 ) as ButtonDialogAlertBoldConfirmProps["dialogProps"],
                 ...props,
             }}

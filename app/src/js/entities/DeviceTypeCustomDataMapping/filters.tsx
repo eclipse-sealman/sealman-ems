@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanFilter, getFields, TextFilter, SelectEnumFilter } from "@arteneo/forge";
+import React from "react";
 import { variableType } from "~app/enums/VariableType";
 
 const filters = {

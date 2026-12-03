@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EnumColumn, getColumns } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
+import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
 import ConfigShow from "~app/entities/Config/actions/ConfigShow";
 import ConfigNameColumn from "~app/entities/Config/columns/ConfigNameColumn";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import { generator } from "~app/entities/Config/enums";
-import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
 
 const columns = {
     deviceType: <DeviceTypeColumn />,

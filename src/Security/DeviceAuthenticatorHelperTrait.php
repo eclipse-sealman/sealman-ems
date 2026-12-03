@@ -15,7 +15,6 @@ declare(strict_types=1);
 
 namespace App\Security;
 
-use App\Entity\Certificate;
 use App\Entity\DeviceSecret;
 use App\Entity\DeviceType;
 use App\Entity\DeviceTypeSecret;
@@ -24,9 +23,6 @@ use App\Service\Helper\DeviceCommunicationFactoryTrait;
 use App\Service\Helper\DeviceSecretManagerTrait;
 use Carve\ApiBundle\Service\Helper\EntityManagerTrait;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
-use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 
 trait DeviceAuthenticatorHelperTrait
 {
@@ -34,13 +30,6 @@ trait DeviceAuthenticatorHelperTrait
     use DeviceCommunicationFactoryTrait;
     use DeviceSecretManagerTrait;
     use EntityManagerTrait;
-
-    public function createToken(Passport $passport, string $firewallName): TokenInterface
-    {
-        $token = new UsernamePasswordToken($passport->getUser(), $firewallName, $passport->getUser()->getRoles());
-
-        return $token;
-    }
 
     protected function getCredentialsDeviceTypeSecret(Request $request): ?DeviceTypeSecret
     {
@@ -77,41 +66,13 @@ trait DeviceAuthenticatorHelperTrait
         return $this->deviceSecretManager->getDecryptedSecretValue($deviceSecret);
     }
 
+    protected function getCredentialsDeviceFallbackSecretValue(DeviceSecret $deviceSecret): ?string
+    {
+        return $this->deviceSecretManager->getDecryptedFallbackSecretValue($deviceSecret);
+    }
+
     protected function getDeviceTypeFromRequest(Request $request): ?DeviceType
     {
         return $this->deviceCommunicationFactory->getRequestedDeviceType($request);
-    }
-
-    protected function getCredentialsDeviceCertificate(Request $request): ?Certificate
-    {
-        $deviceType = $this->deviceCommunicationFactory->getRequestedDeviceType($request);
-        if (!$deviceType) {
-            return null;
-        }
-
-        $deviceTypeCertificateType = $deviceType->getDeviceTypeCertificateTypeCredential();
-        if (!$deviceTypeCertificateType) {
-            return null;
-        }
-
-        $device = $this->deviceCommunicationFactory->getRequestedDevice($request);
-        if (!$device) {
-            return null;
-        }
-
-        return $this->getRepository(Certificate::class)->findOneBy([
-            'certificateType' => $deviceTypeCertificateType,
-            'device' => $device,
-        ]);
-    }
-
-    protected function getCredentialsDeviceCertificateContent(Request $request): ?string
-    {
-        $deviceCertificate = $this->getCredentialsDeviceCertificate($request);
-        if (!$deviceCertificate) {
-            return null;
-        }
-
-        return $this->certificateManager->getCertificate($deviceCertificate);
     }
 }

@@ -17,8 +17,7 @@ namespace App\Model;
 
 interface UploadInterface
 {
-
     public function getUploadFields(): array;
-    
+
     public function getUploadDir(string $field): ?string;
 }

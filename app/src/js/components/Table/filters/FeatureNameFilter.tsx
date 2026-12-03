@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { TextFilter, TextFilterProps } from "@arteneo/forge";
-import { Tooltip } from "@mui/material";
 import { HelpOutline } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 type FeatureNameFilterProps = TextFilterProps;

@@ -9,9 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, RadioFalseTrue, RadioEnum } from "@arteneo/forge";
+import React from "react";
 import TextCrl from "~app/components/Form/fields/TextCrl";
+import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 import {
     certificateBehavior,
     certificateBehaviorLimited,
@@ -21,7 +22,6 @@ import {
     pkiKeyType,
 } from "~app/entities/CertificateType/enums";
 import { showOnEqual, showAndRequireOnEqual, showOnTrue } from "~app/utilities/fields";
-import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 
 // Limited edit is for non-custom certificates
 // Predefined certificates (eg. DeviceVpn, EdgeCa), have to behave as designed - hence some fields are disabled

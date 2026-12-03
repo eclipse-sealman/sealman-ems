@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { DeviceHubOutlined } from "@mui/icons-material";
-import { DetailsProvider } from "~app/contexts/Details";
+import React from "react";
 import Details from "~app/components/Crud/Details";
 import DeviceEndpointDeviceDetailsContent from "~app/components/Details/DeviceEndpointDevice/DeviceEndpointDeviceDetails";
+import { DetailsProvider } from "~app/contexts/Details";
 
 const DeviceEndpointDeviceDetails = () => {
     return (

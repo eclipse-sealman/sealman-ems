@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios, { AxiosResponse } from "axios";
 import { AXIOS_CANCELLED_UNMOUNTED, EndpointType, resolveEndpoint, useHandleCatch, useLoader } from "@arteneo/forge";
+import axios, { AxiosResponse } from "axios";
+import React from "react";
 import { useDeepCompareEffectNoCheck } from "use-deep-compare-effect";
 import SelectTiles, { SelectTilesProps } from "~app/components/Page/SelectTiles";
 
