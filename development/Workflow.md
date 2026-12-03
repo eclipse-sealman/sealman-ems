@@ -2,9 +2,8 @@
 
 Notes:
 
--   SAST (Static code analysis) is not yet implemented
--   Run dependabot to keep packages up to date is not yet implemented
--   SBOM is not yet implemented
+- Run dependabot to keep packages up to date is not yet implemented
+- SBOM is not yet implemented
 
 ## Release
 
@@ -22,6 +21,8 @@ This script automatically updates `.github/metadata/PREVIOUS_VERSION` and `.gith
 
 ### Production release
 
+Release candidate is required before doing a production release. Production release only retags images and builds final `release` image with new version.
+
 Checkout to a release branch. Run:
 
 ```bash
@@ -38,9 +39,9 @@ Defined in `.github/workflows/pr.yaml`.
 
 Following jobs are run on pull requests:
 
--   SAST (Static code analysis)
--   Build changed images (they are not pushed to docker repository)
--   Run smoke tests
+- SAST (Static code analysis)
+- Build changed images (they are not pushed to docker repository)
+- Run smoke tests
 
 ### Release branches
 
@@ -50,40 +51,38 @@ Changes to release branches can trigger 4 types of release: `none`, `rc`, `produ
 
 On release = `none`:
 
--   SAST (Static code analysis)
--   Build changed images (they are not pushed to docker repository)
--   Run smoke tests
+- SAST (Static code analysis)
+- Build changed images (they are not pushed to docker repository)
+- Run smoke tests
 
 On release = `rc`:
 
--   SAST (Static code analysis)
--   For each changed image: update version, build and push to docker repository
--   Update deployment versions
--   Push changes to git
--   Run full tests
+- SAST (Static code analysis)
+- For each changed image: update version, build and push to docker repository
+- Update deployment versions
+- Push changes to git
+- Run full tests
 
 On release = `production`:
 
--   SAST (Static code analysis)
--   For each changed image: update version, build and push to docker repository
--   For each unchanged image: add tag to existing image on docker repository and update version
--   Update deployment versions
--   Push changes to git
--   Run full tests
--   Generate SBOM
+- SAST (Static code analysis)
+- Add tag to existing image on docker repository (except `release` and `test`)
+- Build `release` and `test` images and push to docker repository
+- Update deployment versions
+- Push changes to git
+- Generate SBOM
 
 On release = `initial`:
 
--   SAST (Static code analysis)
--   All images: Update version, build and push to docker repository
--   Update deployment versions
--   Push changes to git
--   Run full tests
--   Generate SBOM
+- SAST (Static code analysis)
+- All images: Update version, build and push to docker repository
+- Update deployment versions
+- Push changes to git
+- Run full tests
 
 Periodically (i.e. weekly):
 
--   Run dependabot to keep packages up to date
+- Run dependabot to keep packages up to date
 
 ### Detecting changed images
 
@@ -95,50 +94,39 @@ For readability only relevant images are listed.
 
 Initial release `1.0.0`:
 
--   `core`: 1.0.0
--   `frontend`: 1.0.0
--   `backend`: 1.0.0
--   `app`: 1.0.0
+- `core`: 1.0.0
+- `frontend`: 1.0.0
+- `backend`: 1.0.0
+- `app`: 1.0.0
 
 Release candidate `1.0.1-rc1` (only frontend image changed):
 
--   `core`: 1.0.0
--   `frontend`: 1.0.1-rc1
--   `app`: 1.0.1-rc1
+- `core`: 1.0.0
+- `frontend`: 1.0.1-rc1
+- `app`: 1.0.1-rc1
 
 Release candidate `1.0.1-rc2` (only app image changed):
 
--   `core`: 1.0.0
--   `frontend`: 1.0.1-rc1
--   `app`: 1.0.1-rc2
+- `core`: 1.0.0
+- `frontend`: 1.0.1-rc1
+- `app`: 1.0.1-rc2
 
 Production release `1.0.1`:
 
--   `core`: 1.0.1 (tagged from 1.0.0)
--   `frontend`: 1.0.1 (tagged from 1.0.1-rc1)
--   `app`: 1.0.1
+- `core`: 1.0.1 (tagged from 1.0.0)
+- `frontend`: 1.0.1 (tagged from 1.0.1-rc1)
+- `app`: 1.0.1
 
 Release candidate `1.0.2-rc1` (only backend image changed):
 
--   `core`: 1.0.1
--   `backend`: 1.0.2-rc1
--   `frontend`: 1.0.1
--   `app`: 1.0.2-rc1
+- `core`: 1.0.1
+- `backend`: 1.0.2-rc1
+- `frontend`: 1.0.1
+- `app`: 1.0.2-rc1
 
 Production release `1.0.2`:
 
--   `core`: 1.0.2 (tagged from 1.0.1)
--   `backend`: 1.0.2 (tagged from 1.0.2-rc1)
--   `frontend`: 1.0.2 (tagged from 1.0.1)
--   `app`: 1.0.2
-
-### SAST (Static code analysis)
-
-Tools to consider for SAST:
-
--   Psalm (Symfony uses it)
--   PHPStan (Sylius uses it)
--   PHPSpec (Sylius uses it)
--   PHPArkitect (Sylius uses it)
--   Run symfony security:check
--   PHP lint (`php -l`) in case none of above tools covers it
+- `core`: 1.0.2 (tagged from 1.0.1)
+- `backend`: 1.0.2 (tagged from 1.0.2-rc1)
+- `frontend`: 1.0.2 (tagged from 1.0.1)
+- `app`: 1.0.2
