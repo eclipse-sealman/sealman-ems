@@ -156,7 +156,7 @@ jobs:
                   name: "core"
 
             - name: Image "core" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               if: needs.changes.outputs.core == 'false'
               with:
                   name: "core"
@@ -168,7 +168,7 @@ jobs:
                   name: "composer"
 
             - name: Image "composer" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               if: needs.changes.outputs.composer == 'false'
               with:
                   name: "composer"
@@ -180,7 +180,7 @@ jobs:
                   name: "scep"
 
             - name: Image "scep" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               if: needs.changes.outputs.scep == 'false'
               with:
                   name: "scep"
@@ -192,7 +192,7 @@ jobs:
                   name: "backend"
 
             - name: Image "backend" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               if: needs.changes.outputs.backend == 'false'
               with:
                   name: "backend"
@@ -204,7 +204,7 @@ jobs:
                   name: "frontend"
 
             - name: Image "frontend" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               if: needs.changes.outputs.frontend == 'false'
               with:
                   name: "frontend"
@@ -216,7 +216,7 @@ jobs:
                   name: "app"
 
             - name: Image "app" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               if: needs.changes.outputs.app == 'false'
               with:
                   name: "app"
@@ -267,32 +267,32 @@ jobs:
                   password: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Image "core" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               with:
                   name: "core"
 
             - name: Image "composer" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               with:
                   name: "composer"
 
             - name: Image "scep" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               with:
                   name: "scep"
 
             - name: Image "backend" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               with:
                   name: "backend"
 
             - name: Image "frontend" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               with:
                   name: "frontend"
 
             - name: Image "app" - retag
-              uses: ./.github/actions/image-retag
+              uses: ./.github/actions/image-retag-push
               with:
                   name: "app"
 
