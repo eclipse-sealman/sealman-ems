@@ -90,7 +90,7 @@ class AuthenticationManager
         $data['roles'] = $this->getSerializedRoles();
 
         if ($this->isGranted('ROLE_TOTPREQUIRED') && !$user->getTotpSecret()) {
-            $secret = $this->totpManager->generateSecretKey($user);
+            $secret = $this->totpManager->generateSecretKey();
 
             $user->setTotpSecret($secret);
             $this->entityManager->persist($user);

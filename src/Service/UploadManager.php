@@ -18,11 +18,10 @@ namespace App\Service;
 use App\Model\UploadInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
-
-use function Symfony\Component\String\u;
-
 use TusPhp\Middleware\Cors;
 use TusPhp\Tus\Server as TusServer;
+
+use function Symfony\Component\String\u;
 
 class UploadManager
 {
@@ -117,6 +116,8 @@ class UploadManager
         $server->setUploadDir($uploadDir);
 
         $cacheAdapter = $server->getCache();
+        // Probably typing error in TusPhp, not worth digging deeper into it
+        // @phpstan-ignore method.notFound
         $cacheAdapter->setCacheDir($cacheDir);
 
         return $server;

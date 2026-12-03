@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Checkbox, CheckboxProps, useForm } from "@arteneo/forge";
 import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
+import React from "react";
 import { useUser } from "~app/contexts/User";
 
 interface UserGenerateCertificateCheckboxProps extends CheckboxProps {

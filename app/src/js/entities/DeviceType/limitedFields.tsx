@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     Text,
     getFields,
@@ -22,6 +21,13 @@ import {
     SelectApi,
     SelectApiProps,
 } from "@arteneo/forge";
+import { FormikValues } from "formik";
+import React from "react";
+import CertificateTypeCollectionDeviceType from "~app/components/Form/fields/CertificateTypeCollectionDeviceType";
+import MasqueradeRadioEnum from "~app/components/Form/fields/MasqueradeRadioEnum";
+import SelectDeviceTypeIcon from "~app/components/Form/fields/SelectDeviceTypeIcon";
+import EntityInterface from "~app/definitions/EntityInterface";
+import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
 import {
     altNameType,
     certificateEncoding,
@@ -29,14 +35,6 @@ import {
     credentialsSource,
     firmwareVersionSchema,
 } from "~app/entities/DeviceType/enums";
-import { collectionShowAndRequireOnTrue, collectionShowOnTrue, showAndRequireOnTrue } from "~app/utilities/fields";
-import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
-import SelectDeviceTypeIcon from "~app/components/Form/fields/SelectDeviceTypeIcon";
-import { FormikValues } from "formik";
-import MasqueradeRadioEnum from "~app/components/Form/fields/MasqueradeRadioEnum";
-import { cidr } from "~app/enums/Cidr";
-import CertificateTypeCollectionDeviceType from "~app/components/Form/fields/CertificateTypeCollectionDeviceType";
-import EntityInterface from "~app/definitions/EntityInterface";
 import DeviceTypeCertificateTypeCredentialSelect from "~app/entities/DeviceType/fields/DeviceTypeCertificateTypeCredentialSelect";
 import {
     getIsEnableFieldValue,
@@ -46,11 +44,13 @@ import {
     isCredentialsSourceUsed,
     isDeviceSecretCredentialUsed,
 } from "~app/entities/DeviceType/utilities";
+import { cidr } from "~app/enums/Cidr";
+import { collectionShowAndRequireOnTrue, collectionShowOnTrue, showAndRequireOnTrue } from "~app/utilities/fields";
 
 const getFieldWithRequiredProps = (
     requirements: CommunicationProcedureRequirements,
     requiredField?: string,
-    requireDeviceVpnCertificate = false
+    requireDeviceVpnCertificate = false,
 ): FieldInterface => {
     const isRequirementMet = (values: FormikValues): boolean => {
         if (requiredField) {
@@ -94,7 +94,7 @@ const getFieldProps = (
     requirements: CommunicationProcedureRequirements,
     name: string,
     requiredField?: string,
-    requireDeviceVpnCertificate = false
+    requireDeviceVpnCertificate = false,
 ): FieldInterface => {
     if (requirements.communicationProcedureRequirementsRequired.includes(name)) {
         return {
@@ -107,7 +107,7 @@ const getFieldProps = (
             {
                 required: false,
             },
-            getFieldWithRequiredProps(requirements, requiredField, requireDeviceVpnCertificate)
+            getFieldWithRequiredProps(requirements, requiredField, requireDeviceVpnCertificate),
         );
     }
     return {
@@ -180,7 +180,7 @@ const getDeviceTypeCertificateTypeMTlsScepAuthenticationProps = (): FieldInterfa
 
 const getHasHardwareProps = (
     requirements: CommunicationProcedureRequirements,
-    initialValues: FormikValues
+    initialValues: FormikValues,
 ): FieldInterface => {
     const name = "hasHardwares";
     const fieldNamePrefix = "hasFirmware";
@@ -211,10 +211,10 @@ const showAndRequireOnInitialValueTrue = (initialValues: FormikValues, fieldName
 const composeGetFields = (
     requirements: CommunicationProcedureRequirements,
     usedCertificateTypes: EntityInterface[],
-    initialValues: FormikValues
+    initialValues: FormikValues,
 ) => {
     const certificateTypes = requirements.communicationProcedureCertificateCategoryRequired.concat(
-        requirements.communicationProcedureCertificateCategoryOptional
+        requirements.communicationProcedureCertificateCategoryOptional,
     );
 
     let requiredCertificateTypes =

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ResultRedirectTableQuery, ResultRedirectTableQueryProps } from "@arteneo/forge";
+import { ResultRedirectTableQuery, type ResultRedirectTableQueryProps } from "@arteneo/forge";
 import { HistoryOutlined } from "@mui/icons-material";
+import React from "react";
 
 const RedirectLogs = (props: ResultRedirectTableQueryProps) => {
     return (

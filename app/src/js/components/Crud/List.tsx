@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, ResultInterface, TranslateVariablesInterface } from "@arteneo/forge";
-import BuilderActionsColumn, { BuilderActionsColumnProps } from "~app/components/Table/columns/BuilderActionsColumn";
-import BuilderToolbar, { BuilderToolbarProps } from "~app/components/Table/toolbar/BuilderToolbar";
-import Table, { TableProps } from "~app/components/Table/components/Table";
-import ResultDetails, { ResultDetailsProps } from "~app/components/Table/actions/ResultDetails";
-import ResultEdit, { ResultEditProps } from "~app/components/Table/actions/ResultEdit";
+import React from "react";
 import ResultDelete, { ResultDeleteDialogProps, ResultDeleteProps } from "~app/components/Table/actions/ResultDelete";
+import ResultDetails, { ResultDetailsProps } from "~app/components/Table/actions/ResultDetails";
 import ResultDuplicate, {
     ResultDuplicateDialogProps,
     ResultDuplicateProps,
 } from "~app/components/Table/actions/ResultDuplicate";
+import ResultEdit, { ResultEditProps } from "~app/components/Table/actions/ResultEdit";
+import BuilderActionsColumn, { BuilderActionsColumnProps } from "~app/components/Table/columns/BuilderActionsColumn";
+import Table, { TableProps } from "~app/components/Table/components/Table";
+import BuilderToolbar, { BuilderToolbarProps } from "~app/components/Table/toolbar/BuilderToolbar";
 import Create, { CreateProps } from "~app/components/Table/toolbar/Create";
 import ExportCsv, { ExportCsvProps } from "~app/components/Table/toolbar/ExportCsv";
 import ExportExcel, { ExportExcelProps } from "~app/components/Table/toolbar/ExportExcel";

@@ -9,9 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios, { CancelTokenSource } from "axios";
-import { DownloadOutlined } from "@mui/icons-material";
 import {
     Button,
     ButtonProps,
@@ -25,7 +22,10 @@ import {
     useSnackbar,
     TranslateVariablesInterface,
 } from "@arteneo/forge";
+import { DownloadOutlined } from "@mui/icons-material";
+import axios, { CancelTokenSource } from "axios";
 import { getIn } from "formik";
+import React from "react";
 import DialogDownloading from "~app/components/Dialog/DialogDownloading";
 import { applyAuthenticationInterceptor } from "~app/utilities/authentication";
 
@@ -130,8 +130,8 @@ const ResultDownload = ({
                     snackbarErrorLabel,
                     Object.assign(
                         { status: error.response.status, statusText: error.response.statusText },
-                        snackbarErrorLabelVariables
-                    )
+                        snackbarErrorLabelVariables,
+                    ),
                 );
             });
     };

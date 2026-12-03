@@ -102,7 +102,7 @@ class ImportFileRowController extends AbstractApiController
 
             $variableType = VariableType::tryFrom($variableTypeString);
             if (null === $variableType) {
-                return new BatchResult($device, BatchResultStatus::ERROR, 'validation.device.variableTypeInvalid');
+                return new BatchResult($row, BatchResultStatus::ERROR, 'validation.device.variableTypeInvalid');
             }
 
             $queryBuilder = $this->getRepository(ImportFileRowVariable::class)->createQueryBuilder('ifrv');

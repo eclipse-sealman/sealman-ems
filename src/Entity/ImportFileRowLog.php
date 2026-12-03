@@ -17,8 +17,8 @@ namespace App\Entity;
 
 use App\Entity\Traits\LogLevelEntityTrait;
 use App\Entity\Traits\LogLevelInterface;
-use App\Entity\Traits\TimestampableEntityTrait;
 use App\Entity\Traits\TimestampableEntityInterface;
+use App\Entity\Traits\TimestampableEntityTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;

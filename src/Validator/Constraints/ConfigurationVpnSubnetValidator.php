@@ -22,6 +22,7 @@ use App\Service\Helper\VpnAddressManagerTrait;
 use Carve\ApiBundle\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ConfigurationVpnSubnetValidator extends ConstraintValidator
 {
@@ -30,6 +31,10 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ConfigurationVpnSubnet) {
+            throw new UnexpectedTypeException($constraint, ConfigurationVpnSubnet::class);
+        }
+
         if (!$this->basicSubnetValidation($protocol, $constraint)) {
             // basic validation has failed, no sense to do more validation before this errors are fixed
             return;
@@ -64,7 +69,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Basic subnets validation - check if NotBlank, if subnets are valid IPv4 subnets e.g. 10.0.0.1/8 is not valid
-    protected function basicSubnetValidation(Configuration $protocol, Constraint $constraint): bool
+    protected function basicSubnetValidation(Configuration $protocol, ConfigurationVpnSubnet $constraint): bool
     {
         $basicFieldValidated = true;
         if ($this->processValidation($protocol->getDevicesVpnNetworks(), new Subnet(), 'devicesVpnNetworks')) {
@@ -79,15 +84,9 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
         } else {
             // If devices virtual networks in not blank each value in list should be validated
             $subnetList = explode(',', $protocol->getDevicesVirtualVpnNetworks());
-            if (count($subnetList) <= 0) {
-                // no elements
-                $this->context->buildViolation($constraint->messageInvalidList)->atPath('devicesVirtualVpnNetworks')->addViolation();
-                $basicFieldValidated = false;
-            } else {
-                foreach ($subnetList as $subnet) {
-                    if ($this->processValidation($subnet, new Subnet(), 'devicesVirtualVpnNetworks')) {
-                        $basicFieldValidated = false;
-                    }
+            foreach ($subnetList as $subnet) {
+                if ($this->processValidation($subnet, new Subnet(), 'devicesVirtualVpnNetworks')) {
+                    $basicFieldValidated = false;
                 }
             }
         }
@@ -96,7 +95,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Basic ranges validation - check if NotBlank, if ranges are valid IPv4 ranges e.g. 10.0.0.1-10.0.0.10
-    protected function basicRangeValidation(Configuration $protocol, Constraint $constraint): bool
+    protected function basicRangeValidation(Configuration $protocol, ConfigurationVpnSubnet $constraint): bool
     {
         $basicFieldValidated = true;
         if (!$this->basicRangeFieldValidation($protocol->getDevicesVpnNetworksRanges(), 'devicesVpnNetworksRanges', $constraint)) {
@@ -115,24 +114,17 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Basic ranges validation - for one specific ranges field only - check if NotBlank, if ranges are valid IPv4 ranges e.g. 10.0.0.1-10.0.0.10
-    protected function basicRangeFieldValidation(?string $fieldValue, string $fieldName, Constraint $constraint): bool
+    protected function basicRangeFieldValidation(?string $fieldValue, string $fieldName, ConfigurationVpnSubnet $constraint): bool
     {
         if ($this->processValidation($fieldValue, new NotBlank(), $fieldName)) {
             return false;
-        } else {
-            // If devices virtual networks in not blank each value in list should be validated
-            $subnetList = explode(',', $fieldValue);
-            if (count($subnetList) <= 0) {
-                // no elements
-                $this->context->buildViolation($constraint->messageInvalidList)->atPath($fieldName)->addViolation();
+        }
 
+        // If devices virtual networks in not blank each value in list should be validated
+        $subnetList = explode(',', $fieldValue);
+        foreach ($subnetList as $subnet) {
+            if ($this->processValidation($subnet, new IpRange(), $fieldName)) {
                 return false;
-            } else {
-                foreach ($subnetList as $subnet) {
-                    if ($this->processValidation($subnet, new IpRange(), $fieldName)) {
-                        return false;
-                    }
-                }
             }
         }
 
@@ -140,7 +132,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Overlap subnets validation - check if all provided subnets are not overlapping each other
-    protected function overlapSubnetValidation(Configuration $protocol, Constraint $constraint): bool
+    protected function overlapSubnetValidation(Configuration $protocol, ConfigurationVpnSubnet $constraint): bool
     {
         $overlapValidated = true;
 
@@ -184,7 +176,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Overlap ranges validation - check if all provided ranges are not overlapping each other
-    protected function overlapRangeValidation(Configuration $protocol, Constraint $constraint): bool
+    protected function overlapRangeValidation(Configuration $protocol, ConfigurationVpnSubnet $constraint): bool
     {
         $isValid = true;
 
@@ -243,7 +235,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
         return $isValid;
     }
 
-    protected function overlapSortedSubnetRangeModelValidation(array $sortedRanges, array $fieldNames, Constraint $constraint): bool
+    protected function overlapSortedSubnetRangeModelValidation(array $sortedRanges, array $fieldNames, ConfigurationVpnSubnet $constraint): bool
     {
         // if one or less it cannot overlap
         if (count($sortedRanges) < 2) {
@@ -275,7 +267,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Subnet contain range validation - check if all provided ranges are contained in provided subnets
-    protected function subnetContainRangeValidation(Configuration $protocol, Constraint $constraint): bool
+    protected function subnetContainRangeValidation(Configuration $protocol, ConfigurationVpnSubnet $constraint): bool
     {
         $isValid = true;
 
@@ -324,7 +316,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Check if ranges that should be removed after this configuration change are fully unused (none of IP's is assigned)
-    protected function rangesToBeRemovedValidation(Configuration $protocol, Constraint $constraint): bool
+    protected function rangesToBeRemovedValidation(Configuration $protocol, ConfigurationVpnSubnet $constraint): bool
     {
         $previousConfiguration = $this->entityManager->getUnitOfWork()->getOriginalEntityData($protocol);
 
@@ -338,8 +330,8 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
                 $protocol->getDevicesVpnNetworksRanges(),
                 'devicesVpnNetworksRanges',
                 $constraint
-                )
-            ) {
+            )
+        ) {
             $basicFieldValidated = false;
         }
 
@@ -352,8 +344,8 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
                 $protocol->getTechniciansVpnNetworksRanges(),
                 'techniciansVpnNetworksRanges',
                 $constraint
-                )
-            ) {
+            )
+        ) {
             $basicFieldValidated = false;
         }
 
@@ -366,8 +358,8 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
                 $protocol->getDevicesVirtualVpnNetworksRanges(),
                 'devicesVirtualVpnNetworksRanges',
                 $constraint
-                )
-            ) {
+            )
+        ) {
             $basicFieldValidated = false;
         }
 
@@ -375,7 +367,7 @@ class ConfigurationVpnSubnetValidator extends ConstraintValidator
     }
 
     // Check if ranges have changes and if ranges to vbe removed are not used
-    protected function rangesToBeRemovedFieldValidation(VpnSubnetType $vpnSubnetType, string $previousNetworks, string $previousRanges, string $networks, string $ranges, string $fieldName, Constraint $constraint): bool
+    protected function rangesToBeRemovedFieldValidation(VpnSubnetType $vpnSubnetType, string $previousNetworks, string $previousRanges, string $networks, string $ranges, string $fieldName, ConfigurationVpnSubnet $constraint): bool
     {
         // no change
         if ($previousNetworks == $previousRanges && $networks == $ranges) {

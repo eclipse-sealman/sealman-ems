@@ -87,7 +87,7 @@ class DeviceAuthenticationController extends AbstractApiController
     protected function modifyResponseObject(object $object): void
     {
         $passwordHasher = $this->passwordHasherFactory->getPasswordHasher($object);
-        if ($passwordHasher && \method_exists($passwordHasher, 'unHash')) {
+        if (\method_exists($passwordHasher, 'unHash')) {
             $object->setDecryptedPassword($passwordHasher->unHash($object->getPassword(), $object->getSalt()));
         } else {
             $object->setDecryptedPassword('');
@@ -117,8 +117,10 @@ class DeviceAuthenticationController extends AbstractApiController
         $saltLength = 64;
         try {
             $passwordHasher = $this->passwordHasherFactory->getPasswordHasher($user);
-            // Method might not exist if custom AesPasswordHasher is not used - this should not happen
-            $saltLength = $passwordHasher->getRequiredSaltLength();
+            if (method_exists($passwordHasher, 'getRequiredSaltLength')) {
+                // Method might not exist if custom AesPasswordHasher is not used - this should not happen
+                $saltLength = $passwordHasher->getRequiredSaltLength();
+            }
         } catch (\Throwable $e) {
         }
 

@@ -46,9 +46,9 @@ class MaintenanceDatabaseConnectionParametersCommand extends Command
         $params = $this->entityManager->getConnection()->getParams();
 
         $connectionString = '-u '.($params['user'] ?? null);
-        $connectionString .= ' -p'.$params['password'] ?? null;
-        $connectionString .= ' -h '.$params['host'] ?? null;
-        $connectionString .= ' -P '.$params['port'] ?? 3306;
+        $connectionString .= ' -p'.($params['password'] ?? null);
+        $connectionString .= ' -h '.($params['host'] ?? null);
+        $connectionString .= ' -P '.($params['port'] ?? 3306);
 
         if ($this->container->hasParameter('mysqlServerValidation') && $this->container->getParameter('mysqlServerValidation')) {
             $connectionString .= ' --ssl-verify-server-cert';

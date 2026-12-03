@@ -19,6 +19,7 @@ use App\DataFixtures as ProdFixtures;
 use App\Entity\AccessTag;
 use App\Entity\Device;
 use App\Entity\DeviceEndpointDevice;
+use App\Exception\UnsupportedValueException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\DataFixtures as TestFixtures;
@@ -298,7 +299,7 @@ class UniquenessTest extends AbstractTestCase
                 ];
                 break;
             default:
-                static::throwUnsupportedEnum($element->action);
+                throw new UnsupportedValueException($element->action);
         }
 
         return $payload;

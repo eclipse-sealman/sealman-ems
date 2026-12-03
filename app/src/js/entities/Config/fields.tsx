@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, RadioEnum, FieldsInterface } from "@arteneo/forge";
-import { getConfigGeneratorEnum } from "~app/entities/Config/utilities";
+import React from "react";
+import ConfigReinstall from "~app/components/Form/fields/ConfigReinstall";
 import MonacoJson from "~app/components/Form/fields/MonacoJson";
 import MonacoPlain from "~app/components/Form/fields/MonacoPlain";
+import { getConfigGeneratorEnum } from "~app/entities/Config/utilities";
 import { FormatConfigType } from "~app/entities/DeviceType/enums";
-import ConfigReinstall from "~app/components/Form/fields/ConfigReinstall";
 import { FeatureType } from "~app/enums/Feature";
 
 const composeGetFields = (
@@ -24,7 +24,7 @@ const composeGetFields = (
     configGeneratorPhp: boolean,
     configGeneratorTwig: boolean,
     feature?: FeatureType,
-    configId?: string | number
+    configId?: string | number,
 ) => {
     let content: undefined | React.ReactElement = undefined;
 

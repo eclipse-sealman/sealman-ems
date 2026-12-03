@@ -1,0 +1,15 @@
+name: "Build dev image"
+description: "Build dev image"
+
+inputs:
+    name:
+        description: "Image name (lowercase)"
+        required: true
+
+runs:
+    using: "composite"
+    steps:
+        - name: Image "${{ inputs.name }}" - Build
+          shell: sh
+          run: |
+              sh make.sh ${{ inputs.name }} build dev

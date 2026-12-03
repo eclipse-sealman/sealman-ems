@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
 import { AXIOS_CANCELLED_UNMOUNTED, OptionInterface, useHandleCatch, useLoader } from "@arteneo/forge";
 import { SettingsOutlined } from "@mui/icons-material";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
-import SelectTiles from "~app/components/Page/SelectTiles";
-import Tile from "~app/components/Common/Tile";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import Tile from "~app/components/Common/Tile";
+import SelectTiles from "~app/components/Page/SelectTiles";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 
 const ConfigCreateSelectFeature = () => {
     const { deviceTypeId } = useParams();

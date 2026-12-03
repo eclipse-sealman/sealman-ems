@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { BooleanColumn, ColumnPathInterface } from "@arteneo/forge";
+import { BooleanColumn, type ColumnPathInterface } from "@arteneo/forge";
+import { HelpOutline } from "@mui/icons-material";
 import { Box, Tooltip } from "@mui/material";
 import { getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { HelpOutline } from "@mui/icons-material";
 
 // Column act as BooleanColumn but on false shows tooltip with deny message
 const IsAvailableColumn = ({ result, columnName, path, ...props }: ColumnPathInterface) => {

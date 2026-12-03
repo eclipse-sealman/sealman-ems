@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
-import { useTranslation } from "react-i18next";
-import { ColumnPathInterface } from "@arteneo/forge";
-import { getIn } from "formik";
 import { format } from "date-fns";
+import { getIn } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface ConnectionAmountColumnProps extends ColumnPathInterface {
     connectionAmountFromPath: string;

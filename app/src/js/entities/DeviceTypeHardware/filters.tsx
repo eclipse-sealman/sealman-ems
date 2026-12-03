@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { DateTimeFromFilter, DateTimeToFilter, getFields, SelectApiFilter, TextFilter } from "@arteneo/forge";
+import React from "react";
 
 const filters = {
     name: <TextFilter />,

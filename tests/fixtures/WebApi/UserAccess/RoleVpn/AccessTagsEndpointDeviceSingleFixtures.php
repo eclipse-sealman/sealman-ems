@@ -96,6 +96,7 @@ class AccessTagsEndpointDeviceSingleFixtures extends AbstractFixtureGroupAsClass
         $user->setPassword($this->hasher->hashPassword($user, $user->getUsername()));
         $user->setRoleVpn(true);
         $user->setEnabled(true);
+        $user->setForcePasswordChange(false);
 
         $manager->persist($user);
 

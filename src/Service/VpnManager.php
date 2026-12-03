@@ -43,7 +43,9 @@ use App\Service\Helper\VpnLogManagerTrait;
 use App\Service\Helper\VpnProvidersManagerTrait;
 use App\Service\Trait\CertificateTypeHelperTrait;
 use Doctrine\Common\Collections\Collection;
+use Psr\Cache\CacheItemInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Contracts\Cache\CacheInterface;
 
 class VpnManager
 {
@@ -57,6 +59,11 @@ class VpnManager
     use VpnLogManagerTrait;
     use VpnProvidersManagerTrait;
     use AuditableManagerTrait;
+
+    public function __construct(
+        protected CacheInterface $vpnManagerCache,
+    ) {
+    }
 
     // Event listener has to be executed after listeners that could generate certificate
     #[AsEventListener(priority: -200)]
@@ -287,10 +294,21 @@ class VpnManager
 
     public function getUserConnectionStatus(): ConnectionStatus
     {
-        // This method will throw LogsException if needed
-        $result = $this->vpnProvidersManager->getVpnConnectedClients();
+        /*
+         * Adding a dedicated field like $vpnConnectedClientsUpdatedAt to Configuration entity
+         * creates another issue which is a constant $updatedAt update in AuditLog
+         * even tough $vpnConnectedClientsUpdatedAt is not tracked (could not find a way to disable that)
+         */
 
-        $this->updateConnectedClients($result);
+        // We do not need result of cache here. Cache is used to throttle requests.
+        $this->vpnManagerCache->get('vpn_connected_clients', function (CacheItemInterface $item) {
+            $item->expiresAfter(5); // Arbitrary expiry of 5 seconds
+
+            // This method will throw LogsException if needed
+            $result = $this->vpnProvidersManager->getVpnConnectedClients();
+
+            $this->updateConnectedClients($result);
+        });
 
         $user = $this->getUser();
 
@@ -306,9 +324,9 @@ class VpnManager
     {
         if ($this->hasVirtualIp($target)) {
             return $target->getVirtualIp();
-        } else {
-            return $target->getVpnIp();
         }
+
+        return $target->getVpnIp();
     }
 
     // Checks if Device, DeviceEndpointDevice, User can handle Virtual Adresses
@@ -320,15 +338,15 @@ class VpnManager
         if ($target instanceof User) {
             return false;
         }
+        // Keep for consistency
+        // @phpstan-ignore instanceof.alwaysTrue
         if ($target instanceof Device) {
             if ($target->getDeviceType()->getIsEndpointDevicesAvailable()) {
                 return true;
-            } else {
-                return false;
             }
-        }
 
-        return null;
+            return false;
+        }
     }
 
     // Checks if Device, DeviceEndpointDevice, User can handle Virtual Adresses And NAT - function written for convenience of change in future

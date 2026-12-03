@@ -24,7 +24,7 @@ class VariableManager
     /**
      * Method returns typed variable value based on variable type. When casting fails, it returns null.
      */
-    public function getTypedVariableValue(VariableType $variableType, string $variableValue): null|bool|int|float|string|array
+    public function getTypedVariableValue(VariableType $variableType, string $variableValue): bool|int|float|string|array|object|null
     {
         return TypeCaster::getTypedVariableTypeValue($variableType, $variableValue);
     }
@@ -32,7 +32,7 @@ class VariableManager
     /**
      * Method returns normalized variable value based on variable type. When casting fails, it returns null.
      */
-    public function getNormalizedVariableValue(VariableType $variableType, string $variableValue): null|string
+    public function getNormalizedVariableValue(VariableType $variableType, string $variableValue): ?string
     {
         $isValid = $this->isValidType($variableType, $variableValue);
         if (!$isValid) {
@@ -56,7 +56,8 @@ class VariableManager
 
                 return null;
             case VariableType::JSON_OBJECT:
-                return \json_encode($typedValue);
+                // Re-decode as stdClass (not $typedValue) so empty "{}" doesn't collapse to the same [] as "[]" and get re-encoded wrong.
+                return \json_encode(\json_decode($variableValue));
             default:
                 throw new UnsupportedValueException($variableType);
         }
@@ -78,13 +79,11 @@ class VariableManager
             case VariableType::FLOAT:
                 return is_float($typedValue);
             case VariableType::JSON_OBJECT:
-                return is_array($typedValue);
+                return is_array($typedValue) || is_object($typedValue);
             case VariableType::STRING:
                 return is_string($typedValue);
             default:
                 throw new UnsupportedValueException($variableType);
         }
-
-        return true;
     }
 }

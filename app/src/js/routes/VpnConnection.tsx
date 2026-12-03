@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { LinkOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/VpnConnection/columns";
-import getFilters from "~app/entities/VpnConnection/filters";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
 import { useUser } from "~app/contexts/User";
+import getColumns from "~app/entities/VpnConnection/columns";
+import getFilters from "~app/entities/VpnConnection/filters";
 
 const VpnConnection = () => {
     const { isAccessGranted } = useUser();

@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Box } from "@mui/material";
-import React from "react";
-import CopyToClipBoard from "react-copy-to-clipboard";
+import { IconButton, TranslateVariablesInterface } from "@arteneo/forge";
 import {
     ContentCopyOutlined,
     HelpOutline,
     KeyboardDoubleArrowDownOutlined,
     KeyboardDoubleArrowUpOutlined,
 } from "@mui/icons-material";
+import { Box } from "@mui/material";
+import React from "react";
+import CopyToClipBoard from "react-copy-to-clipboard";
 import Pre, { PreProps } from "~app/components/Common/Pre";
-import { IconButton, TranslateVariablesInterface } from "@arteneo/forge";
 
 interface VariablePreProps extends PreProps {
     length?: number;

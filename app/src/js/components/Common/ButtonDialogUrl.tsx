@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, ButtonProps } from "@arteneo/forge";
 import { LinkOutlined } from "@mui/icons-material";
+import React from "react";
 import DialogUrl, { DialogUrlProps } from "~app/components/Dialog/DialogUrl";
 
 interface ButtonDialogUrlProps extends ButtonProps {

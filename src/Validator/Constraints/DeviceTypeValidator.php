@@ -28,8 +28,10 @@ use App\Service\Helper\DeviceCommunicationFactoryTrait;
 use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\FirmwareVersionSchemaManagerTrait;
 use App\Service\Trait\CertificateTypeHelperTrait;
+use App\Validator\Constraints\DeviceType as DeviceTypeConstraint;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class DeviceTypeValidator extends ConstraintValidator
 {
@@ -47,6 +49,10 @@ class DeviceTypeValidator extends ConstraintValidator
 
     public function validate($deviceType, Constraint $constraint): void
     {
+        if (!$constraint instanceof DeviceTypeConstraint) {
+            throw new UnexpectedTypeException($constraint, DeviceTypeConstraint::class);
+        }
+
         $communicationProcedure = $this->deviceCommunicationFactory->getDeviceCommunicationByDeviceType($deviceType);
         if ($communicationProcedure) {
             // This should always be true in this case
@@ -69,7 +75,7 @@ class DeviceTypeValidator extends ConstraintValidator
 
             $communicationFieldRequirements = $communicationProcedure->getCommunicationProcedureFieldsRequirements();
 
-            foreach ($communicationProcedure->getProperiesWithFieldRequirements() as $property) {
+            foreach ($communicationProcedure->getPropertiesWithFieldRequirements() as $property) {
                 $getFunctionName = 'get'.ucfirst($property);
 
                 if (FieldRequirement::REQUIRED == $communicationFieldRequirements->$getFunctionName()) {
@@ -181,8 +187,8 @@ class DeviceTypeValidator extends ConstraintValidator
             $this->context->buildViolation($constraint->messageCredentialsSourceMissing)->atPath('credentialsSource')->addViolation();
         }
 
-        if (\in_array($deviceType->getCredentialsSource(), [CredentialsSource::SECRET, CredentialsSource::BOTH, CredentialsSource::USER_IF_SECRET_MISSING]) &&
-        !$deviceType->getDeviceTypeSecretCredential()) {
+        if (\in_array($deviceType->getCredentialsSource(), [CredentialsSource::SECRET, CredentialsSource::BOTH, CredentialsSource::USER_IF_SECRET_MISSING])
+        && !$deviceType->getDeviceTypeSecretCredential()) {
             $this->context->buildViolation($constraint->messageDeviceTypeSecretCredentialMissing)->atPath('deviceTypeSecretCredential')->addViolation();
         }
 
@@ -286,7 +292,7 @@ class DeviceTypeValidator extends ConstraintValidator
         return $hardwareFirmwaresAmount > 0;
     }
 
-    protected function validateFirmwareSchemas(DeviceType $deviceType, Constraint $constraint): void
+    protected function validateFirmwareSchemas(DeviceType $deviceType, DeviceTypeConstraint $constraint): void
     {
         if ($deviceType->getHasFirmware1()) {
             $this->validateFirmwareSchema(Feature::PRIMARY, $deviceType, $constraint);
@@ -299,7 +305,7 @@ class DeviceTypeValidator extends ConstraintValidator
         }
     }
 
-    protected function validateFirmwareSchema(Feature $feature, DeviceType $deviceType, Constraint $constraint): void
+    protected function validateFirmwareSchema(Feature $feature, DeviceType $deviceType, DeviceTypeConstraint $constraint): void
     {
         $getFirmwareSchemaFunctionName = 'getFirmwareSchema'.$feature->value;
         $firmwareSchema = $deviceType->$getFirmwareSchemaFunctionName();

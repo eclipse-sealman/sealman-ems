@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldPlaceholderInterface, OptionsType, Select, Text } from "@arteneo/forge";
-import { useTranslation } from "react-i18next";
-import { FormikProps, FormikValues, getIn, useFormikContext } from "formik";
-import { Tooltip } from "@mui/material";
 import { HelpOutline } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
+import { FormikProps, FormikValues, getIn, useFormikContext } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { formatIpSortable } from "~app/utilities/format";
 
 interface VirtualIpHostPartProps extends FieldPlaceholderInterface {
@@ -44,7 +44,7 @@ const VirtualIpHostPart = ({
     const virtualSubnetCidr = getVirtualSubnetCidr(values);
     const endpointDevices: FormikValues[] = Object.values(getEndpointDevices(values));
     const useEffectDependency = endpointDevices.map(
-        (endpointDevice) => endpointDevice?.name + "" + endpointDevice?.[fieldName]
+        (endpointDevice) => endpointDevice?.name + "" + endpointDevice?.[fieldName],
     );
 
     const resolvedPath = path ? path : name;
@@ -87,11 +87,11 @@ const VirtualIpHostPart = ({
 
         for (let i = 1; i < subnetSize; i = i + 1) {
             const endpointDevice = endpointDevices.find(
-                (endpointDevice) => parseInt(endpointDevice?.[fieldName], 10) === i
+                (endpointDevice) => parseInt(endpointDevice?.[fieldName], 10) === i,
             );
 
             const virtualIp = formatIpSortable(
-                hasVirtualSubnetIp ? (virtualSubnetIpSortable as number) + i : undefined
+                hasVirtualSubnetIp ? (virtualSubnetIpSortable as number) + i : undefined,
             );
             let label = labelPrefix;
 

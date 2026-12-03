@@ -17,11 +17,16 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ImportFileRowReinstallConfig1Validator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ImportFileRowReinstallConfig1) {
+            throw new UnexpectedTypeException($constraint, ImportFileRowReinstallConfig1::class);
+        }
+
         $deviceType = $protocol->getDeviceType();
         if (!$deviceType) {
             return;

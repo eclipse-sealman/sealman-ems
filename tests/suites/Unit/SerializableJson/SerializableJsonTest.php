@@ -36,6 +36,7 @@ use Symfony\Component\Uid\Uuid;
 use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 use Tests\Utilities\Mock\PkiProvider\DevicesMockPkiProvider;
+use Tests\Utilities\Mock\PkiProvider\TechniciansMockPkiProvider;
 use Tests\Utilities\Mock\VpnProvider\MockVpnProvider;
 
 /**
@@ -61,6 +62,7 @@ class SerializableJsonTest extends AbstractTestCase
             ProdFixtures\UserFixtures::class,
             TestFixtures\Configuration\ScepFixtures::class,
             TestFixtures\Configuration\VpnFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -204,7 +206,10 @@ class SerializableJsonTest extends AbstractTestCase
         $device = $this->getRepository(Device::class)->find($deviceId);
         $this->assertInstanceOf(Device::class, $device);
 
-        return [$config, $device];
+        /** @var array<Config, Device> $setup */
+        $setup = [$config, $device];
+
+        return $setup;
     }
 
     protected function setupConfigContent(Config $config, string $content): void

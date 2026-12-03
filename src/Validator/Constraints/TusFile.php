@@ -47,9 +47,9 @@ class TusFile extends BaseFile
 
     public function __construct(
         ?string $simpleMimeTypes = null,
-        null|int|string $maxSize = null,
+        int|string|null $maxSize = null,
         ?bool $binaryFormat = null,
-        null|array|string $mimeTypes = null,
+        array|string|null $mimeTypes = null,
         ?int $filenameMaxLength = null,
 
         ?string $notFoundMessage = null,
@@ -68,7 +68,7 @@ class TusFile extends BaseFile
         ?string $uploadExtensionErrorMessage = null,
         ?string $uploadErrorMessage = null,
 
-        null|array|string $extensions = null,
+        array|string|null $extensions = null,
         ?string $extensionsMessage = null,
         ?string $filenameCharset = null,
         ?string $filenameCountUnit = null,
@@ -99,8 +99,7 @@ class TusFile extends BaseFile
                     $mimeTypesMessage = $mimeTypesMessage ?? 'validation.tusFileSimpleMimeTypesExcel';
                     break;
                 default:
-                    throw new ConstraintDefinitionException(sprintf('The "%s" constraint allows $simpleMimeTypes to be one of following values: '.implode(',', [self::SIMPLE_MIME_TYPE_IMAGE, SIMPLE_MIME_TYPE_PDF, SIMPLE_MIME_TYPE_EXCEL]), static::class));
-                    break;
+                    throw new ConstraintDefinitionException(sprintf('The "%s" constraint allows $simpleMimeTypes to be one of following values: '.implode(',', [self::SIMPLE_MIME_TYPE_IMAGE, self::SIMPLE_MIME_TYPE_PDF, self::SIMPLE_MIME_TYPE_EXCEL]), static::class));
             }
 
             $mimeTypes = array_merge($mimeTypes, $simpleMimeTypesMapping[$simpleMimeTypes]);

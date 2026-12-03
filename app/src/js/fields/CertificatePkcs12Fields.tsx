@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { UploadSingleInputFile } from "@arteneo/forge-uppy";
-import { uppyTusOptions } from "~app/utilities/uppy";
 import { getFields } from "@arteneo/forge";
+import { UploadSingleInputFile } from "@arteneo/forge-uppy";
+import React from "react";
 import PasswordWithObfuscatedValue from "~app/components/Form/fields/PasswordWithObfuscatedValue";
+import { uppyTusOptions } from "~app/utilities/uppy";
 
 const fields = {
     pkcs12: <UploadSingleInputFile {...{ uppyTusOptions }} />,

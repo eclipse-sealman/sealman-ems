@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Alert, Box } from "@mui/material";
 import { useSnackbar } from "@arteneo/forge";
+import { Alert, Box } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import Header from "~app/components/Layout/Header";
-import Sidebar from "~app/components/Layout/Sidebar";
-import { useSidebar } from "~app/contexts/Sidebar";
+import { Outlet } from "react-router";
 import Footer from "~app/components/Layout/Footer";
 import GlobalLoader from "~app/components/Layout/GlobalLoader";
-import { useConfiguration } from "~app/contexts/Configuration";
-import { Outlet } from "react-router-dom";
-import StatusHeader from "~app/components/Layout/StatusHeader";
+import Header from "~app/components/Layout/Header";
+import Sidebar from "~app/components/Layout/Sidebar";
 import SsoCertificateNotification from "~app/components/Layout/SsoCertificateNotification";
+import StatusHeader from "~app/components/Layout/StatusHeader";
+import { useConfiguration } from "~app/contexts/Configuration";
+import { useSidebar } from "~app/contexts/Sidebar";
 
 const LayoutSidebar = () => {
     const { t } = useTranslation();

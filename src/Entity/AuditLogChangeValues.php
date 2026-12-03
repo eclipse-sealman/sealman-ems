@@ -51,7 +51,7 @@ class AuditLogChangeValues
     #[Groups(['representation', 'identification'])]
     public function getRepresentation(): string
     {
-        return (string) ('AuditLogChangeValues');
+        return (string) 'AuditLogChangeValues';
     }
 
     public function __construct()

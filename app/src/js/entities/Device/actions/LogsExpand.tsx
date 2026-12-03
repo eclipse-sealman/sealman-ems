@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { HistoryOutlined } from "@mui/icons-material";
-import { DeviceInterface } from "~app/entities/Device/definitions";
+import React from "react";
 import ResultButtonExpand from "~app/components/Common/ResultButtonExpand";
 import RedirectLogs from "~app/components/Table/actions/RedirectLogs";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface LogsExpandProps {
     result?: DeviceInterface;

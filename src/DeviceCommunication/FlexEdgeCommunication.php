@@ -69,8 +69,8 @@ class FlexEdgeCommunication extends AbstractDeviceCommunication
 
         $path = $deviceType->getValidRoutePrefix().'/jbm_mgmt/update_status.php';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\FlexEdgeController::updateStatusAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\FlexEdgeController::updateStatusAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -85,8 +85,8 @@ class FlexEdgeCommunication extends AbstractDeviceCommunication
 
         $path = $deviceType->getValidRoutePrefix().'/downloader.php/{fileName}';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\FlexEdgeController::downloadFileAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\FlexEdgeController::downloadFileAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';

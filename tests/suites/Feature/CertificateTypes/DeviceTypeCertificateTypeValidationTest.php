@@ -43,6 +43,7 @@ class DeviceTypeCertificateTypeValidationTest extends AbstractCertificateTypeTes
             TestFixtures\User\AdminFixtures::class,
             TestFixtures\CertificateTypes\CertificateTypeFixtures::class,
             TestFixtures\CertificateTypes\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

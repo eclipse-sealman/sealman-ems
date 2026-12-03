@@ -25,6 +25,7 @@ use App\Entity\DeviceCustomData;
 use App\Entity\DeviceSecret;
 use App\Entity\DeviceType;
 use App\Entity\DeviceTypeCertificateType;
+use App\Entity\DeviceTypeCustomDataMapping;
 use App\Entity\DeviceTypeHardware;
 use App\Entity\DeviceTypeSecret;
 use App\Entity\DeviceVariable;
@@ -46,6 +47,7 @@ use App\Enum\LogLevel;
 use App\Enum\SecretValueBehaviour;
 use App\Enum\SourceType;
 use App\Exception\LogsException;
+use App\Exception\UnsupportedValueException;
 use App\Model\ConfigDevice;
 use App\Model\CustomDataModel;
 use App\Model\FieldRequirementsModel;
@@ -62,13 +64,13 @@ use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\FirmwareVersionSchemaManagerTrait;
 use App\Service\Helper\RouterTrait;
 use App\Service\Helper\TemplateManagerTrait;
+use App\Service\Helper\TranslatorTrait;
 use App\Service\Helper\VariableManagerTrait;
 use App\Service\Helper\ViewHandlerTrait;
 use App\Service\Helper\VpnAddressManagerTrait;
 use App\Service\Trait\CertificateTypeHelperTrait;
 use App\Tool\TypeCaster;
 use Carve\ApiBundle\Helper\Arr;
-use ReflectionClass;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -90,12 +92,12 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     }
     use EncryptionManagerTrait;
     use ViewHandlerTrait;
-    use EntityManagerTrait;
     use VpnAddressManagerTrait;
     use CertificateTypeHelperTrait;
     use DeviceSecretManagerTrait;
     use VariableManagerTrait;
     use FirmwareVersionSchemaManagerTrait;
+    use TranslatorTrait;
 
     /**
      * @var ?DeviceType
@@ -184,7 +186,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     /**
      * Returns current TemplateVersion for device (parameter or in object $this->getDevice()). Takes into consideration if device is staging or production.
      */
-    public function getDeviceTemplate(null|Device $device = null): ?TemplateVersion
+    public function getDeviceTemplate(?Device $device = null): ?TemplateVersion
     {
         if (null == $device) {
             $device = $this->getDevice();
@@ -294,7 +296,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     /**
      * List of fields with dynamic requirements to use in DeviceTypeValidator.
      */
-    public function getProperiesWithFieldRequirements(): array
+    public function getPropertiesWithFieldRequirements(): array
     {
         return [
             'fieldSerialNumber',
@@ -314,14 +316,14 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
         $validationGroups = [];
         $communicationFieldRequirements = $this->getCommunicationProcedureFieldsRequirements();
 
-        foreach ($this->getProperiesWithFieldRequirements() as $property) {
+        foreach ($this->getPropertiesWithFieldRequirements() as $property) {
             $validationGroup = $property.'Required';
             $getFunctionName = 'get'.ucfirst($property);
             if (
-                FieldRequirement::REQUIRED_IN_COMMUNICATION == $communicationFieldRequirements->$getFunctionName() ||
-                FieldRequirement::REQUIRED == $communicationFieldRequirements->$getFunctionName() ||
-                FieldRequirement::REQUIRED_IN_COMMUNICATION == $deviceType->$getFunctionName() ||
-                FieldRequirement::REQUIRED == $deviceType->$getFunctionName()
+                FieldRequirement::REQUIRED_IN_COMMUNICATION == $communicationFieldRequirements->$getFunctionName()
+                || FieldRequirement::REQUIRED == $communicationFieldRequirements->$getFunctionName()
+                || FieldRequirement::REQUIRED_IN_COMMUNICATION == $deviceType->$getFunctionName()
+                || FieldRequirement::REQUIRED == $deviceType->$getFunctionName()
             ) {
                 $validationGroups[] = $validationGroup;
             }
@@ -337,7 +339,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     {
         $communicationFieldRequirements = $this->getCommunicationProcedureFieldsRequirements();
 
-        foreach ($this->getProperiesWithFieldRequirements() as $property) {
+        foreach ($this->getPropertiesWithFieldRequirements() as $property) {
             $getFunctionName = 'get'.ucfirst($property);
             $setFunctionName = 'set'.ucfirst($property);
             $deviceType->$setFunctionName($communicationFieldRequirements->$getFunctionName());
@@ -456,9 +458,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     /**
      * Communication procedure should prepare proper error response for form validation errors.
      */
-    protected function handleErrorResponse(DeviceType $deviceType, Request $request, FormInterface $form, array $messages, string $message): Response|ResponseModel
-    {
-    }
+    abstract protected function handleErrorResponse(DeviceType $deviceType, Request $request, FormInterface $form, array $messages, string $message): Response|ResponseModel;
 
     /**
      * Communication procedure should reinstall firmware - prepare proper response.
@@ -477,7 +477,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     /**
      * Config generation method.
      */
-    protected function handleConfigGeneration(Feature $feature, null|string $currentConfig = null, bool $sendTheSameConfig = true): bool
+    protected function handleConfigGeneration(Feature $feature, ?string $currentConfig = null, bool $sendTheSameConfig = true): bool
     {
         $this->configManager->setDeviceCommunication($this);
 
@@ -491,9 +491,9 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
                     $this->handleReinstallConfig($feature, $configDevice);
 
                     return true;
-                } else {
-                    $this->communicationLogManager->createLogInfo('log.deviceNoConfigWillBeSentSameAsReceived');
                 }
+
+                $this->communicationLogManager->createLogInfo('log.deviceNoConfigWillBeSentSameAsReceived');
             } else {
                 $this->handleReinstallConfig($feature, $configDevice);
 
@@ -531,11 +531,10 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
             case CertificateEncoding::ONE_LINE_PEM:
                 return $this->encryptionManager->encodeCertificateToOneLine($text);
             case CertificateEncoding::HEX:
-            default:
                 return $this->encryptionManager->convertCertificateForConfig($text);
+            default:
+                throw new UnsupportedValueException($deviceTypeCertificateType->getCertificateEncoding());
         }
-
-        return $this->encryptionManager->convertCertificateForConfig($text);
     }
 
     /**
@@ -551,7 +550,8 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
             return $device->getUuid();
         }
 
-        $uuid4 = substr(Uuid::v4()->toRfc4122(), 0, 36);
+        $uuid4First = substr(Uuid::v4()->toRfc4122(), 0, 36);
+
         // This will be unique whatever happens
         return 'Unknown-'.$uuid4First.'-'.time();
     }
@@ -635,7 +635,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      * If yes it revokes current one and generates new one.
      * Returns true if any of certificates was renewed, false if all certificates stayed the same.
      */
-    protected function processAutoRenewCertificates(): bool
+    protected function processAutoRenewCertificates(array $ommitCertificateTypes = []): bool
     {
         if (!$this->getDevice() || !$this->getDeviceType() || !$this->getDeviceType()->getHasCertificates()) {
             return false;
@@ -648,60 +648,79 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
         $certificateRenewed = false;
 
         foreach ($this->getDeviceType()->getCertificateTypes() as $deviceTypeCertificateType) {
-            if (!$deviceTypeCertificateType->getIsCertificateTypeAvailable()) {
+            if (in_array($deviceTypeCertificateType->getCertificateType()->getId(), $ommitCertificateTypes, true)) {
                 continue;
             }
 
-            // Optimization condition to limit amount of SQL queries - if true certificate will not be renewed anyway
-            if (!$deviceTypeCertificateType->getEnableCertificatesAutoRenew() && !$deviceTypeCertificateType->getEnableSubjectAltName()) {
-                continue;
-            }
-
-            $certificate = $this->getCertificateByType($this->getDevice(), $deviceTypeCertificateType->getCertificateType());
-            if (!$certificate) {
-                continue;
-            }
-
-            $renew = false;
-
-            $certificateTypeRepresentation = $deviceTypeCertificateType->getCertificateType()->getRepresentation();
-
-            if ($certificate->hasCertificate() && $certificate->getCertificateGenerated()) {
-                if ($deviceTypeCertificateType->getEnableSubjectAltName() && $certificate->getRevokeCertificateOnNextCommunication()) {
-                    $this->communicationLogManager->createLogInfo('log.deviceAutoRenewCertificateSubjectAltChange', ['certificateType' => $certificateTypeRepresentation]);
-                    $renew = true;
-                }
-
-                if ($deviceTypeCertificateType->getEnableCertificatesAutoRenew()) {
-                    // check if renew certs
-                    $valid = $certificate->getCertificateValidTo();
-                    $valid->sub(new \DateInterval('P'.$deviceTypeCertificateType->getCertificatesAutoRenewDaysBefore().'D'));
-                    if (!$renew && $valid <= new \DateTime()) {
-                        $this->communicationLogManager->createLogInfo('log.deviceAutoRenewCertificate', ['certificateType' => $certificateTypeRepresentation]);
-                        $renew = true;
-                    }
-                }
-            }
-
-            if ($renew) {
-                try {
-                    // All errors are logged in VPN log
-                    $this->certificateManager->revokeCertificate($certificate);
-
-                    $this->certificateManager->generateCertificate($certificate);
-
-                    $certificate->setRevokeCertificateOnNextCommunication(false);
-
-                    $this->entityManager->persist($certificate);
-
-                    $certificateRenewed = true;
-                } catch (LogsException $logsException) {
-                    $this->communicationLogManager->createLogWarning('log.deviceAutoRenewCertificateFailed', ['certificateType' => $certificateTypeRepresentation]);
-                }
+            if ($this->processAutoRenewCertificate($deviceTypeCertificateType)) {
+                $certificateRenewed = true;
             }
         }
 
         return $certificateRenewed;
+    }
+
+    protected function processAutoRenewCertificate(DeviceTypeCertificateType $deviceTypeCertificateType, bool $disableHasDeviceCommands = false): bool
+    {
+        if (!$deviceTypeCertificateType->getIsCertificateTypeAvailable()) {
+            return false;
+        }
+
+        // Optimization condition to limit amount of SQL queries - if true certificate will not be renewed anyway
+        if (!$deviceTypeCertificateType->getEnableCertificatesAutoRenew() && !$deviceTypeCertificateType->getEnableSubjectAltName()) {
+            return false;
+        }
+
+        $certificate = $this->getCertificateByType($this->getDevice(), $deviceTypeCertificateType->getCertificateType());
+        if (!$certificate) {
+            return false;
+        }
+
+        $renew = false;
+
+        $certificateTypeRepresentation = $deviceTypeCertificateType->getCertificateType()->getRepresentation();
+
+        if ($certificate->hasCertificate() && $certificate->getCertificateGenerated()) {
+            if ($deviceTypeCertificateType->getEnableSubjectAltName() && $certificate->getRevokeCertificateOnNextCommunication()) {
+                $this->communicationLogManager->createLogInfo('log.deviceAutoRenewCertificateSubjectAltChange', ['certificateType' => $certificateTypeRepresentation]);
+                $renew = true;
+            }
+
+            if ($deviceTypeCertificateType->getEnableCertificatesAutoRenew()) {
+                // check if renew certs
+                $valid = $certificate->getCertificateValidTo();
+                $valid->sub(new \DateInterval('P'.$deviceTypeCertificateType->getCertificatesAutoRenewDaysBefore().'D'));
+                if (!$renew && $valid <= new \DateTime()) {
+                    $this->communicationLogManager->createLogInfo('log.deviceAutoRenewCertificate', ['certificateType' => $certificateTypeRepresentation]);
+                    $renew = true;
+                }
+            }
+        }
+
+        if ($renew) {
+            try {
+                // All errors are logged in VPN log
+                if (!$disableHasDeviceCommands && $this->getDeviceType()->getHasDeviceCommands()) {
+                    // Store the current certificate as a fallback before generating a new one
+                    // Fallback certificate will be revoked when updateConfig command will be reported as SUCCESS
+                    $this->certificateManager->moveCertificateToFallback($certificate);
+                } else {
+                    $this->certificateManager->revokeCertificate($certificate);
+                }
+
+                $this->certificateManager->generateCertificate($certificate);
+
+                $certificate->setRevokeCertificateOnNextCommunication(false);
+
+                $this->entityManager->persist($certificate);
+
+                return true;
+            } catch (LogsException $logsException) {
+                $this->communicationLogManager->createLogWarning('log.deviceAutoRenewCertificateFailed', ['certificateType' => $certificateTypeRepresentation]);
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -728,6 +747,11 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
             $deviceSecret->setRenewedAt(new \DateTime());
             $deviceSecret->setForceRenewal(false);
 
+            if ($this->getDeviceType()->getHasDeviceCommands()) {
+                $deviceSecret->setFallbackSecretValue($previousSecretValue);
+                $deviceSecret->setFallbackEnabled(true);
+            }
+
             $this->entityManager->persist($deviceSecret);
             $this->entityManager->flush();
 
@@ -748,6 +772,10 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
             $this->deviceSecretManager->encryptDeviceSecret($deviceSecret);
             $deviceSecret->setRenewedAt(new \DateTime());
             $deviceSecret->setForceRenewal(false);
+
+            if ($this->getDeviceType()->getHasDeviceCommands()) {
+                $deviceSecret->setFallbackEnabled(true);
+            }
 
             $this->entityManager->persist($deviceSecret);
             $this->entityManager->flush();
@@ -1143,12 +1171,12 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
                 );
 
                 return true;
-            } else {
-                $this->communicationLogManager->createLogInfo(
-                    feature: $feature,
-                    message: 'log.deviceFirmwareUpToDate'
-                );
             }
+
+            $this->communicationLogManager->createLogInfo(
+                feature: $feature,
+                message: 'log.deviceFirmwareUpToDate'
+            );
         }
 
         return false;
@@ -1201,10 +1229,10 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
                     feature: $feature,
                     message: 'log.deviceFirmwareHardwareFileNotFound',
                     messageVariables: [
-                            'deviceHardwareVersion' => $receivedDeviceHardwareVersion,
-                            'firmwareVersion' => $firmware->getVersion(),
-                            'firmwareName' => $firmware->getName(),
-                        ],
+                        'deviceHardwareVersion' => $receivedDeviceHardwareVersion,
+                        'firmwareVersion' => $firmware->getVersion(),
+                        'firmwareName' => $firmware->getName(),
+                    ],
                     createLog: $createLogs
                 );
 
@@ -1252,7 +1280,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      * Method checks if config could and should be reinstalled
      * It uses handleConfigGeneration method.
      */
-    protected function processReinstallConfig(Feature $feature, null|string $currentConfig = null, bool $sendTheSameConfig = true, bool $overrideMinRsrp = false, bool $createLogs = true): bool
+    protected function processReinstallConfig(Feature $feature, ?string $currentConfig = null, bool $sendTheSameConfig = true, bool $overrideMinRsrp = false, bool $createLogs = true): bool
     {
         if ($this->getShouldReinstallConfig($feature, $currentConfig, $sendTheSameConfig, $overrideMinRsrp, $createLogs)) {
             return $this->handleConfigGeneration($feature, $currentConfig, $sendTheSameConfig);
@@ -1264,7 +1292,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
     /**
      * Method checks if config could and should be reinstalled. Just check not sending config response.
      */
-    protected function getShouldReinstallConfig(Feature $feature, null|string $currentConfig = null, bool $sendTheSameConfig = true, bool $overrideMinRsrp = false, bool $createLogs = true, bool $expectedReinstallConfigFlag = false): bool
+    protected function getShouldReinstallConfig(Feature $feature, ?string $currentConfig = null, bool $sendTheSameConfig = true, bool $overrideMinRsrp = false, bool $createLogs = true, bool $expectedReinstallConfigFlag = false): bool
     {
         $getReinstallConfig = 'getReinstallConfig'.$feature->value;
         $getHasAlwaysReinstallConfig = 'getHasAlwaysReinstallConfig'.$feature->value;
@@ -1721,7 +1749,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      * Method provides list of encoded variables based on device decrypted secret value.
      * If $decryptedSecretValue is null, ObscuredValue variables are returned.
      */
-    public function getDeviceSecretValueEncodedVariables(DeviceSecret $deviceSecret, null|string $decryptedSecretValue = null, bool $createLogs = true): array
+    public function getDeviceSecretValueEncodedVariables(DeviceSecret $deviceSecret, ?string $decryptedSecretValue = null, bool $createLogs = true): array
     {
         $variables = [];
 
@@ -1758,7 +1786,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      */
     public function getAllPredefinedDeviceVariableNames(bool $createLogs = true): array
     {
-        $reflectionClass = new ReflectionClass(VariableInterface::class);
+        $reflectionClass = new \ReflectionClass(VariableInterface::class);
         $variableNames = $reflectionClass->getConstants();
 
         $certificateTypes = $this->getRepository(CertificateType::class)->findAll();
@@ -1773,7 +1801,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      * Method provides list of certificate variable names for CertificateType.
      * $variableNameSuffixes array is used to limit amount list of variables for specific communication procedure.
      */
-    protected function getCertificateTypeVariableNames(CertificateType $certificateType, null|array $variableNameSuffixes = null): array
+    protected function getCertificateTypeVariableNames(CertificateType $certificateType, ?array $variableNameSuffixes = null): array
     {
         $variableNames = [];
         // set empty string for easier variableName calculation (it will be empty for deviceVpn)
@@ -1810,7 +1838,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      * Method provides list of certificate variable names for available Certificates for deviceType.
      * $variableNameSuffixes array is used to limit amount list of variables for specific communication procedure.
      */
-    protected function getDeviceTypeCertificateVariableNames(null|array $variableNameSuffixes = null): array
+    protected function getDeviceTypeCertificateVariableNames(?array $variableNameSuffixes = null): array
     {
         // Make sure to use nullsafe operators
         // if there is no Device, variables names should be still generated
@@ -1834,7 +1862,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
      */
     protected function getCertificateVariableName(?string $prefix, string $variableName): string
     {
-        if (!$prefix || '' == $prefix) {
+        if (null === $prefix || '' === $prefix) {
             return $variableName;
         }
 
@@ -1988,6 +2016,7 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
         if (!$this->getDeviceType()?->getIsVpnAvailable()) {
             return [];
         }
+
         // Make sure to use nullsafe operators
         // if there is no Device, variables names should be still generated
         return [
@@ -2027,11 +2056,11 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
         // Make sure to use nullsafe operators
         // if there is no Device, variables names should be still generated
         $variables = [
-            VariableInterface::VARIABLE_NAME_VIRTUAL_IP => $this->getDevice()?->getVirtualIp(),
-            VariableInterface::VARIABLE_NAME_VIRTUAL_SUBNET_IP => $this->getDevice()?->getVirtualSubnetIp(),
-            VariableInterface::VARIABLE_NAME_VIP_SUBNET => $this->getDevice()?->getVirtualSubnet(),
-            VariableInterface::VARIABLE_NAME_VIRTUAL_SUBNET => $this->getDevice()?->getVirtualSubnet(),
-            VariableInterface::VARIABLE_NAME_VIRTUAL_SUBNET_CIDR => $this->getDevice()?->getVirtualSubnetCidr(),
+            VariableInterface::VARIABLE_NAME_VIRTUAL_IP => $this->getDevice()->getVirtualIp(),
+            VariableInterface::VARIABLE_NAME_VIRTUAL_SUBNET_IP => $this->getDevice()->getVirtualSubnetIp(),
+            VariableInterface::VARIABLE_NAME_VIP_SUBNET => $this->getDevice()->getVirtualSubnet(),
+            VariableInterface::VARIABLE_NAME_VIRTUAL_SUBNET => $this->getDevice()->getVirtualSubnet(),
+            VariableInterface::VARIABLE_NAME_VIRTUAL_SUBNET_CIDR => $this->getDevice()->getVirtualSubnetCidr(),
 
             VariableInterface::VARIABLE_NAME_ENDPOINT_DEVICE_VIRTUAL_IP_ARRAY => [],
             VariableInterface::VARIABLE_NAME_ENDPOINT_DEVICE_VIRTUAL_IP_HOST_PART_ARRAY => [],
@@ -2212,6 +2241,8 @@ abstract class AbstractDeviceCommunication implements DeviceCommunicationInterfa
         $variables = array_keys($this->getCertificatesDeviceVariables());
 
         foreach ($variables as $variable) {
+            $variableName = '';
+
             if (ConfigGenerator::PHP == $config->getGenerator()) {
                 $variableName = '$'.$variable;
             }

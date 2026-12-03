@@ -19,6 +19,7 @@ use App\Entity\Device;
 use App\Entity\DeviceType;
 use App\Enum\AuthenticationMethod;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\DeviceCommunicationAbstract\AbstractDeviceCommunicationTestCase;
 use Tests\Utilities\DeviceCommunicationAbstract\Trait\DeviceAuthenticationTrait;
 use Tests\Utilities\DeviceCommunicationApiClient\Enum\DeviceCommunicationRequestTypeEnum;
@@ -50,6 +51,7 @@ class Scenario1Test extends AbstractDeviceCommunicationTestCase
     {
         return [
             'prod',
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

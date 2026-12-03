@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     BooleanColumn,
     CollectionRepresentationColumn,
@@ -17,9 +16,10 @@ import {
     RepresentationColumn,
     TextColumn,
 } from "@arteneo/forge";
-import ImportFileRowImportStatusColumn from "~app/entities/ImportFileRow/columns/ImportFileRowImportStatusColumn";
+import React from "react";
 import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import VariablesColumn from "~app/components/Table/columns/VariablesColumn";
+import ImportFileRowImportStatusColumn from "~app/entities/ImportFileRow/columns/ImportFileRowImportStatusColumn";
 
 const columns = {
     rowKey: <TextColumn />,

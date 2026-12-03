@@ -26,7 +26,7 @@ class LogsExceptionNormalizer extends RequestExecutionExceptionNormalizer
 {
     public function supportsNormalization($data, $format = null, array $context = []): bool
     {
-        if (!($data instanceof FlattenException)) {
+        if (!$data instanceof FlattenException) {
             return false;
         }
 

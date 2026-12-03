@@ -17,6 +17,7 @@ use App\Entity\AccessTag;
 use App\Entity\User;
 use App\Enum\RadiusAuthenticationProtocol;
 use App\Enum\RadiusUserRole;
+use App\Exception\UnsupportedValueException;
 use App\Security\Radius;
 use App\Service\Helper\ActorProviderTrait;
 use App\Service\Helper\ConfigurationManagerTrait;
@@ -40,10 +41,10 @@ class RadiusManager
 
     protected function setupRadius(): bool
     {
-        if (!$this->getConfiguration()->getRadiusServer() ||
-            !$this->getConfiguration()->getRadiusSecret() ||
-            !$this->getConfiguration()->getRadiusNasAddress() ||
-            !$this->getConfiguration()->getRadiusNasPort()) {
+        if (!$this->getConfiguration()->getRadiusServer()
+            || !$this->getConfiguration()->getRadiusSecret()
+            || !$this->getConfiguration()->getRadiusNasAddress()
+            || !$this->getConfiguration()->getRadiusNasPort()) {
             return false;
         }
 
@@ -78,6 +79,8 @@ class RadiusManager
         if (RadiusAuthenticationProtocol::PAP == $this->getConfiguration()->getRadiusAuth()) {
             return $this->getRadius()->accessRequest($username, $password);
         }
+
+        throw new UnsupportedValueException($this->getConfiguration()->getRadiusAuth());
     }
 
     public function prepareUser(string $username): ?User
@@ -172,9 +175,9 @@ class RadiusManager
             return;
         }
 
-        if ($this->getConfiguration()->getRadiusWelotecGroupMappingEnabled() &&
-            !$this->getConfiguration()->getRadiusWelotecTagMappingEnabled() &&
-            !$user->getRoleAdmin()) {
+        if ($this->getConfiguration()->getRadiusWelotecGroupMappingEnabled()
+            && !$this->getConfiguration()->getRadiusWelotecTagMappingEnabled()
+            && !$user->getRoleAdmin()) {
             $user->setRadiusUserAllDevicesAccess(true);
             $user->getAccessTags()->clear();
         } else {
@@ -195,9 +198,9 @@ class RadiusManager
 
     public function isWelotecTagMappingValid(User $user): bool
     {
-        if ($this->getConfiguration()->getRadiusWelotecGroupMappingEnabled() &&
-            $this->getConfiguration()->getRadiusWelotecTagMappingEnabled() &&
-            !$user->getRoleAdmin()) {
+        if ($this->getConfiguration()->getRadiusWelotecGroupMappingEnabled()
+            && $this->getConfiguration()->getRadiusWelotecTagMappingEnabled()
+            && !$user->getRoleAdmin()) {
             $tagName = $this->getRadius()->getAttributeVendorSpecificByName('Welotec-Tag-Name');
 
             if (!$tagName) {

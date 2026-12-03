@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, RadioEnum, getFields, RadioFalseTrue } from "@arteneo/forge";
-import { showAndRequireOnTrue } from "~app/utilities/fields";
+import React from "react";
 import { variableType } from "~app/enums/VariableType";
+import { showAndRequireOnTrue } from "~app/utilities/fields";
 
 const fields = {
     name: <Text {...{ required: true }} />,

@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, ResultButtonDialog, ResultButtonDialogProps, ResultInterface } from "@arteneo/forge";
-import { getIn } from "formik";
 import { ListOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import React from "react";
 import TableFirmwareUpdatePath from "~app/components/Details/Template/TableFirmwareUpdatePath";
 
 type FirmwareShowUpdatePathProps = Optional<ResultButtonDialogProps, "dialogProps">;

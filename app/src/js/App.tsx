@@ -9,11 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { BrowserRouter } from "react-router-dom";
-import { CssBaseline, Slide, ThemeProvider } from "@mui/material";
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import {
     ErrorContext,
     ErrorContextProps,
@@ -24,20 +19,27 @@ import {
     SnackbarProvider,
     RequestExecutionErrorDialog,
 } from "@arteneo/forge";
+import { CssBaseline, Slide, ThemeProvider } from "@mui/material";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import axios from "axios";
+import React from "react";
+import { BrowserRouter } from "react-router";
+
 import "@fontsource/source-sans-pro/400.css";
 import "@fontsource/source-sans-pro/600.css";
-import theme from "~app/theme";
-import Error from "~app/components/Error";
 import AppRoutes from "~app/AppRoutes";
+import Error from "~app/components/Error";
+import { ConfigurationContext, ConfigurationProvider } from "~app/contexts/Configuration";
+
 import "./i18n";
-import { UserProvider } from "~app/contexts/User";
 import { SidebarProvider } from "~app/contexts/Sidebar";
-import { ConfigurationProvider } from "~app/contexts/Configuration";
+import { UserProvider } from "~app/contexts/User";
+import theme from "~app/theme";
 import { applyAuthenticationInterceptor, applyAxiosBaseUrl } from "~app/utilities/authentication";
 
 applyAuthenticationInterceptor(axios);
-applyAxiosBaseUrl(axios, process.env.API_URL_PREFIX);
+applyAxiosBaseUrl(axios, import.meta.env.VITE_API_URL_PREFIX);
 
 const App = () => {
     return (
@@ -50,9 +52,7 @@ const App = () => {
                     <CssBaseline />
                     <BrowserRouter>
                         <ErrorProvider>
-                            <HandleCatchProvider
-                                mode={process.env.NODE_ENV === "production" ? "production" : "development"}
-                            >
+                            <HandleCatchProvider mode={import.meta.env.PROD ? "production" : "development"}>
                                 <LoaderProvider>
                                     <UserProvider>
                                         <SidebarProvider>

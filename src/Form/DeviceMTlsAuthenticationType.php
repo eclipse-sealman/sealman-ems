@@ -32,6 +32,8 @@ class DeviceMTlsAuthenticationType extends AbstractType
         $builder->add('crlType');
         $builder->add('certificateCrl');
         $builder->add('certificateCrlUrl');
+        $builder->add('certificateCrlUrlTimeout');
+        $builder->add('certificateCrlUrlVerifyServerSslCertificate');
         $builder->add('deviceTypes');
 
         $builder->addEventListener(FormEvents::PRE_SUBMIT, function (FormEvent $event) {
@@ -43,6 +45,8 @@ class DeviceMTlsAuthenticationType extends AbstractType
 
             if (!$shaper->isFieldValueEqual('crlType', 'url')) {
                 $shaper->removeField('certificateCrlUrl');
+                $shaper->removeField('certificateCrlUrlTimeout');
+                $shaper->removeField('certificateCrlUrlVerifyServerSslCertificate');
             }
         });
     }

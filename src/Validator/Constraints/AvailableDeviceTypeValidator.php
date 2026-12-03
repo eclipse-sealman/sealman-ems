@@ -18,11 +18,16 @@ namespace App\Validator\Constraints;
 use App\Entity\DeviceType;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class AvailableDeviceTypeValidator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof AvailableDeviceType) {
+            throw new UnexpectedTypeException($constraint, AvailableDeviceType::class);
+        }
+
         if (!$value) {
             return;
         }

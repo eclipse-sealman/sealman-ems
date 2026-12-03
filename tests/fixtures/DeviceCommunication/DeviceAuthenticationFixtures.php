@@ -146,6 +146,7 @@ class DeviceAuthenticationFixtures extends AbstractFixtureGroupAsClass implement
         $user->setUsername($userName);
         $user->setRoleDevice(true);
         $user->setEnabled(true);
+        $user->setForcePasswordChange(false);
         $user->setSalt(rtrim(str_replace('+', '.', base64_encode(random_bytes(32))), '='));
         $user->setPassword($this->hasher->hashPassword($user, $password));
         $manager->persist($user);

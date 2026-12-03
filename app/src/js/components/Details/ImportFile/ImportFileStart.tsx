@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ButtonDialogFormAlertFieldset, ButtonDialogFormAlertFieldsetProps, Checkbox, Optional } from "@arteneo/forge";
 import { StartOutlined } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import { useNavigate } from "react-router";
 import { ImportFileInterface } from "~app/entities/ImportFile/definitions";
 
 interface ImportFileStartProps extends Optional<ButtonDialogFormAlertFieldsetProps, "dialogProps"> {

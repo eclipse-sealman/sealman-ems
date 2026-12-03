@@ -128,11 +128,6 @@ class DeviceEndpointDevice implements DenyInterface, TimestampableEntityInterfac
         return $this->getDevice() ? $this->getDevice()->getVirtualSubnetIp() : null;
     }
 
-    public function getCertificateSubject(): ?string
-    {
-        return $this->getDevice() ? $this->getDevice()->getCertificateSubject() : null;
-    }
-
     public function addAccessTag(AccessTag $accessTag)
     {
         if (!$this->accessTags->contains($accessTag)) {

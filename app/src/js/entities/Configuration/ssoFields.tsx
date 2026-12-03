@@ -9,8 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { UploadSingleInputFile } from "@arteneo/forge-uppy";
 import {
     getFields,
     Text,
@@ -23,8 +21,10 @@ import {
     CheckboxProps,
     RadioFalseTrue,
 } from "@arteneo/forge";
+import { UploadSingleInputFile } from "@arteneo/forge-uppy";
 import { FormikValues, getIn } from "formik";
-import { showAndRequireOnEqual, showOnEqual } from "~app/utilities/fields";
+import React from "react";
+import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 import {
     MicrosoftOidcCredentialType,
     MicrosoftOidcRoleType,
@@ -32,8 +32,8 @@ import {
     microsoftOidcRole,
     singleSignOn,
 } from "~app/entities/Configuration/enums";
+import { showAndRequireOnEqual, showOnEqual } from "~app/utilities/fields";
 import { uppyTusOptions } from "~app/utilities/uppy";
-import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 
 const accessTagsSupported = (microsoftOidcRole: MicrosoftOidcRoleType) => {
     if (microsoftOidcRole === "smartems" || microsoftOidcRole === "vpn" || microsoftOidcRole === "smartemsVpn") {

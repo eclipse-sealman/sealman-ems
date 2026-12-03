@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import ResultDialogMonaco, { ResultDialogMonacoProps } from "~app/components/Table/actions/ResultDialogMonaco";
+import React from "react";
 import { MonacoLanguageType } from "~app/components/Dialog/DialogMonacoContent";
+import ResultDialogMonaco, { ResultDialogMonacoProps } from "~app/components/Table/actions/ResultDialogMonaco";
 import { getFormatConfig } from "~app/entities/Config/utilities";
-import { FeatureType } from "~app/enums/Feature";
 import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
+import { FeatureType } from "~app/enums/Feature";
 
 type ShowConfigLogContentProps = Optional<ResultDialogMonacoProps, "dialogProps">;
 

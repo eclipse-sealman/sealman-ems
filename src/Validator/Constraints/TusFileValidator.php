@@ -18,19 +18,27 @@ namespace App\Validator\Constraints;
 use App\Service\UploadManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\FileValidator as BaseFileValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class TusFileValidator extends BaseFileValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof TusFile) {
+            throw new UnexpectedTypeException($constraint, TusFile::class);
+        }
+
         if (null === $value || '' === $value) {
             return;
         }
 
-        $tusFile = UploadManager::getTusFile($value);
-
-        if ($tusFile) {
-            $filepath = $tusFile['file_path'];
+        if (UploadManager::isTusUploadedFile($value)) {
+            $tusFile = UploadManager::getTusFile($value);
+            if ($tusFile) {
+                $filepath = $tusFile['file_path'];
+            } else {
+                $filepath = $value;
+            }
         } else {
             $filepath = $value;
         }

@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { OptionInterface, Select, SelectProps } from "@arteneo/forge";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface SelectCronScheduleProps extends Omit<SelectProps, "options"> {

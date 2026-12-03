@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField } from "@arteneo/forge";
 import { Box } from "@mui/material";
 import { useFormikContext } from "formik";
+import React from "react";
 import useDeepCompareEffect from "use-deep-compare-effect";
 
 interface ColumnFieldsetProps {

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, ButtonProps } from "@arteneo/forge";
-import { Box } from "@mui/material";
 import { ArrowBackIosNewOutlined } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
+import { Box } from "@mui/material";
+import React from "react";
+import { useNavigate } from "react-router";
 
 interface CrudFormDetailsViewProps {
     backButtonProps?: Partial<ButtonProps>;

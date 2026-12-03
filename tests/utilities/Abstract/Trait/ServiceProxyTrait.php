@@ -40,12 +40,18 @@ trait ServiceProxyTrait
 
     public function getHttpClient(): KernelBrowser
     {
-        return static::getClient();
+        /** @var KernelBrowser $httpClient */
+        $httpClient = static::getClient();
+
+        return $httpClient;
     }
 
     public function setHttpClient(?AbstractBrowser $client = null): KernelBrowser
     {
-        return static::getClient($client);
+        /** @var KernelBrowser $httpClient */
+        $httpClient = static::getClient($client);
+
+        return $httpClient;
     }
 
     public function getKernel(): KernelInterface

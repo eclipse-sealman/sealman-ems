@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultInterface } from "@arteneo/forge";
+import React from "react";
 import ResultVpnCloseConnection, {
-    ResultVpnCloseConnectionProps,
+    type ResultVpnCloseConnectionProps,
 } from "~app/components/Table/actions/ResultVpnCloseConnection";
 
 const VpnCloseOwnedConnection = ({ result, ...props }: ResultVpnCloseConnectionProps) => {
@@ -21,7 +21,7 @@ const VpnCloseOwnedConnection = ({ result, ...props }: ResultVpnCloseConnectionP
     }
 
     const vpnConnection = result?.ownedVpnConnections?.find(
-        (vpnConnection: ResultInterface) => vpnConnection.target?.id === result.id
+        (vpnConnection: ResultInterface) => vpnConnection.target?.id === result.id,
     );
     if (!vpnConnection) {
         return null;

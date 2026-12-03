@@ -9,21 +9,22 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { CollectionRepresentationColumn, ColumnsInterface, EnumColumn, getColumns, TextColumn } from "@arteneo/forge";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import { cidr } from "~app/enums/Cidr";
-import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
-import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
-import DetachStaging from "~app/entities/TemplateVersion/actions/DetachStaging";
-import DetachProduction from "~app/entities/TemplateVersion/actions/DetachProduction";
-import SelectStaging from "~app/entities/TemplateVersion/actions/SelectStaging";
-import SelectProduction from "~app/entities/TemplateVersion/actions/SelectProduction";
+import React from "react";
 import TemplateVersionResultDuplicate from "~app/components/Details/Template/TemplateVersionResultDuplicate";
+import ResultDialogTemplateVersionDetails from "~app/components/Table/actions/ResultDialogTemplateVersionDetails";
+import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
 import ConfigShowColumn from "~app/components/Table/columns/ConfigShowColumn";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 import MasqueradeTypeColumn from "~app/components/Table/columns/MasqueradeTypeColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
 import FirmwareNameColumn from "~app/entities/Firmware/columns/FirmwareNameColumn";
+import DetachProduction from "~app/entities/TemplateVersion/actions/DetachProduction";
+import DetachStaging from "~app/entities/TemplateVersion/actions/DetachStaging";
+import SelectProduction from "~app/entities/TemplateVersion/actions/SelectProduction";
+import SelectStaging from "~app/entities/TemplateVersion/actions/SelectStaging";
+import { cidr } from "~app/enums/Cidr";
 
 const composeGetColumns = (deviceType: DeviceConfigurationTypeInterface, limited: boolean, limitedVpn: boolean) => {
     const columns: ColumnsInterface = {
@@ -77,6 +78,7 @@ const composeGetColumns = (deviceType: DeviceConfigurationTypeInterface, limited
             {...{
                 render: ({ editAction, deleteAction }) => (
                     <>
+                        <ResultDialogTemplateVersionDetails />
                         <DetachStaging />
                         <DetachProduction />
                         <SelectStaging />

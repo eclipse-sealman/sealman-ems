@@ -159,6 +159,33 @@ class EdgeGatewayWithVpnContainerClientCommunication extends AbstractDeviceCommu
     {
     }
 
+    // Method is separated from main flow to allow easier override especially in EdgeGatewayWithVpnContainerClientCommunication
+    public function processEdgeGatewayAutoRenewCertificates(): bool
+    {
+        return $this->processAutoRenewCertificates([$this->getDeviceVpnCertificateType()?->getId()]);
+    }
+
+    // Method is separated from main flow to allow easier override especially in EdgeGatewayWithVpnContainerClientCommunication
+    public function processVpnContainerClientAutoRenewCertificates(): bool
+    {
+        if (null === $this->getDeviceType()) {
+            return false;
+        }
+
+        $deviceVpnCertificateType = $this->getDeviceVpnCertificateType();
+        if (null === $deviceVpnCertificateType) {
+            return false;
+        }
+
+        $deviceTypeCertificateType = $this->getDeviceTypeCertificateTypeByType($this->getDeviceType(), $deviceVpnCertificateType);
+
+        if (null === $deviceTypeCertificateType) {
+            return false;
+        }
+
+        return $this->processAutoRenewCertificate($deviceTypeCertificateType, true);
+    }
+
     protected function processMissingVpnContainerClient()
     {
         if ($this->getVpnContainerClientModel()->getName()) {

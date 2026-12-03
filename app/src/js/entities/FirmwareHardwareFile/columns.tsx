@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, RepresentationColumn, TextColumn } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
 import FirmwareDownload from "~app/entities/Firmware/actions/FirmwareDownload";
 import FirmwareShowExternalUrl from "~app/entities/Firmware/actions/FirmwareShowExternalUrl";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import FirmwareSourceTypeColumn from "~app/entities/Firmware/columns/FirmwareSourceTypeColumn";
 import FirmwareHardwareFileEdit from "~app/entities/FirmwareHardwareFile/actions/FirmwareHardwareFileEdit";
 

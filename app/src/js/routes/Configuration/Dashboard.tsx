@@ -9,21 +9,21 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { RouterOutlined, SettingsOutlined } from "@mui/icons-material";
 import { Box } from "@mui/material";
+import React from "react";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
 import Tile from "~app/components/Common/Tile";
+import { useUser } from "~app/contexts/User";
+import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
+import { certificateTypeConfiguration } from "~app/routes/Configuration/CertificateType";
+import { documentationConfiguration } from "~app/routes/Configuration/Documentation";
 import { generalConfiguration } from "~app/routes/Configuration/General";
 import { logsConfiguration } from "~app/routes/Configuration/Logs";
 import { radiusConfiguration } from "~app/routes/Configuration/Radius";
-import { totpConfiguration } from "~app/routes/Configuration/Totp";
 import { ssoConfiguration } from "~app/routes/Configuration/Sso";
+import { totpConfiguration } from "~app/routes/Configuration/Totp";
 import { vpnConfiguration } from "~app/routes/Configuration/Vpn";
-import { documentationConfiguration } from "~app/routes/Configuration/Documentation";
-import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
-import { useUser } from "~app/contexts/User";
-import { certificateTypeConfiguration } from "~app/routes/Configuration/CertificateType";
 
 const Dashboard = () => {
     const { isAccessGranted } = useUser();

@@ -1,0 +1,17 @@
+name: "Retag image and push"
+description: "Build image and push"
+
+inputs:
+    name:
+        description: "Image name (lowercase)"
+        required: true
+    version:
+        description: "Image version"
+
+runs:
+    using: "composite"
+    steps:
+        - name: Image "${{ inputs.name }}" - Retag
+          shell: sh
+          run: |
+              sh make.sh ${{ inputs.name }} retag ${{ inputs.version }}

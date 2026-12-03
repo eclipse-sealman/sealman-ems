@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EngineeringOutlined } from "@mui/icons-material";
+import React from "react";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import Table from "~app/components/Table/components/Table";
 import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
 import getColumns from "~app/entities/Maintenance/columns";
 import getFilters from "~app/entities/Maintenance/filters";
-import Table from "~app/components/Table/components/Table";
 
 const jobsConfiguration: DashboardTileInterface = {
     title: "jobs",

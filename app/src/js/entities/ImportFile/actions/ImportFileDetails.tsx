@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import ResultDetails, { ResultDetailsProps } from "~app/components/Table/actions/ResultDetails";
+import ResultDetails, { type ResultDetailsProps } from "~app/components/Table/actions/ResultDetails";
 
 const ImportFileDetails = ({ result, ...props }: ResultDetailsProps) => {
     if (typeof result === "undefined") {

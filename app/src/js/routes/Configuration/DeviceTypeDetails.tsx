@@ -9,21 +9,21 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios, { AxiosResponse } from "axios";
-import { RouterOutlined } from "@mui/icons-material";
 import { FieldsInterface, Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
+import { RouterOutlined } from "@mui/icons-material";
+import axios, { AxiosResponse } from "axios";
 import { FormikValues } from "formik";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
+import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import { type CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
 import composeGetFields, { getIsEnableField } from "~app/entities/DeviceType/fields";
-import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
-import DeviceTypeDetailsFieldset from "~app/fieldsets/DeviceTypeDetailsFieldset";
 import {
     hasNoneCommunicationProcedure,
     processDeviceTypeCertificateTypesInitialValues,
 } from "~app/entities/DeviceType/utilities";
-import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import DeviceTypeDetailsFieldset from "~app/fieldsets/DeviceTypeDetailsFieldset";
 
 const DeviceTypeDetails = () => {
     const navigate = useNavigate();
@@ -83,7 +83,7 @@ const DeviceTypeDetails = () => {
                                 enableConfigMinRsrp: getIsEnableField(requirements, "hasConfig"),
                                 enableFirmwareMinRsrp: getIsEnableField(requirements, "hasFirmware"),
                                 noCommunicationFields: hasNoneCommunicationProcedure(
-                                    initialValues?.communicationProcedure
+                                    initialValues?.communicationProcedure,
                                 ),
                                 backButtonProps: { onClick: () => navigate(-1) },
                             }}
@@ -92,7 +92,7 @@ const DeviceTypeDetails = () => {
                     processInitialValues: (
                         fields: FieldsInterface,
                         initialValues?: FormikValues,
-                        response?: AxiosResponse
+                        response?: AxiosResponse,
                     ) => processDeviceTypeCertificateTypesInitialValues(fields, requirements, initialValues, response),
                     onSubmitSuccess: () => {
                         navigate("/configuration/devicetype/list");

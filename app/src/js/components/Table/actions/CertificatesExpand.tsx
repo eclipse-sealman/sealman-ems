@@ -9,38 +9,38 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ShieldOutlined } from "@mui/icons-material";
 import { DenyInterface } from "@arteneo/forge";
-import ResultCertificateGenerate, {
-    isHidden as isGenerateHidden,
-} from "~app/components/Table/actions/ResultCertificateGenerate";
-import ResultCertificateRevoke, {
-    isHidden as isRevokeHidden,
-} from "~app/components/Table/actions/ResultCertificateRevoke";
-import ResultCertificateUploadPkcs12, {
-    isHidden as isUploadPkcs12Hidden,
-} from "~app/components/Table/actions/ResultCertificateUploadPkcs12";
-import ResultCertificateUploadFiles, {
-    isHidden as isUploadFilesHidden,
-} from "~app/components/Table/actions/ResultCertificateUploadFiles";
+import { ShieldOutlined } from "@mui/icons-material";
+import React from "react";
+import ResultButtonChildExpand from "~app/components/Common/ResultButtonChildExpand";
+import ResultButtonExpand from "~app/components/Common/ResultButtonExpand";
 import ResultCertificateDelete, {
     isHidden as isDeleteHidden,
 } from "~app/components/Table/actions/ResultCertificateDelete";
+import ResultCertificateDownloadCa, {
+    isHidden as isDownloadCaHidden,
+} from "~app/components/Table/actions/ResultCertificateDownloadCa";
 import ResultCertificateDownloadCertificate, {
     isHidden as isDownloadCertificateHidden,
 } from "~app/components/Table/actions/ResultCertificateDownloadCertificate";
 import ResultCertificateDownloadKey, {
     isHidden as isDownloadKeyHidden,
 } from "~app/components/Table/actions/ResultCertificateDownloadKey";
-import ResultCertificateDownloadCa, {
-    isHidden as isDownloadCaHidden,
-} from "~app/components/Table/actions/ResultCertificateDownloadCa";
 import ResultCertificateDownloadPkcs12, {
     isHidden as isDownloadPkcs12Hidden,
 } from "~app/components/Table/actions/ResultCertificateDownloadPkcs12";
-import ResultButtonExpand from "~app/components/Common/ResultButtonExpand";
-import ResultButtonChildExpand from "~app/components/Common/ResultButtonChildExpand";
+import ResultCertificateGenerate, {
+    isHidden as isGenerateHidden,
+} from "~app/components/Table/actions/ResultCertificateGenerate";
+import ResultCertificateRevoke, {
+    isHidden as isRevokeHidden,
+} from "~app/components/Table/actions/ResultCertificateRevoke";
+import ResultCertificateUploadFiles, {
+    isHidden as isUploadFilesHidden,
+} from "~app/components/Table/actions/ResultCertificateUploadFiles";
+import ResultCertificateUploadPkcs12, {
+    isHidden as isUploadPkcs12Hidden,
+} from "~app/components/Table/actions/ResultCertificateUploadPkcs12";
 import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
 import { UseableCertificateEntityInterface } from "~app/entities/Common/definitions";
 
@@ -99,7 +99,7 @@ const CertificatesExpand = ({ result, entityPrefix }: CertificatesExpandProps) =
 
     // We have to determine here whether <ResultButtonChildExpand /> will have any children to avoid rendering it when empty
     const visibleUsableCertificates = result.useableCertificates.filter((useableCertificate) =>
-        isVisible(useableCertificate.deny)
+        isVisible(useableCertificate.deny),
     );
 
     return (

@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, Checkbox, MultiselectApi, SelectApi, RadioEnum } from "@arteneo/forge";
-import { showAndRequireOn, showAndRequireOnTrue, showOn } from "~app/utilities/fields";
-import { isGenerate, isRenew, secretValueBehaviour } from "~app/entities/DeviceTypeSecret/enums";
-import { Trans } from "react-i18next";
 import { FormikValues } from "formik";
+import React from "react";
+import { Trans } from "react-i18next";
+import { isGenerate, isRenew, secretValueBehaviour } from "~app/entities/DeviceTypeSecret/enums";
+import { showAndRequireOn, showAndRequireOnTrue, showOn } from "~app/utilities/fields";
 
 const secretValueRenewAfterDaysRequired = (useAsVariable?: boolean, secretValueBehaviour?: string): boolean =>
     useAsVariable && isRenew(secretValueBehaviour) ? true : false;

@@ -31,6 +31,7 @@ class UserTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             TestFixtures\Configuration\DisablePasswordRequirementsFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

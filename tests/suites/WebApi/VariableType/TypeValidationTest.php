@@ -48,11 +48,11 @@ class TypeValidationTest extends AbstractTestCase
             values: [
                 // True
                 'true' => true,
-                // False
-                'false' => false,
                 'on' => true,
                 'yes' => true,
                 '1' => true,
+                // False
+                'false' => false,
                 'off' => false,
                 'no' => false,
                 '0' => false,
@@ -170,17 +170,28 @@ class TypeValidationTest extends AbstractTestCase
             type: VariableType::JSON_OBJECT,
             values: [
                 // Basic JSON values
-                '{}' => [],
+                '{}' => (object) [],
                 '[]' => [],
-                '{"key": "value"}' => ['key' => 'value'],
-                '{"key": 123}' => ['key' => 123],
-                '{"key": 12.34}' => ['key' => 12.34],
-                '{"key": true}' => ['key' => true],
-                '{"key": false}' => ['key' => false],
-                '{"key": null}' => ['key' => null],
+                '{"key": "value"}' => (object) ['key' => 'value'],
+                '{"key": 123}' => (object) ['key' => 123],
+                '{"key": 12.34}' => (object) ['key' => 12.34],
+                '{"key": true}' => (object) ['key' => true],
+                '{"key": false}' => (object) ['key' => false],
+                '{"key": null}' => (object) ['key' => null],
+                // Array JSON values
+                '["value1", "value2"]' => ['value1', 'value2'],
+                '["value1", 123, 12.34, true, false, null]' => ['value1', 123, 12.34, true, false, null],
+                // Nested Array JSON values
+                '[["value1", "value2"], [123, 12.34]]' => [['value1', 'value2'], [123, 12.34]],
+                '[{"key1": {"nestedKey":"nestedValue"}}]' => [(object) ['key1' => (object) ['nestedKey' => 'nestedValue']]],
+                '[{"key1": ["nestedKey", "nestedValue"]}]' => [(object) ['key1' => ['nestedKey', 'nestedValue']]],
+                '[{"key1":{}}]' => [(object) ['key1' => (object) []]],
+                '[{"key1":[]}]' => [(object) ['key1' => []]],
+                '{"notArray":{"0":"element0","1":"element1"}}' => (object) ['notArray' => (object) ['0' => 'element0', '1' => 'element1']],
+
                 // Nested JSON values
-                '{"key": {"nestedKey": "nestedValue"}}' => ['key' => ['nestedKey' => 'nestedValue']],
-                '{"key": [1, 2, 3]}' => ['key' => [1, 2, 3]],
+                '{"key": {"nestedKey": "nestedValue"}}' => (object) ['key' => (object) ['nestedKey' => 'nestedValue']],
+                '{"key": [1, 2, 3]}' => (object) ['key' => [1, 2, 3]],
                 // Invalid JSON
                 '{"key": "value"' => null, // Missing closing brace
                 '{"key": "value",}' => null, // Trailing comma
@@ -195,8 +206,6 @@ class TypeValidationTest extends AbstractTestCase
                 '12.34' => null,
                 '-1 . 1' => null,
                 'string' => null,
-                'true' => null,
-                'false' => null,
                 '.' => null,
                 '*' => null,
                 '\\' => null,
@@ -205,6 +214,65 @@ class TypeValidationTest extends AbstractTestCase
         );
 
         return $data;
+    }
+
+    public static function getDataMismatched(): array
+    {
+        $data = [];
+
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            values: [
+                // Basic JSON values
+                '{}' => [],
+                '[]' => (object) [],
+                '{"key": "123"}' => (object) ['key' => 123],
+                '{"key": "12.34"}' => (object) ['key' => 12.34],
+                '{"key": 123}' => (object) ['key' => '123'],
+                '{"key": 12.34}' => (object) ['key' => '12.34'],
+                '{"key": true}' => (object) ['key' => 'true'],
+                '{"key": false}' => (object) ['key' => 'false'],
+                '{"key": null}' => (object) ['key' => 'null'],
+                // Array JSON values
+                '["value1", "value2"]' => (object) ['value1', 'value2'],
+                '["value1", 123, 12.34, true, false, null]' => (object) ['value1', 123, 12.34, true, false, null],
+                // Nested Array JSON values
+                '[["value1", "value2"], [123, 12.34]]' => (object) [(object) ['value1', 'value2'], (object) [123, 12.34]],
+                '[{"key1": {"nestedKey":"nestedValue"}}]' => (object) [(object) ['key1' => (object) ['nestedKey' => 'nestedValue']]],
+                '[{"key1":{}}]' => [(object) ['key1' => []]],
+                '[{"key1":[]}]' => [(object) ['key1' => (object) []]],
+                '{"notArray":{"0":"element0","1":"element1"}}' => ['notArray' => (object) ['0' => 'element0', '1' => 'element1']],
+
+                // Nested JSON values
+                '{"key": {"nestedKey": "nestedValue"}}' => ['key' => ['nestedKey' => 'nestedValue']],
+                '{"key": [1, 2, 3]}' => (object) ['key' => ['1', '2', '3']],
+                // Invalid JSON
+                '{"key": "value"' => null, // Missing closing brace
+                '{"key": "value",}' => null, // Trailing comma
+                '{"key": "value}' => null, // Invalid quote
+                // Edge cases for \json_decode (unquoted values true, false and null are returned as true, false and null respectively.)
+                'null' => null,
+                'true' => null,
+                'false' => null,
+                // Invalid values
+                '0' => null,
+                '1' => null,
+                '12.34' => null,
+                '-1 . 1' => null,
+                'string' => null,
+                '.' => null,
+                '*' => null,
+                '\\' => null,
+                '\n' => null,
+            ],
+        );
+
+        return $data;
+    }
+
+    public static function dataProviderMismatched(): array
+    {
+        return static::getProviderNamedData(static::getDataMismatched(), static::getDataName(...));
     }
 
     public static function dataProvider(): array
@@ -238,8 +306,36 @@ class TypeValidationTest extends AbstractTestCase
 
             if ($expectValid) {
                 $typedValueResult = $variableManager->getTypedVariableValue($variableType, $stringValue);
-                $typedValueAsString = is_array($typedValue) ? json_encode($typedValue) : (string) $typedValue;
-                $this->assertSame($typedValue, $typedValueResult, 'Typed value for "'.$stringValue.'" should be the same as "'.$typedValueAsString.'"');
+                $typedValueAsString = (is_array($typedValue) || is_object($typedValue)) ? json_encode($typedValue) : (string) $typedValue;
+
+                // Using serialize to compare complex types like arrays and objects
+                $this->assertSame(serialize($typedValue), serialize($typedValueResult), 'Typed value for "'.$stringValue.'" should be the same as "'.$typedValueAsString.'"');
+            }
+        }
+    }
+
+    #[DataProvider('dataProviderMismatched')]
+    public function testMismatchedTypeValidation(VariableType $variableType, array $values): void
+    {
+        $variableManager = $this->getService(VariableManager::class);
+
+        foreach ($values as $value => $typedValue) {
+            // Key can be converted to an int due to PHP behaviour. Convert it to string to make sure we test the correct value.
+            $stringValue = (string) $value;
+            $isValidType = $variableManager->isValidType($variableType, $stringValue);
+            $expectValid = null !== $typedValue;
+            if ($expectValid) {
+                $this->assertTrue($isValidType, 'Value "'.$stringValue.'" should be valid');
+            } else {
+                $this->assertFalse($isValidType, 'Value "'.$stringValue.'" should not be valid');
+            }
+
+            if ($expectValid) {
+                $typedValueResult = $variableManager->getTypedVariableValue($variableType, $stringValue);
+                $typedValueAsString = (is_array($typedValue) || is_object($typedValue)) ? json_encode($typedValue) : (string) $typedValue;
+
+                // Using serialize to compare complex types like arrays and objects
+                $this->assertNotSame(serialize($typedValue), serialize($typedValueResult), 'Typed value for "'.$stringValue.'" should not be the same as "'.$typedValueAsString.'"');
             }
         }
     }

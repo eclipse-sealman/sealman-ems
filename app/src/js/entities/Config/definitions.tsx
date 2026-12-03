@@ -10,8 +10,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import EntityDenyInterface from "~app/definitions/EntityDenyInterface";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 import { GeneratorType } from "~app/entities/Config/enums";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 import { FeatureType } from "~app/enums/Feature";
 
 interface ConfigInterface extends EntityDenyInterface {

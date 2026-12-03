@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { LinkOutlined } from "@mui/icons-material";
 import { useDialog, resolveDialogPayload, ResolveDialogPayloadType, Button, ButtonProps } from "@arteneo/forge";
+import { LinkOutlined } from "@mui/icons-material";
+import React from "react";
 
 interface DialogButtonRedirectProps extends ButtonProps {
     url: ResolveDialogPayloadType<string>;

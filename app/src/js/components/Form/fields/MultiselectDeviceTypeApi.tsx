@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { MultiselectApi, MultiselectApiProps, OptionInterface } from "@arteneo/forge";
-import { DeviceTypeOptionInterface } from "~app/entities/DeviceType/definitions";
-import { Box } from "@mui/system";
-import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
-import { Chip, Checkbox as MuiCheckbox, AutocompleteRenderOptionState } from "@mui/material";
 import { CheckBox, CheckBoxOutlineBlank } from "@mui/icons-material";
+import { Chip, Checkbox as MuiCheckbox, AutocompleteRenderOptionState } from "@mui/material";
+import { Box } from "@mui/system";
+import React from "react";
+import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
+import { DeviceTypeOptionInterface } from "~app/entities/DeviceType/definitions";
 
 type MultiselectDeviceTypeApiProps = MultiselectApiProps & {
     getDeviceTypeFromOption?: (option: undefined | OptionInterface) => undefined | DeviceTypeOptionInterface;
@@ -50,7 +50,7 @@ const MultiselectDeviceTypeApi = ({
     const renderIconOption = (
         props: React.HTMLAttributes<HTMLLIElement>,
         option: OptionInterface,
-        { selected }: AutocompleteRenderOptionState
+        { selected }: AutocompleteRenderOptionState,
     ) => {
         return (
             <Box component="li" sx={{ "& > img": { mr: 2, flexShrink: 0 } }} {...props}>

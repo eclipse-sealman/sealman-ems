@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 interface DetailsContextProps {
     reloadCounter: number;

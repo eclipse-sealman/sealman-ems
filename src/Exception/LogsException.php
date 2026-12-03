@@ -69,8 +69,8 @@ class LogsException extends RequestExecutionException
             case LogLevel::ERROR:
             case LogLevel::CRITICAL:
                 return RequestExecutionExceptionSeverity::ERROR;
+            default:
+                throw new UnsupportedValueException($logModel->getLogLevel());
         }
-
-        throw new \Exception('Unsupported logLevel "'.$logModel->getLogLevel()->value.'"');
     }
 }

@@ -15,10 +15,10 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Traits\BlameableEntityTrait;
 use App\Entity\Traits\BlameableEntityInterface;
-use App\Entity\Traits\CreatedAtEntityTrait;
+use App\Entity\Traits\BlameableEntityTrait;
 use App\Entity\Traits\CreatedAtEntityInterface;
+use App\Entity\Traits\CreatedAtEntityTrait;
 use App\Model\AuditableInterface;
 use Carve\ApiBundle\Deny\DenyInterface;
 use Carve\ApiBundle\Deny\DenyTrait;

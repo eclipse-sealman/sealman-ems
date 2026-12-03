@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     Text,
     getFields,
@@ -20,19 +19,20 @@ import {
     Collection,
     SelectEnum,
 } from "@arteneo/forge";
+import React from "react";
 import MasqueradeRadioEnum from "~app/components/Form/fields/MasqueradeRadioEnum";
-import { cidr } from "~app/enums/Cidr";
+import SelectApiFirmware from "~app/components/Form/fields/SelectApiFirmware";
+import TemplateVersionReinstall from "~app/components/Form/fields/TemplateVersionReinstall";
 import VirtualIpHostPart from "~app/components/Form/fields/VirtualIpHostPart";
 import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
-import TemplateVersionReinstall from "~app/components/Form/fields/TemplateVersionReinstall";
-import SelectApiFirmware from "~app/components/Form/fields/SelectApiFirmware";
+import { cidr } from "~app/enums/Cidr";
 import { variableType } from "~app/enums/VariableType";
 
 const composeGetFields = (
     deviceType: DeviceConfigurationTypeInterface,
     limited: boolean,
     limitedVpn: boolean,
-    templateId?: string | number
+    templateId?: string | number,
 ) => {
     const fields: FieldsInterface = {
         name: <Text {...{ required: true }} />,

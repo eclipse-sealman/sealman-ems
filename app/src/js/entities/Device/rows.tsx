@@ -9,26 +9,26 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EnumColumn, CollectionRepresentationColumn, TextColumn } from "@arteneo/forge";
-import { getRows } from "~app/utilities/common";
+import React from "react";
 import { DisplayRowsInterface } from "~app/components/Display/Display";
+import { DisplayRowTitleProps } from "~app/components/Display/DisplayRowTitle";
+import BooleanXsColumn from "~app/components/Table/columns/BooleanXsColumn";
+import CertificateXsColumn from "~app/components/Table/columns/CertificateXsColumn";
+import ConnectionAmountColumn from "~app/components/Table/columns/ConnectionAmountColumn";
+import CreatedAtByLineColumn from "~app/components/Table/columns/CreatedAtByLineColumn";
+import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
+import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
+import FormatBytesColumn from "~app/components/Table/columns/FormatBytesColumn";
+import MasqueradeTypeColumn from "~app/components/Table/columns/MasqueradeTypeColumn";
+import TemplateDetailsColumn from "~app/components/Table/columns/TemplateDetailsColumn";
+import UpdatedAtByLineColumn from "~app/components/Table/columns/UpdatedAtByLineColumn";
+import UptimeColumn from "~app/components/Table/columns/UptimeColumn";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
 import { cidr } from "~app/enums/Cidr";
-import { DeviceInterface } from "~app/entities/Device/definitions";
-import { DisplayRowTitleProps } from "~app/components/Display/DisplayRowTitle";
-import CreatedAtByLineColumn from "~app/components/Table/columns/CreatedAtByLineColumn";
-import UpdatedAtByLineColumn from "~app/components/Table/columns/UpdatedAtByLineColumn";
-import MasqueradeTypeColumn from "~app/components/Table/columns/MasqueradeTypeColumn";
-import BooleanXsColumn from "~app/components/Table/columns/BooleanXsColumn";
-import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
-import CertificateXsColumn from "~app/components/Table/columns/CertificateXsColumn";
-import FormatBytesColumn from "~app/components/Table/columns/FormatBytesColumn";
-import UptimeColumn from "~app/components/Table/columns/UptimeColumn";
-import ConnectionAmountColumn from "~app/components/Table/columns/ConnectionAmountColumn";
-import TemplateDetailsColumn from "~app/components/Table/columns/TemplateDetailsColumn";
-import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
 import { isFieldHidden } from "~app/enums/FieldRequirement";
+import { getRows } from "~app/utilities/common";
 
 interface SpecificCommunicationProcedureRowsInterface {
     [key: string]: string[];
@@ -495,7 +495,7 @@ const composeGetRows = (deviceType: DeviceConfigurationTypeInterface) => {
 
 const prepareCommunicationProcedureRows = (
     rows: DisplayRowsInterface,
-    deviceType: DeviceConfigurationTypeInterface
+    deviceType: DeviceConfigurationTypeInterface,
 ): DisplayRowsInterface => {
     if (typeof deviceType?.communicationProcedure === "undefined") {
         return rows;

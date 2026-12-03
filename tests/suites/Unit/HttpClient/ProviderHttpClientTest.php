@@ -17,7 +17,6 @@ namespace Tests\Suites\Unit\HttpClient;
 
 use App\Enum\LogLevel;
 use App\Exception\ProviderException;
-use App\HttpClient\HttpClient;
 use App\Provider\ProviderHttpClient;
 use App\Trait\LogsCollectorInterface;
 use App\Trait\LogsCollectorTrait;
@@ -178,7 +177,7 @@ class ProviderHttpClientTest extends TestCase
         $this->assertSame($found, true, $assertMessage);
     }
 
-    private static function getProviderHttpClient(HttpClientInterface $mockHttpClient, bool $toArray = false): HttpClient
+    private static function getProviderHttpClient(HttpClientInterface $mockHttpClient, bool $toArray = false): ProviderHttpClient
     {
         return new ProviderHttpClient(new MockLogsCollector(), $mockHttpClient, 'Test service', $toArray);
     }

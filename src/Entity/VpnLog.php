@@ -84,7 +84,7 @@ class VpnLog implements DenyInterface, CreatedAtEntityInterface, BlameableEntity
     }
 
     #[Groups(['special:export'])]
-    public function getDeviceType(): DeviceType|null
+    public function getDeviceType(): ?DeviceType
     {
         if ($this->getDevice()) {
             return $this->getDevice()->getDeviceType();

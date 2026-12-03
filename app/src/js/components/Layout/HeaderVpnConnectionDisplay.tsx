@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box, Chip } from "@mui/material";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { TranslateVariablesInterface } from "@arteneo/forge";
+import { Box, Chip } from "@mui/material";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 
 interface HeaderVpnConnectionDisplayProps {
     title: string;

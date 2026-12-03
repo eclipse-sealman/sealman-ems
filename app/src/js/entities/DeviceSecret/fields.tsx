@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getFields } from "@arteneo/forge";
+import React from "react";
 import TextSecretValue from "~app/components/Form/fields/TextSecretValue";
 
 const fields = {

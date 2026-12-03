@@ -46,4 +46,6 @@ interface AuditableInterface
      * UUID value meaning that encrypted value has changed to minimize possibility of confusing value with non-encrypted one. Hardcoded in frontend.
      */
     public const VALUE_ENCRYPTED_CHANGED = '33b8afee-6b74-4742-a2ae-a47fdfb1ab57';
+
+    public function getId(): ?int;
 }

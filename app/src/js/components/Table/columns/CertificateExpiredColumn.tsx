@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
 import { BooleanColumn, BooleanColumnProps } from "@arteneo/forge";
+import { getIn } from "formik";
+import React from "react";
 import { CertificateCategoryProps } from "~app/definitions/CertificateTypeDefinitions";
 import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
 

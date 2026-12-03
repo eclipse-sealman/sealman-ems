@@ -31,21 +31,8 @@ security:
                 providers:
                     - entity_provider
                     - radius_provider
-        device_x509_provider:
-            id: App\Security\UserProvider\DeviceX509UserProvider
-        device_mtls_scep_provider:
-            id: App\Security\UserProvider\DeviceMTlsScepUserProvider
-        device_mtls_provider:
-            id: App\Security\UserProvider\DeviceMTlsUserProvider
-        device_secret_provider:
-            id: App\Security\UserProvider\DeviceSecretUserProvider
         device_user_provider:
             id: App\Security\UserProvider\DeviceUserProvider
-        device_secret_and_user_provider:
-            chain:
-                providers:
-                    - device_user_provider
-                    - device_secret_provider
 
     firewalls:
         dev:
@@ -87,102 +74,31 @@ security:
             user_checker: App\Security\UserChecker
             security: false
 
-        #BASIC AUTHENTICATION CREDENTIAL OPTIONS
-        communication_basic_device_user:
+        communication_basic_device:
             stateless: true
-            request_matcher: App\Security\HttpBasic\RequestMatcher\HttpBasicDeviceUserRequestMatcher
+            request_matcher: App\Security\HttpBasic\RequestMatcher\HttpBasicDeviceRequestMatcher
             provider: device_user_provider
             user_checker: App\Security\UserChecker
             custom_authenticators:
-                - App\Security\HttpBasic\Authenticator\HttpBasicDeviceUserAuthenticator
+                - App\Security\HttpBasic\Authenticator\HttpBasicAuthenticator
 
-        communication_basic_device_secret:
+        communication_digest_device:
             stateless: true
-            request_matcher: App\Security\HttpBasic\RequestMatcher\HttpBasicDeviceSecretRequestMatcher
-            provider: device_secret_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpBasic\Authenticator\HttpBasicDeviceSecretAuthenticator
-
-        communication_basic_device_secret_and_user:
-            stateless: true
-            request_matcher: App\Security\HttpBasic\RequestMatcher\HttpBasicDeviceSecretAndUserRequestMatcher
-            provider: device_secret_and_user_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpBasic\Authenticator\HttpBasicDeviceSecretAndUserAuthenticator
-
-        communication_basic_device_user_if_device_secret_missing:
-            stateless: true
-            request_matcher: App\Security\HttpBasic\RequestMatcher\HttpBasicDeviceUserIfDeviceSecretMissingRequestMatcher
-            provider: device_secret_and_user_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpBasic\Authenticator\HttpBasicDeviceUserIfDeviceSecretMissingAuthenticator
-
-        #DIGEST AUTHENTICATION CREDENTIAL OPTIONS
-        communication_digest_device_user:
-            stateless: true
-            request_matcher: App\Security\HttpDigest\RequestMatcher\HttpDigestDeviceUserRequestMatcher
+            request_matcher: App\Security\HttpDigest\RequestMatcher\HttpDigestDeviceRequestMatcher
             provider: device_user_provider
             user_checker: App\Security\UserChecker
             custom_authenticators:
-                - App\Security\HttpDigest\Authenticator\HttpDigestDeviceUserAuthenticator
+                - App\Security\HttpDigest\Authenticator\HttpDigestAuthenticator
 
-        communication_digest_device_secret:
+        # Single firewall for every certificate-based method (X509 / mTLS / mTLS-SCEP); the
+        # authentication method is resolved from the DeviceType inside the pipeline, not the firewall.
+        communication_x509_device:
             stateless: true
-            request_matcher: App\Security\HttpDigest\RequestMatcher\HttpDigestDeviceSecretRequestMatcher
-            provider: device_secret_provider
+            request_matcher: App\Security\HttpX509\RequestMatcher\HttpX509DeviceRequestMatcher
+            provider: device_user_provider
             user_checker: App\Security\UserChecker
             custom_authenticators:
-                - App\Security\HttpDigest\Authenticator\HttpDigestDeviceSecretAuthenticator
-
-        communication_digest_device_secret_and_user:
-            stateless: true
-            request_matcher: App\Security\HttpDigest\RequestMatcher\HttpDigestDeviceSecretAndUserRequestMatcher
-            provider: device_secret_and_user_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpDigest\Authenticator\HttpDigestDeviceSecretAndUserAuthenticator
-
-        communication_digest_device_user_if_device_secret_missing:
-            stateless: true
-            request_matcher: App\Security\HttpDigest\RequestMatcher\HttpDigestDeviceUserIfDeviceSecretMissingRequestMatcher
-            provider: device_secret_and_user_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpDigest\Authenticator\HttpDigestDeviceUserIfDeviceSecretMissingAuthenticator
-
-        # communication_jwt:
-        #     request_matcher: App\Security\JwtRequestMatcher
-        #     provider: entity_provider
-        #     user_checker: App\Security\UserChecker
-        #     custom_authenticators:
-        #         - App\Security\HttpDigestAuthenticator
-
-        communication_x509:
-            stateless: true
-            request_matcher: App\Security\X509RequestMatcher
-            provider: device_x509_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpX509Authenticator
-
-        communication_mtls_scep:
-            stateless: true
-            request_matcher: App\Security\MTlsScepRequestMatcher
-            provider: device_mtls_scep_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpMTlsScepAuthenticator
-
-        communication_mtls:
-            stateless: true
-            request_matcher: App\Security\MTlsRequestMatcher
-            provider: device_mtls_provider
-            user_checker: App\Security\UserChecker
-            custom_authenticators:
-                - App\Security\HttpMTlsAuthenticator
+                - App\Security\HttpX509\Authenticator\HttpX509Authenticator
 
         api:
             provider: all_users_provider

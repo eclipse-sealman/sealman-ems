@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
-import { Chip, ChipProps, Tooltip } from "@mui/material";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { HelpOutline } from "@mui/icons-material";
+import { Chip, ChipProps, Tooltip } from "@mui/material";
+import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
 import { getIn } from "formik";
-import { ColumnPathInterface } from "@arteneo/forge";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 type EnabledColumnProps = ColumnPathInterface;

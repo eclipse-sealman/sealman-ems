@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     BooleanFilter,
     DateTimeFromFilter,
@@ -18,6 +17,7 @@ import {
     SelectApiFilter,
     TextFilter,
 } from "@arteneo/forge";
+import React from "react";
 import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
 import TemplateFilter from "~app/components/Table/filters/TemplateFilter";
 

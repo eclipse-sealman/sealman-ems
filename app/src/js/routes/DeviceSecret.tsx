@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { VpnKeyOutlined } from "@mui/icons-material";
-import getFields from "~app/entities/DeviceSecret/fields";
-import { Route, Routes } from "react-router-dom";
+import React from "react";
+import { Route, Routes } from "react-router";
 import TriggerError404 from "~app/components/TriggerError404";
-import Edit from "~app/entities/DeviceSecret/Crud/Edit";
 import Create from "~app/entities/DeviceSecret/Crud/Create";
+import Edit from "~app/entities/DeviceSecret/Crud/Edit";
+import getFields from "~app/entities/DeviceSecret/fields";
 
 const DeviceSecret = () => {
     const fields = getFields();

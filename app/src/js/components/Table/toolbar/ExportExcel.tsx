@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ExportExcel as ForgeExportExcel,
     ExportExcelProps as ForgeExportExcelProps,
@@ -19,6 +18,7 @@ import {
 } from "@arteneo/forge";
 import { DownloadOutlined } from "@mui/icons-material";
 import { format } from "date-fns";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface ExportExcelProps extends Optional<ForgeExportExcelProps, "filename" | "sheetName"> {
@@ -77,7 +77,7 @@ const ExportExcel = ({
                 createdAtByIndex,
                 1,
                 { field: "createdAt", label: "label.createdAt" },
-                { field: "createdBy", label: "label.createdBy" }
+                { field: "createdBy", label: "label.createdBy" },
             );
         }
 
@@ -87,7 +87,7 @@ const ExportExcel = ({
                 updatedAtByIndex,
                 1,
                 { field: "updatedAt", label: "label.updatedAt" },
-                { field: "updatedBy", label: "label.updatedBy" }
+                { field: "updatedBy", label: "label.updatedBy" },
             );
         }
 

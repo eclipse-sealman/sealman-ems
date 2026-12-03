@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { SettingsOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/DeviceTypeCustomDataMapping/columns";
-import getFilters from "~app/entities/DeviceTypeCustomDataMapping/filters";
-import getFields from "~app/entities/DeviceTypeCustomDataMapping/fields";
-import Builder from "~app/components/Crud/Builder";
-import { useParams } from "react-router-dom";
 import { useHandleCatch, useLoader } from "@arteneo/forge";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
+import { SettingsOutlined } from "@mui/icons-material";
 import axios from "axios";
 import { cloneDeep } from "lodash";
+import React from "react";
+import { useParams } from "react-router";
+import Builder from "~app/components/Crud/Builder";
 import BuilderToolbar from "~app/components/Table/toolbar/BuilderToolbar";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 import CopyDefaultCustomDataMappings from "~app/entities/DeviceTypeCustomDataMapping/actions/CopyDefaultCustomDataMappings";
+import getColumns from "~app/entities/DeviceTypeCustomDataMapping/columns";
+import getFields from "~app/entities/DeviceTypeCustomDataMapping/fields";
+import getFilters from "~app/entities/DeviceTypeCustomDataMapping/filters";
 
 const DeviceTypeCustomDataMapping = () => {
     const { deviceTypeId } = useParams();

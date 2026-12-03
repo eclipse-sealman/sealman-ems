@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Form, FormProps, Optional } from "@arteneo/forge";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import React from "react";
 import Surface from "~app/components/Common/Surface";
 import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 interface ChangeProps extends Optional<FormProps, "endpoint" | "children"> {
     endpoint: string;

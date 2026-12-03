@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box } from "@mui/material";
 import { resolveEndpoint, useTable, VisibleColumns } from "@arteneo/forge";
+import { Box } from "@mui/material";
+import React from "react";
 
 interface BuilderToolbarRenderActionsInterface {
     createAction?: React.ReactNode;

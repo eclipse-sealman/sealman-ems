@@ -29,6 +29,14 @@ class LogsCollection extends \IteratorIterator
         return parent::current();
     }
 
+    public function getInnerIterator(): \ArrayIterator
+    {
+        /** @var \ArrayIterator $innerIterator */
+        $innerIterator = parent::getInnerIterator();
+
+        return $innerIterator;
+    }
+
     public function add(LogModel $logModel): void
     {
         $this->getInnerIterator()->append($logModel);

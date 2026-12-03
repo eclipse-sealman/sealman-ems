@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Chip, ChipProps, Tooltip } from "@mui/material";
-import { UseableCertificateEntityInterface, UseableCertificateInterface } from "~app/entities/Common/definitions";
 import { Clear, HelpOutline } from "@mui/icons-material";
+import { Chip, ChipProps, Tooltip } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import CertificateStats from "~app/components/Common/CertificateStats";
-import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
 import { CertificateCategoryProps } from "~app/definitions/CertificateTypeDefinitions";
+import { UseableCertificateEntityInterface, UseableCertificateInterface } from "~app/entities/Common/definitions";
+import { getUsableCertificateByCategory } from "~app/utilities/certificateType";
 
 interface CertificateStatusProps extends CertificateCategoryProps {
     usableCertificateEntity?: UseableCertificateEntityInterface;

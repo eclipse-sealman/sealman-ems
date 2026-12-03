@@ -30,6 +30,7 @@ use App\Enum\CommunicationProcedureRequirement;
 use App\Enum\Feature;
 use App\Enum\FieldRequirement;
 use App\Enum\RouterIdentifier;
+use App\Exception\UnsupportedValueException;
 use App\Form\DeviceCommunication\RouterType;
 use App\Helper\UptimeConverter;
 use App\Model\ConfigDevice;
@@ -78,7 +79,7 @@ class RouterOneConfigCommunication extends AbstractDeviceCommunication implement
     protected $uppercaseFirmwareVersions;
 
     #[Required]
-    public function setUppercaseFirmwareVersions(null|string $uppercaseFirmwareVersions = null)
+    public function setUppercaseFirmwareVersions(?string $uppercaseFirmwareVersions = null)
     {
         $this->uppercaseFirmwareVersions = $uppercaseFirmwareVersions ? explode(' ', $uppercaseFirmwareVersions) : null;
     }
@@ -89,8 +90,8 @@ class RouterOneConfigCommunication extends AbstractDeviceCommunication implement
 
         $path = $deviceType->getValidRoutePrefix().'/config';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\RouterOneConfigController::configAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\RouterOneConfigController::configAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -317,8 +318,6 @@ class RouterOneConfigCommunication extends AbstractDeviceCommunication implement
      * Processing missing Router. Possible when:
      * - Identifier is IMSI = New IMSI was sent
      * - Identifier is Serial = New Serial was sent.
-     *
-     * @return Response
      */
     protected function processMissingRouter()
     {
@@ -467,7 +466,7 @@ class RouterOneConfigCommunication extends AbstractDeviceCommunication implement
     {
         if (!$this->getDevice()->getImsi() || ($this->getDevice()->getImsi() != $this->getRouterModel()->getIMSI())) {
             // Invalidate Router - Find by IMSI and invalidate Serial
-            $this->invalidateRouter($this->getRouterModel(), $this->getDevice());
+            $this->invalidateRouter();
 
             if ($this->getDevice()->getImsi() != $this->getRouterModel()->getIMSI()) {
                 $this->communicationLogManager->createLogInfo('log.routerImsiChanged', ['imsi' => $this->getRouterModel()->getIMSI()]);
@@ -721,9 +720,13 @@ class RouterOneConfigCommunication extends AbstractDeviceCommunication implement
     {
         $firmwareVersion = $this->normalizeFirmwareVersion($this->getRouterModel()->getFirmware());
 
-        if (Feature::PRIMARY == $feature) {
-            $contentType = self::CONFIG_TYPE_STARTUP;
-            $this->getDevice()->setReinstallConfig1(false);
+        switch ($feature) {
+            case Feature::PRIMARY:
+                $contentType = self::CONFIG_TYPE_STARTUP;
+                $this->getDevice()->setReinstallConfig1(false);
+                break;
+            default:
+                throw new UnsupportedValueException($feature);
         }
 
         $this->getResponse()->headers->set('Content-Type', $this->normalizeContentType($contentType, $firmwareVersion));

@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AppBlockingOutlined } from "@mui/icons-material";
-import composeGetFields from "~app/entities/Configuration/totpFields";
-import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
+import React from "react";
 import { useConfiguration } from "~app/contexts/Configuration";
+import composeGetFields from "~app/entities/Configuration/totpFields";
 import ConfigurationTotpFieldset from "~app/fieldsets/ConfigurationTotpFieldset";
+import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
 
 const totpConfiguration: ConfigurationChangeInterface = {
     endpoint: "/totp",

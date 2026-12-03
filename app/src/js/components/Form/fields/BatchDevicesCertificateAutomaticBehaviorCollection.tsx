@@ -9,20 +9,22 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { useForm } from "@arteneo/forge";
+import { FormikProps, FormikValues, useFormikContext } from "formik";
 import React from "react";
-import { useUser } from "~app/contexts/User";
+import CertificateAutomaticBehaviorCollection from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
 import { CertificateTypeCollectionProps } from "~app/components/Form/fields/CertificateTypeCollection";
+import { useUser } from "~app/contexts/User";
 import {
     CertificateAutomaticBehaviorExtended,
     CertificateAutomaticBehaviorStateType,
     CertificateTypeInterface,
 } from "~app/entities/Common/definitions";
-import CertificateAutomaticBehaviorCollection from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
-import { useForm } from "@arteneo/forge";
-import { FormikProps, FormikValues, useFormikContext } from "formik";
 
-interface BatchDevicesCertificateAutomaticBehaviorCollectionProps
-    extends Omit<CertificateTypeCollectionProps, "fields" | "certificateTypes"> {
+interface BatchDevicesCertificateAutomaticBehaviorCollectionProps extends Omit<
+    CertificateTypeCollectionProps,
+    "fields" | "certificateTypes"
+> {
     enable: boolean;
 }
 
@@ -136,7 +138,7 @@ const BatchDevicesCertificateAutomaticBehaviorCollection = ({
                 };
 
                 return certificateAutomaticBehaviorExtended;
-            }
+            },
         );
 
         setCertificateAutomaticBehaviors(_certificateAutomaticBehaviors);

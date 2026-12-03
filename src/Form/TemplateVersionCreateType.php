@@ -46,7 +46,7 @@ class TemplateVersionCreateType extends AbstractType
             'error_bubbling' => false,
         ]);
 
-        if ($this->isAllVpnDevicesGranted()) {
+        if ($this->isAllVpnDevicesGranted() || $this->isGranted('ROLE_DOCS_ADMIN_VPN')) {
             $builder->add('deviceDescription');
             $builder->add('virtualSubnetCidr');
             $builder->add('masqueradeType');

@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { MemoryOutlined } from "@mui/icons-material";
 import { Form } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { MemoryOutlined } from "@mui/icons-material";
+import { FormikValues } from "formik";
+import { cloneDeep } from "lodash";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
+import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 import composeGetFields from "~app/entities/Firmware/createFields";
 import { getFeatureName } from "~app/entities/Firmware/utilities";
 import { FeatureType } from "~app/enums/Feature";
-import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
-import { FormikValues } from "formik";
-import { cloneDeep } from "lodash";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 import useEndpoint from "~app/hooks/useEndpoint";
 
 const FirmwareCreate = () => {

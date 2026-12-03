@@ -90,7 +90,7 @@ class ProcessingTestFixtures extends AbstractFixtureGroupAsClass implements Depe
         return $device;
     }
 
-    protected function createEndpointDevice(ObjectManager $manager, Device $device, null|AccessibleEndpointDevice|NonAccessibleEndpointDevice $element, AccessTag $accessibleAccessTag)
+    protected function createEndpointDevice(ObjectManager $manager, Device $device, AccessibleEndpointDevice|NonAccessibleEndpointDevice|null $element, AccessTag $accessibleAccessTag)
     {
         if (null === $element) {
             return;
@@ -125,6 +125,7 @@ class ProcessingTestFixtures extends AbstractFixtureGroupAsClass implements Depe
         $user->setPassword($this->hasher->hashPassword($user, $user->getUsername()));
         $user->setRoleVpn(true);
         $user->setEnabled(true);
+        $user->setForcePasswordChange(false);
 
         $manager->persist($user);
 

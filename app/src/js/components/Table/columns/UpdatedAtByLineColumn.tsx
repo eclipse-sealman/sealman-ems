@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
-import { getIn } from "formik";
 import { format } from "date-fns";
+import { getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 const UpdatedAtByLineColumn = ({ result, columnName, path }: ColumnPathInterface) => {

@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useNavigate, useParams } from "react-router-dom";
 import { OptionInterface } from "@arteneo/forge";
 import { MemoryOutlined } from "@mui/icons-material";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
-import SelectTiles from "~app/components/Page/SelectTiles";
-import Tile from "~app/components/Common/Tile";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
+import Tile from "~app/components/Common/Tile";
+import SelectTiles from "~app/components/Page/SelectTiles";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
 import useEndpoint from "~app/hooks/useEndpoint";
 
 const FirmwareCreateSelectFeature = () => {

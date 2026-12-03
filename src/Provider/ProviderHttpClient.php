@@ -50,9 +50,9 @@ class ProviderHttpClient extends HttpClient
         } catch (HttpClientException $exception) {
             if ('log.httpClient.unexpectedStatusCode' === $exception->getLogMessage()) {
                 throw new ProviderException($this->logsCollector->addLogCritical($exception->getLogMessage(), $exception->getLogMessageVariables()));
-            } else {
-                throw new ProviderException($this->logsCollector->addLogError($exception->getLogMessage(), $exception->getLogMessageVariables()));
             }
+
+            throw new ProviderException($this->logsCollector->addLogError($exception->getLogMessage(), $exception->getLogMessageVariables()));
         }
     }
 }

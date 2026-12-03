@@ -70,7 +70,7 @@ trait SecurityHelperTrait
     protected function applyUserAccessTagsQueryModification(QueryBuilder $queryBuilder, string $alias, string $accessTagsQueryApendix = ''): void
     {
         if (!$this->isAllDevicesGranted()) {
-            $queryBuilder->andWhere(':accessTags MEMBER OF '.$alias.'.accessTags'.' '.$accessTagsQueryApendix);
+            $queryBuilder->andWhere(':accessTags MEMBER OF '.$alias.'.accessTags '.$accessTagsQueryApendix);
             $queryBuilder->setParameter('accessTags', $this->getUser()->getAccessTags());
         }
     }
@@ -259,9 +259,10 @@ trait SecurityHelperTrait
         }
 
         if ($this->isGranted('ROLE_SMARTEMS')) {
-            if (!$object?->getDeviceType()) {
+            if (!$object->getDeviceType()) {
                 return false;
             }
+
             $hasAccessToAllSecretsUsedAsVariables = true;
 
             foreach ($object->getDeviceType()->getDeviceTypeSecrets() as $deviceTypeSecret) {

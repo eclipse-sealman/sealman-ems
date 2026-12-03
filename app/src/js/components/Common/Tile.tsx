@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { TranslateVariablesInterface } from "@arteneo/forge";
 import { Box, Paper, Typography } from "@mui/material";
-import { Link, To } from "react-router-dom";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import { Link, To } from "react-router";
 
 interface TileProps {
     title: string;

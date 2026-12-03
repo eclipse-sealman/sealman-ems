@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     Checkbox,
     CheckboxProps,
@@ -20,10 +19,11 @@ import {
     SelectEnum,
     Text,
 } from "@arteneo/forge";
+import { FormikValues, getIn } from "formik";
+import React from "react";
+import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 import { radiusAuthenticationProtocol, radiusUserRole, RadiusUserRoleType } from "~app/entities/Configuration/enums";
 import { showAndRequireOnTrue, showOnTrue } from "~app/utilities/fields";
-import { FormikValues, getIn } from "formik";
-import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 
 const roleVpnEndpointDevicesSupported = (radiusUserRole: RadiusUserRoleType) => {
     if (radiusUserRole === "vpn" || radiusUserRole === "smartemsVpn") {

@@ -36,6 +36,7 @@ class IsGrantedOrTest extends AbstractTestCase
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceAuthenticationFixtures::class,
             TestFixtures\User\DeviceManagementFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

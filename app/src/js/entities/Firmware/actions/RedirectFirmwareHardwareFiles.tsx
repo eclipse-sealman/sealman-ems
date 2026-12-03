@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultButtonLink, ResultButtonLinkProps } from "@arteneo/forge";
 import { MemoryOutlined } from "@mui/icons-material";
+import React from "react";
 
 type RedirectFirmwareHardwareFilesProps = Omit<ResultButtonLinkProps, "to">;
 

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AddOutlined, MemoryOutlined } from "@mui/icons-material";
 import { Box, Tooltip } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { FirmwareOptionsInterface } from "~app/entities/Firmware/definitions";
 

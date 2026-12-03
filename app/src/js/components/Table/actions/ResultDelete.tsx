@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import _ from "lodash";
-import { DeleteOutlined } from "@mui/icons-material";
 import { ResultInterface, mergeEndpointCustomizer, Optional } from "@arteneo/forge";
+import { DeleteOutlined } from "@mui/icons-material";
+import _ from "lodash";
+import React from "react";
 import ResultButtonDialogAlertBoldConfirm, {
     ResultButtonDialogAlertBoldConfirmProps,
 } from "~app/components/Table/actions/ResultButtonDialogAlertBoldConfirm";

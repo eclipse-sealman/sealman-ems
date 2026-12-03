@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Multiselect, Optional, OptionInterface } from "@arteneo/forge";
-import { useImportFile } from "~app/contexts/ImportFile";
+import React from "react";
 import FormColumn, { FormColumnProps } from "~app/components/Table/columns/FormColumn";
+import { useImportFile } from "~app/contexts/ImportFile";
 
 type ImportFileRowLabelsColumnProps = Optional<FormColumnProps, "formProps">;
 

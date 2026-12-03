@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getFields, RadioFalseTrue, Text } from "@arteneo/forge";
 import { FormikValues } from "formik";
+import React from "react";
 import TextareaWithClickEnable from "~app/components/Form/fields/TextareaWithClickEnable";
 import TextWithObfuscatedValue from "~app/components/Form/fields/TextWithObfuscatedValue";
 

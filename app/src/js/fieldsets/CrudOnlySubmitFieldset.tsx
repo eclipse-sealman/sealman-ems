@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField } from "@arteneo/forge";
 import { Box } from "@mui/material";
+import React from "react";
 import CrudFormViewOnlySubmit, { CrudFormViewOnlySubmitProps } from "~app/views/CrudFormViewOnlySubmit";
 
 interface CrudOnlySubmitFieldsetProps extends Omit<CrudFormViewOnlySubmitProps, "children"> {

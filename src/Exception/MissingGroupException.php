@@ -17,9 +17,6 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
 
 class MissingGroupException extends AuthenticationException
 {
-    /**
-     * {@inheritdoc}
-     */
     public function getMessageKey(): string
     {
         return 'Missing group attibute.';

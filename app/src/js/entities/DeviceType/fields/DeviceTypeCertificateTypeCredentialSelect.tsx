@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
 import { OptionInterface, OptionsType, Select, SelectProps } from "@arteneo/forge";
+import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
+import React from "react";
 import { useDeepCompareEffectNoCheck } from "use-deep-compare-effect";
 
 interface DeviceTypeCertificateTypeCredentialSelectProps extends Omit<SelectProps, "options"> {
@@ -42,7 +42,7 @@ const DeviceTypeCertificateTypeCredentialSelect = ({
                         } else {
                             return certificateTypes.find(
                                 (requiredCertificateType) =>
-                                    requiredCertificateType.id === certificateType.certificateType
+                                    requiredCertificateType.id === certificateType.certificateType,
                             );
                         }
                     }

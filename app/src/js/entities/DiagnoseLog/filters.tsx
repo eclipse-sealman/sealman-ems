@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { DateTimeFromFilter, DateTimeToFilter, getFields, SelectEnumFilter } from "@arteneo/forge";
-import { logLevel } from "~app/enums/LogLevel";
-import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
+import React from "react";
 import DeviceFilter from "~app/components/Table/filters/DeviceFilter";
+import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
+import { logLevel } from "~app/enums/LogLevel";
 
 const filters = {
     logLevel: <SelectEnumFilter {...{ enum: logLevel }} />,

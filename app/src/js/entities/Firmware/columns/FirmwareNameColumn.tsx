@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { Box } from "@mui/material";
 import { getIn } from "formik";
+import React from "react";
 import FirmwareHardwareFilesIcon from "~app/entities/Firmware/components/FirmwareHardwareFilesIcon";
 
 const FirmwareNameColumn = ({ result, columnName, path }: ColumnPathInterface) => {

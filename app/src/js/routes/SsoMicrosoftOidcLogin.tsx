@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box } from "@mui/material";
-import { KeyboardArrowLeftOutlined } from "@mui/icons-material";
 import { Button, useHandleCatch, useLoader } from "@arteneo/forge";
+import { KeyboardArrowLeftOutlined } from "@mui/icons-material";
+import { Box } from "@mui/material";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { useSearchParams } from "react-router-dom";
-import { useUser } from "~app/contexts/User";
-import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
+import React from "react";
+import { useSearchParams } from "react-router";
 import CircularLoader from "~app/components/Layout/CircularLoader";
+import LayoutAuthentication from "~app/components/Layout/LayoutAuthentication";
+import { useUser } from "~app/contexts/User";
 
 const SsoMicrosoftOidcLogin = () => {
     const [searchParams] = useSearchParams();

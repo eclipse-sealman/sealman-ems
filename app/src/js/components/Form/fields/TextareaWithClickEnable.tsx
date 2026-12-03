@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     IconButtonDialogAlert,
     DialogButtonClose,
@@ -18,6 +17,7 @@ import {
     TranslateVariablesInterface,
 } from "@arteneo/forge";
 import { EditOutlined } from "@mui/icons-material";
+import React from "react";
 
 interface TextareaWithClickEnableProps extends TextareaProps {
     confirmationLabel: string;

@@ -18,11 +18,16 @@ namespace App\Validator\Constraints;
 use App\Service\UploadManager;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class TusPrivateKeyValidator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof TusPrivateKey) {
+            throw new UnexpectedTypeException($constraint, TusPrivateKey::class);
+        }
+
         if (!$value) {
             return;
         }

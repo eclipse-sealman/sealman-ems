@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getFields, RadioEnum, Text, RadioFalseTrue } from "@arteneo/forge";
-import { totpAlgorithm, totpWindow, totpSecretLength } from "~app/entities/Configuration/enums";
 import { FormikValues, useFormikContext } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import { totpAlgorithm, totpWindow, totpSecretLength } from "~app/entities/Configuration/enums";
 
 const TotpWindowHelp = () => {
     const { t } = useTranslation();
@@ -38,7 +38,7 @@ const TotpWindowHelp = () => {
                         t("help.totpWindowInterval1", {
                             totpWindowLabel: t(totpWindow.getLabel("1")),
                             interval: tokenKeyRegeneration,
-                        })
+                        }),
                     )}
                     <br />
                     {highlightSelected(
@@ -47,7 +47,7 @@ const TotpWindowHelp = () => {
                             totpWindowLabel: t(totpWindow.getLabel("3")),
                             intervalStart: -tokenKeyRegeneration,
                             intervalFinish: 2 * tokenKeyRegeneration,
-                        })
+                        }),
                     )}
                     <br />
                     {highlightSelected(
@@ -56,7 +56,7 @@ const TotpWindowHelp = () => {
                             totpWindowLabel: t(totpWindow.getLabel("5")),
                             intervalStart: -2 * tokenKeyRegeneration,
                             intervalFinish: 3 * tokenKeyRegeneration,
-                        })
+                        }),
                     )}
                 </>
             ) : (

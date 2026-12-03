@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getFields } from "@arteneo/forge";
 import { UploadSingleInputFile } from "@arteneo/forge-uppy";
+import React from "react";
 import { uppyTusOptions } from "~app/utilities/uppy";
 
 const fields = {

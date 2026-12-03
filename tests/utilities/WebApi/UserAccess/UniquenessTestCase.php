@@ -71,14 +71,9 @@ class UniquenessTestCase
 
     public static function getDataElementName(NonAccessibleEndpointDevice|AccessibleEndpointDevice $element): string
     {
-        if ($element instanceof NonAccessibleEndpointDevice) {
-            return 'Non-accessible [action = '.$element->action->value.']';
-        }
-
-        if ($element instanceof AccessibleEndpointDevice) {
-            return 'Accessible [action = '.$element->action->value.']';
-        }
-
-        throw new \LogicException('Unsupported element');
+        return match (true) {
+            $element instanceof NonAccessibleEndpointDevice => 'Non-accessible [action = '.$element->action->value.']',
+            $element instanceof AccessibleEndpointDevice => 'Accessible [action = '.$element->action->value.']',
+        };
     }
 }

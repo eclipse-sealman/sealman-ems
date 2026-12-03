@@ -9,24 +9,24 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
+import React from "react";
 import List, { ListProps } from "~app/components/Crud/List";
-import { ImportFileInterface } from "~app/entities/ImportFile/definitions";
-import getColumns from "~app/entities/ImportFileRow/uploadedColumns";
 import BatchButtonExpand from "~app/components/Table/toolbar/BatchButtonExpand";
+import { ImportFileInterface } from "~app/entities/ImportFile/definitions";
+import BatchAccessTagsAdd from "~app/entities/ImportFileRow/toolbar/BatchAccessTagsAdd";
+import BatchAccessTagsDelete from "~app/entities/ImportFileRow/toolbar/BatchAccessTagsDelete";
 import BatchDisable from "~app/entities/ImportFileRow/toolbar/BatchDisable";
 import BatchEnable from "~app/entities/ImportFileRow/toolbar/BatchEnable";
+import BatchLabelsAdd from "~app/entities/ImportFileRow/toolbar/BatchLabelsAdd";
+import BatchLabelsDelete from "~app/entities/ImportFileRow/toolbar/BatchLabelsDelete";
 import BatchReinstallConfig1 from "~app/entities/ImportFileRow/toolbar/BatchReinstallConfig1";
 import BatchReinstallConfig2 from "~app/entities/ImportFileRow/toolbar/BatchReinstallConfig2";
 import BatchReinstallConfig3 from "~app/entities/ImportFileRow/toolbar/BatchReinstallConfig3";
-import BatchAccessTagsAdd from "~app/entities/ImportFileRow/toolbar/BatchAccessTagsAdd";
-import BatchAccessTagsDelete from "~app/entities/ImportFileRow/toolbar/BatchAccessTagsDelete";
+import BatchTemplateChange from "~app/entities/ImportFileRow/toolbar/BatchTemplateChange";
 import BatchVariableAdd from "~app/entities/ImportFileRow/toolbar/BatchVariableAdd";
 import BatchVariableDelete from "~app/entities/ImportFileRow/toolbar/BatchVariableDelete";
-import BatchTemplateChange from "~app/entities/ImportFileRow/toolbar/BatchTemplateChange";
-import BatchLabelsAdd from "~app/entities/ImportFileRow/toolbar/BatchLabelsAdd";
-import BatchLabelsDelete from "~app/entities/ImportFileRow/toolbar/BatchLabelsDelete";
+import getColumns from "~app/entities/ImportFileRow/uploadedColumns";
 
 interface TableImportFileRowUploadedProps extends Optional<ListProps, "endpointPrefix" | "columns"> {
     importFile: ImportFileInterface;

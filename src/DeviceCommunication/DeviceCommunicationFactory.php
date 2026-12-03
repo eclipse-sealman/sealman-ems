@@ -23,6 +23,7 @@ use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\RouterTrait;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Matcher\RequestMatcherInterface;
 use Symfony\Component\Routing\RouteCollection;
 use Symfony\Contracts\Service\Attribute\Required;
 
@@ -36,7 +37,7 @@ class DeviceCommunicationFactory
      */
     protected $container;
 
-    protected null|RouteCollection $routeCollection = null;
+    protected ?RouteCollection $routeCollection = null;
     protected array $deviceTypeRouteNames = [];
 
     #[Required]
@@ -80,43 +81,29 @@ class DeviceCommunicationFactory
         switch ($communicationProcedureName) {
             case CommunicationProcedure::NONE->value:
                 return $this->container->get('App\DeviceCommunication\EmptyCommunication');
-                break;
             case CommunicationProcedure::NONE_SCEP->value:
                 return $this->container->get('App\DeviceCommunication\EmptyScepCommunication');
-                break;
             case CommunicationProcedure::NONE_VPN->value:
                 return $this->container->get('App\DeviceCommunication\EmptyVpnCommunication');
-                break;
             case CommunicationProcedure::ROUTER_ONE_CONFIG->value:
                 return $this->container->get('App\DeviceCommunication\RouterOneConfigCommunication');
-                break;
             case CommunicationProcedure::ROUTER->value:
                 return $this->container->get('App\DeviceCommunication\RouterCommunication');
-                break;
             case CommunicationProcedure::ROUTER_DSA->value:
                 return $this->container->get('App\DeviceCommunication\RouterDsaCommunication');
-                break;
             case CommunicationProcedure::FLEXEDGE->value:
                 return $this->container->get('App\DeviceCommunication\FlexEdgeCommunication');
-                break;
             case CommunicationProcedure::SGGATEWAY->value:
                 return $this->container->get('App\DeviceCommunication\SgGatewayCommunication');
-                break;
             case CommunicationProcedure::VPNCONTAINERCLIENT->value:
                 return $this->container->get('App\DeviceCommunication\VpnContainerClientCommunication');
-                break;
             case CommunicationProcedure::EDGEGATEWAY->value:
                 return $this->container->get('App\DeviceCommunication\EdgeGatewayCommunication');
-                break;
             case CommunicationProcedure::EDGEGATEWAY_WITH_VPNCONTAINERCLIENT->value:
                 return $this->container->get('App\DeviceCommunication\EdgeGatewayWithVpnContainerClientCommunication');
-                break;
             default:
                 return $this->container->get('App\DeviceCommunication\EmptyCommunication');
-                break;
         }
-
-        return $this->container->get('App\DeviceCommunication\EmptyCommunication');
     }
 
     public function getDeviceTypeRouteNames(): array
@@ -164,7 +151,7 @@ class DeviceCommunicationFactory
 
     public function getRequestedDeviceType(Request $request): ?DeviceType
     {
-        $matchedRoute = $this->router->matchRequest($request);
+        $matchedRoute = $this->matchRequest($request);
         if (!$matchedRoute || !isset($matchedRoute['_route'])) {
             return null;
         }
@@ -194,7 +181,7 @@ class DeviceCommunicationFactory
 
     public function getRequestedDevice(Request $request): ?Device
     {
-        $matchedRoute = $this->router->matchRequest($request);
+        $matchedRoute = $this->matchRequest($request);
         if (!$matchedRoute || !isset($matchedRoute['_route'])) {
             return null;
         }
@@ -224,6 +211,16 @@ class DeviceCommunicationFactory
         }
 
         return $communicationProcedure->getRequestedDevice($request);
+    }
+
+    protected function matchRequest(Request $request): array
+    {
+        // matching a request is more powerful than matching a URL path + context, so try that first
+        if ($this->router instanceof RequestMatcherInterface) {
+            return $this->router->matchRequest($request);
+        }
+
+        return $this->router->match($request->getPathInfo());
     }
 
     public function getDeviceTypeBySlug(string $slug): ?DeviceType

@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { List, ListItem, ListItemButton, ListItemIcon, ListItemText, MenuItem } from "@mui/material";
+import { usePopupState, bindHover, bindMenu } from "material-ui-popup-state/hooks";
+import HoverMenu from "material-ui-popup-state/HoverMenu";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { List, ListItem, ListItemButton, ListItemIcon, ListItemText, MenuItem } from "@mui/material";
-import { Link, useLocation } from "react-router-dom";
-import HoverMenu from "material-ui-popup-state/HoverMenu";
-import { usePopupState, bindHover, bindMenu } from "material-ui-popup-state/hooks";
-import { isLocationActive } from "~app/utilities/location";
-import { SidebarNodeProps } from "~app/components/Layout/SidebarNode";
+import { Link, useLocation } from "react-router";
 import CollapsedSidebarChildNode from "~app/components/Layout/CollapsedSidebarChildNode";
+import { SidebarNodeProps } from "~app/components/Layout/SidebarNode";
 import { useUser } from "~app/contexts/User";
+import { isLocationActive } from "~app/utilities/location";
 
 const CollapsedSidebarNode = ({ label, to, active, icon, children = [], ...roleCheckerProps }: SidebarNodeProps) => {
     const { isAccessGranted } = useUser();
@@ -35,13 +35,13 @@ const CollapsedSidebarNode = ({ label, to, active, icon, children = [], ...roleC
 
     if (hasTo && children.length > 0) {
         throw new Error(
-            "CollapsedSidebarNode component: Passing both 'to' and 'active' props or 'children' prop is not supported"
+            "CollapsedSidebarNode component: Passing both 'to' and 'active' props or 'children' prop is not supported",
         );
     }
 
     if (!hasTo && children.length === 0) {
         throw new Error(
-            "CollapsedSidebarNode component: Passing 'to' and 'active' props or 'children' prop is required"
+            "CollapsedSidebarNode component: Passing 'to' and 'active' props or 'children' prop is required",
         );
     }
 

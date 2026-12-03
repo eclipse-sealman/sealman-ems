@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { OptionInterface, SelectApi, SelectApiProps, SelectRenderInputProps } from "@arteneo/forge";
-import { Box } from "@mui/system";
 import { InputAdornment, TextField } from "@mui/material";
+import { Box } from "@mui/system";
+import React from "react";
 import FirmwareHardwareFilesIcon from "~app/entities/Firmware/components/FirmwareHardwareFilesIcon";
 import { FirmwareOptionsInterface } from "~app/entities/Firmware/definitions";
 

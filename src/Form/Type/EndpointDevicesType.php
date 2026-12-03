@@ -76,35 +76,29 @@ class EndpointDevicesType extends AbstractType
                 $id = $endpointDevice->getId();
                 $included = array_key_exists($id, $data);
 
-                $injectData = false;
-                if (!$hasAccess && $included) {
+                if ($included) {
                     // ! Crucial for security
                     // Data has to be injected so validator has correct data
                     // Endpoint device should NOT be injected
-                    $injectData = true;
                     // Mark as overridden (data is injected, user has no access)
                     $parent->getOverriddenEndpointDevices()->add($endpointDevice);
                 }
 
-                if (!$hasAccess && !$included) {
-                    // Inject both data and endpoint device
-                    $injectData = true;
+                if (!$included) {
                     // Mark as injected (data is injected, user has access)
                     $parent->getInjectedEndpointDevices()->add($endpointDevice);
                 }
 
-                if ($injectData) {
-                    // Data structure based on App\Form\DeviceEndpointDeviceType
-                    $data[$id] = [
-                        'name' => $endpointDevice->getName(),
-                        'accessTags' => $endpointDevice->getAccessTags()->map(function ($accessTag) {
-                            return $accessTag->getId();
-                        })->toArray(),
-                        'physicalIp' => $endpointDevice->getPhysicalIp(),
-                        'virtualIpHostPart' => $endpointDevice->getVirtualIpHostPart(),
-                        'description' => $endpointDevice->getDescription(),
-                    ];
-                }
+                // Data structure based on App\Form\DeviceEndpointDeviceType
+                $data[$id] = [
+                    'name' => $endpointDevice->getName(),
+                    'accessTags' => $endpointDevice->getAccessTags()->map(function ($accessTag) {
+                        return $accessTag->getId();
+                    })->toArray(),
+                    'physicalIp' => $endpointDevice->getPhysicalIp(),
+                    'virtualIpHostPart' => $endpointDevice->getVirtualIpHostPart(),
+                    'description' => $endpointDevice->getDescription(),
+                ];
             }
 
             $event->setData($data);

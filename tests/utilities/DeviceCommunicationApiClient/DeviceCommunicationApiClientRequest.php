@@ -16,8 +16,8 @@ declare(strict_types=1);
 namespace Tests\Utilities\DeviceCommunicationApiClient;
 
 use App\Enum\CommunicationProcedure;
-use Tests\Utilities\DeviceCommunicationApiClient\Enum\DeviceCommunicationRequestTypeEnum;
 use Tests\Utilities\ApiClient\ApiClientRequest;
+use Tests\Utilities\DeviceCommunicationApiClient\Enum\DeviceCommunicationRequestTypeEnum;
 
 class DeviceCommunicationApiClientRequest extends ApiClientRequest
 {
@@ -77,32 +77,32 @@ class DeviceCommunicationApiClientRequest extends ApiClientRequest
     }
 
     public function mergeWith(
-    ?DeviceCommunicationRequestTypeEnum $requestType = null,
-    ?CommunicationProcedure $communicationProcedure = null,
-    ?string $uri = null,
-    ?string $method = null,
-    array $parameters = [],
-    array $uriParameters = [],
-    array $variables = [],
-    array $asserts = [],
-    ?string $entityClass = null,
-    ?bool $provide = null,
-    ?bool $requestJson = null,
-    ?bool $responseJson = null,
-): self {
+        ?DeviceCommunicationRequestTypeEnum $requestType = null,
+        ?CommunicationProcedure $communicationProcedure = null,
+        ?string $uri = null,
+        ?string $method = null,
+        array $parameters = [],
+        array $uriParameters = [],
+        array $variables = [],
+        array $asserts = [],
+        ?string $entityClass = null,
+        ?bool $provide = null,
+        ?bool $requestJson = null,
+        ?bool $responseJson = null,
+    ): self {
         return new self(
-        requestType: $requestType ?? $this->requestType,
-        communicationProcedure: $communicationProcedure ?? $this->communicationProcedure,
-        uri: $uri ?? $this->uri,
-        method: $method ?? $this->method,
-        parameters: array_merge($this->parameters, $parameters),
-        uriParameters: array_merge($this->uriParameters, $uriParameters),
-        variables: array_merge($this->variables, $variables),
-        asserts: array_merge($this->asserts, $asserts),
-        entityClass: $entityClass ?? $this->entityClass,
-        provide: $provide ?? $this->provide,
-        requestJson: $requestJson ?? $this->requestJson,
-        responseJson: $responseJson ?? $this->responseJson,
-    );
+            requestType: $requestType ?? $this->requestType,
+            communicationProcedure: $communicationProcedure ?? $this->communicationProcedure,
+            uri: $uri ?? $this->uri,
+            method: $method ?? $this->method,
+            parameters: array_merge($this->parameters, $parameters),
+            uriParameters: array_merge($this->uriParameters, $uriParameters),
+            variables: array_merge($this->variables, $variables),
+            asserts: array_merge($this->asserts, $asserts),
+            entityClass: $entityClass ?? $this->entityClass,
+            provide: $provide ?? $this->provide,
+            requestJson: $requestJson ?? $this->requestJson,
+            responseJson: $responseJson ?? $this->responseJson,
+        );
     }
 }

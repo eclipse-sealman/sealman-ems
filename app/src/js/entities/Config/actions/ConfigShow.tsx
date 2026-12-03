@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ButtonProps, ColumnActionInterface } from "@arteneo/forge";
+import React from "react";
+import ResultDialogMonaco from "~app/components/Table/actions/ResultDialogMonaco";
 import { ConfigInterface } from "~app/entities/Config/definitions";
 import { getFormatConfig } from "~app/entities/Config/utilities";
-import ResultDialogMonaco from "~app/components/Table/actions/ResultDialogMonaco";
 
 type ConfigShowProps = ColumnActionInterface & ButtonProps;
 

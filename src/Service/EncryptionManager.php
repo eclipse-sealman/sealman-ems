@@ -26,7 +26,7 @@ class EncryptionManager
         return hash('crc32b', $decryptedText);
     }
 
-    public function decrypt(string $text): string
+    public function decrypt(string $text): string|false
     {
         $ivlen = openssl_cipher_iv_length(self::CIPHER);
 
@@ -46,6 +46,8 @@ class EncryptionManager
         $contentExploded = explode('-----', $cleanContent);
 
         for ($key = 2; $key < count($contentExploded); $key += 4) {
+            // Keep isset as is
+            /** @phpstan-ignore isset.offset */
             $certContent = isset($contentExploded[$key]) ? $contentExploded[$key] : '';
             // Leave last 64 or less signs
             // floor() returns the next lowest integer value (as float) by rounding down num if necessary.

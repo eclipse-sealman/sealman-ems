@@ -28,7 +28,7 @@ class CommunicationLogDeny extends AbstractApiObjectDeny
 
     public function customDataValuesDeny(CommunicationLog $object): ?string
     {
-        if (!$object->getDeviceType()->getHasCustomData()) {
+        if (!$object->getDeviceType()?->getHasCustomData()) {
             return 'accessDenied';
         }
 

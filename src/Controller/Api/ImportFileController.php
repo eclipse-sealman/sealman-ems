@@ -107,6 +107,6 @@ class ImportFileController extends AbstractApiController
     {
         $object = $this->find($id, ImportFileDeny::IMPORT_NEXT_ROW);
 
-        return $this->importDeviceManager->importNext($object);
+        $this->importDeviceManager->importNext($object);
     }
 }

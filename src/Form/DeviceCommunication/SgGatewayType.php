@@ -35,7 +35,7 @@ class SgGatewayType extends AbstractType
             'data_class' => SgGatewayModel::class,
             'csrf_protection' => false,
             'allow_extra_fields' => true,
-            //Validation groups provided in controller
+            // Validation groups provided in controller
         ]);
     }
 }

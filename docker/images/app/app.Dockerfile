@@ -9,23 +9,13 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-ARG BACKEND_REGISTRY_IMAGE
-ARG BACKEND_VERSION
-ARG FRONTEND_REGISTRY_IMAGE
-ARG FRONTEND_VERSION
-ARG SCEP_REGISTRY_IMAGE
-ARG SCEP_VERSION
+ARG REGISTRY_IMAGE
+ARG VERSION
 
-FROM ${FRONTEND_REGISTRY_IMAGE}:${FRONTEND_VERSION} AS frontend
-FROM ${SCEP_REGISTRY_IMAGE}:${SCEP_VERSION} AS scep
+FROM ${REGISTRY_IMAGE}-frontend:${VERSION} AS frontend
+FROM ${REGISTRY_IMAGE}-scep:${VERSION} AS scep
 
-FROM ${BACKEND_REGISTRY_IMAGE}:${BACKEND_VERSION}
-
-# An ARG instruction goes out of scope at the end of the build stage where it was defined. FROM defines new build stage
-ARG APP_VERSION
-
-LABEL version=${APP_VERSION}
-LABEL description="SEALMAN EMS v${APP_VERSION}"
+FROM ${REGISTRY_IMAGE}-backend:${VERSION}
 
 # Copy compiled frontend into current container
 COPY --from=frontend "/var/www/application/public/app" "/var/www/application/public/app"
@@ -35,17 +25,17 @@ COPY --from=frontend "/var/www/application/licenses/javascript-licenses.csv" "/v
 COPY --from=scep "/var/www/application/bin/scep" "/var/www/application/bin/scep"
 
 COPY /docker/images/app/assets /
-
+# git tracks only one permission bit which is the owners executable bit. Ensure that logrotate.conf is NOT detected as potentially dangerous mode
 RUN chmod 644 /etc/logrotate.d/logrotate.conf
+
 # Default logrotate for nginx is invalid for alpine. It has fixed and included in our logrotate.conf
 RUN rm /etc/logrotate.d/nginx
 
 COPY /docker/images/app/entrypoint.sh /
-RUN chmod +x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+# Set s6-overlay as entrypoint 
+CMD ["/init"]
 
-ENV APP_VERSION=$APP_VERSION
 WORKDIR /var/www/application
 EXPOSE 80 443 18443

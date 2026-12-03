@@ -222,6 +222,11 @@ class UserController extends AbstractApiController
             $hashedPassword = $this->userPasswordHasher->hashPassword($object, $plainPassword);
             $object->setPassword($hashedPassword);
 
+            // By design system will not disable force password change automatically - admin can use Edit functionality to disable it if needed.
+            if ($form->has('forcePasswordChange') && $form->get('forcePasswordChange')->getData()) {
+                $object->setForcePasswordChange(true);
+            }
+
             $this->entityManager->persist($object);
             $this->entityManager->flush();
 

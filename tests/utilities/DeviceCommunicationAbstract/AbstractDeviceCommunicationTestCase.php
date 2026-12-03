@@ -24,7 +24,6 @@ use App\Service\PkiProviderFactory;
 use App\Service\VpnProviderFactory;
 use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
-use Tests\Utilities\ApiClient\ApiClient;
 use Tests\Utilities\DeviceCommunicationAbstract\Trait\AbstractDeviceCommunication\AssertionsTrait;
 use Tests\Utilities\DeviceCommunicationAbstract\Trait\AbstractDeviceCommunication\EntitiesHandlingTrait;
 use Tests\Utilities\DeviceCommunicationAbstract\Trait\AbstractDeviceCommunication\ServiceProxyTrait;
@@ -106,13 +105,16 @@ class AbstractDeviceCommunicationTestCase extends AbstractTestCase
     /**
      * Get the API client for device communication endpoints.
      */
-    public function getApiClient(): ApiClient
+    public function getApiClient(): DeviceCommunicationApiClient
     {
         if (null === $this->apiClient) {
             $this->apiClient = new DeviceCommunicationApiClient($this);
         }
 
-        return $this->apiClient;
+        /** @var DeviceCommunicationApiClient $apiClient */
+        $apiClient = $this->apiClient;
+
+        return $apiClient;
     }
 
     /**
@@ -124,6 +126,7 @@ class AbstractDeviceCommunicationTestCase extends AbstractTestCase
             'prod',
             TestFixtures\Configuration\ScepFixtures::class,
             TestFixtures\Configuration\VpnFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

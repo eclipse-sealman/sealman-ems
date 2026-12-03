@@ -72,4 +72,8 @@ interface GsmEntityInterface
     public function getCellularUptimeSeconds2(): ?int;
 
     public function setCellularUptimeSeconds2(?int $cellularUptimeSeconds2);
+
+    public function getNetworkGeneration(): ?string;
+
+    public function setNetworkGeneration(?string $networkGeneration);
 }

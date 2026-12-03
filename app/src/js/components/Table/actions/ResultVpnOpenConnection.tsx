@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ResultButtonDialogAlertConfirm,
     ResultButtonDialogAlertConfirmProps,
@@ -17,8 +16,9 @@ import {
     Optional,
 } from "@arteneo/forge";
 import { LinkOutlined } from "@mui/icons-material";
-import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
+import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
 
 type ResultVpnOpenConnectionProps = Optional<ResultButtonDialogAlertConfirmProps, "dialogProps"> &
     EntityButtonInterface;

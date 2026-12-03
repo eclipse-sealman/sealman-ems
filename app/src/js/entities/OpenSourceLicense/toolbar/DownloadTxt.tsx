@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ButtonDownload, ButtonDownloadProps, Optional } from "@arteneo/forge";
 import { DownloadOutlined } from "@mui/icons-material";
+import React from "react";
 
 type DownloadTxtProps = Optional<ButtonDownloadProps, "endpoint">;
 

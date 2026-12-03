@@ -36,7 +36,7 @@ const icon = new Enum(
         "deviceHub",
         "search",
     ],
-    "enum.deviceType.icon."
+    "enum.deviceType.icon.",
 );
 export { icon };
 
@@ -50,20 +50,20 @@ const authenticationMethod = new Enum(
         "mTls",
         "mTlsScep",
     ],
-    "enum.deviceType.authenticationMethod."
+    "enum.deviceType.authenticationMethod.",
 );
 export { authenticationMethod };
 
 const credentialsSource = new Enum(
     ["user", "secret", "both", "userIfSecretMissing"],
-    "enum.deviceType.credentialsSource."
+    "enum.deviceType.credentialsSource.",
 );
 export { credentialsSource };
 
 type FirmwareVersionSchemaType = "anySchema" | "egOsSchema" | "semanticVersioning" | "vSemanticVersioning";
 const firmwareVersionSchema = new Enum(
     ["anySchema", "egOsSchema", "semanticVersioning", "vSemanticVersioning"],
-    "enum.deviceType.firmwareVersionSchema."
+    "enum.deviceType.firmwareVersionSchema.",
 );
 export { firmwareVersionSchema, FirmwareVersionSchemaType };
 
@@ -95,6 +95,6 @@ const communicationProcedure = new Enum(
         "vpnContainerClient",
         "edgeGatewayWithVpnContainerClient",
     ],
-    "enum.deviceType.communicationProcedure."
+    "enum.deviceType.communicationProcedure.",
 );
 export { communicationProcedure, CommunicationProcedureType };

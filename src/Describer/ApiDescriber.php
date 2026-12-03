@@ -45,6 +45,8 @@ class ApiDescriber implements RouteDescriberInterface
             // #/components/responses/401 is defined in config/packages/nelmio_api_doc.yaml
             $response = Util::createChild($operation, OA\Response::class, ['response' => 401, 'ref' => '#/components/responses/401']);
 
+            // Inaccurate type by Nelmio
+            // @phpstan-ignore identical.alwaysFalse
             if (Generator::UNDEFINED === $operation->responses) {
                 $operation->responses = [$response];
             } else {
@@ -65,6 +67,8 @@ class ApiDescriber implements RouteDescriberInterface
             // #/components/responses/403 is defined in config/packages/nelmio_api_doc.yaml
             $response = Util::createChild($operation, OA\Response::class, ['response' => 403, 'ref' => '#/components/responses/403']);
 
+            // Inaccurate type by Nelmio
+            // @phpstan-ignore identical.alwaysFalse
             if (Generator::UNDEFINED === $operation->responses) {
                 $operation->responses = [$response];
             } else {
@@ -85,6 +89,8 @@ class ApiDescriber implements RouteDescriberInterface
             // #/components/responses/409 is defined in config/packages/nelmio_api_doc.yaml
             $response = Util::createChild($operation, OA\Response::class, ['response' => 409, 'ref' => '#/components/responses/409']);
 
+            // Inaccurate type by Nelmio
+            // @phpstan-ignore identical.alwaysFalse
             if (Generator::UNDEFINED === $operation->responses) {
                 $operation->responses = [$response];
             } else {
@@ -95,6 +101,8 @@ class ApiDescriber implements RouteDescriberInterface
 
     protected function findResponse(OA\Operation $operation, string|int $response): ?OA\Response
     {
+        // Inaccurate type by Nelmio
+        // @phpstan-ignore identical.alwaysFalse
         if (Generator::UNDEFINED === $operation->responses) {
             return null;
         }

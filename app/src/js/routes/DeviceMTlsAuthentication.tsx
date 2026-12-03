@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { KeyOutlined } from "@mui/icons-material";
 import { FormikValues } from "formik";
-import getColumns from "~app/entities/DeviceMTlsAuthentication/columns";
-import getFilters from "~app/entities/DeviceMTlsAuthentication/filters";
-import getFields from "~app/entities/DeviceMTlsAuthentication/fields";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
+import getColumns from "~app/entities/DeviceMTlsAuthentication/columns";
+import getFields from "~app/entities/DeviceMTlsAuthentication/fields";
+import getFilters from "~app/entities/DeviceMTlsAuthentication/filters";
 
 const DeviceMTlsAuthentication = () => {
     const columns = getColumns();
@@ -32,6 +32,8 @@ const DeviceMTlsAuthentication = () => {
 
         if (_values.crlType !== "url") {
             delete _values.certificateCrlUrl;
+            delete _values.certificateCrlUrlTimeout;
+            delete _values.certificateCrlUrlVerifyServerSslCertificate;
         }
 
         return _values;
@@ -51,6 +53,8 @@ const DeviceMTlsAuthentication = () => {
                     fields,
                     initialValues: {
                         crlType: "none",
+                        certificateCrlUrlTimeout: 5,
+                        certificateCrlUrlVerifyServerSslCertificate: true,
                     },
                     changeSubmitValues: changeSubmitValues,
                 },

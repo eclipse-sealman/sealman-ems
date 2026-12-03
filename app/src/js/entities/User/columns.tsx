@@ -9,24 +9,25 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, getColumns } from "@arteneo/forge";
-import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
-import ResultChangePassword from "~app/components/Table/actions/ResultChangePassword";
-import ResultResetTotpSecret from "~app/entities/User/actions/ResultResetTotpSecret";
-import ResultResetLoginAttempts from "~app/entities/User/actions/ResultResetLoginAttempts";
-import ResultVpnDownloadConfig from "~app/components/Table/actions/ResultVpnDownloadConfig";
-import CertificateColumn from "~app/components/Table/columns/CertificateColumn";
-import Enable from "~app/entities/User/actions/Enable";
-import Disable from "~app/entities/User/actions/Disable";
-import EnabledColumn from "~app/entities/User/columns/EnabledColumn";
+import React from "react";
 import CertificatesExpand from "~app/components/Table/actions/CertificatesExpand";
+import ResultChangePassword from "~app/components/Table/actions/ResultChangePassword";
+import ResultVpnDownloadConfig from "~app/components/Table/actions/ResultVpnDownloadConfig";
+import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
+import CertificateColumn from "~app/components/Table/columns/CertificateColumn";
+import Disable from "~app/entities/User/actions/Disable";
+import Enable from "~app/entities/User/actions/Enable";
+import ResultResetLoginAttempts from "~app/entities/User/actions/ResultResetLoginAttempts";
+import ResultResetTotpSecret from "~app/entities/User/actions/ResultResetTotpSecret";
+import EnabledColumn from "~app/entities/User/columns/EnabledColumn";
 import UsernameColumn from "~app/entities/User/columns/UsernameColumn";
 
 const columns = {
     username: <UsernameColumn />,
     certificate: <CertificateColumn disableSorting certificateCategory={"technicianVpn"} />,
     enabled: <EnabledColumn disableSorting />,
+    forcePasswordChange: <BooleanColumn />,
     disablePasswordExpire: <BooleanColumn />,
     tooManyFailedLoginAttempts: <BooleanColumn />,
     totpEnabled: <BooleanColumn />,

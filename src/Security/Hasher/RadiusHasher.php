@@ -19,29 +19,20 @@ use Symfony\Component\PasswordHasher\LegacyPasswordHasherInterface;
 
 class RadiusHasher implements LegacyPasswordHasherInterface
 {
-    /**
-     * {@inheritdoc}
-     */
     public function needsRehash(string $hashedPassword): bool
     {
         // Radius doesn't handle passwords in application database
         return false;
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function hash(string $plainPassword, null|string $salt = null): string
+    public function hash(string $plainPassword, ?string $salt = null): string
     {
         // Radius doesn't handle passwords in application database
         // This value will not work with any other hashing algorithms
         return 'RADIUS';
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function verify(string $hashedPassword, string $plainPassword, null|string $salt = null): bool
+    public function verify(string $hashedPassword, string $plainPassword, ?string $salt = null): bool
     {
         // If Radius user password will be verified by standard credentials check it will fail
         // only RadiusCheckCredentialsSubscriber will check radius credentials properly

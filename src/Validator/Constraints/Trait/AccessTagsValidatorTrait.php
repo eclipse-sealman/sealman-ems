@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 namespace App\Validator\Constraints\Trait;
 
+use App\Entity\Traits\AccessTagsInterface;
 use App\Entity\Traits\InjectedAccessTagsInterface;
 use App\Service\Helper\AuthorizationCheckerTrait;
 use App\Service\Helper\UserTrait;
@@ -28,6 +29,10 @@ trait AccessTagsValidatorTrait
     {
         if (!$protocol instanceof InjectedAccessTagsInterface) {
             throw new \Exception('validateAccessTags supports only object that implements '.InjectedAccessTagsInterface::class);
+        }
+
+        if (!$protocol instanceof AccessTagsInterface) {
+            throw new \Exception('validateAccessTags supports only object that implements '.AccessTagsInterface::class);
         }
 
         $count = 0;

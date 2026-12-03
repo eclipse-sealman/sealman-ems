@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField } from "@arteneo/forge";
 import { Box } from "@mui/material";
+import React from "react";
 import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
 
 interface ConfigurationRadiusFieldsetProps extends Omit<CrudFormViewProps, "children"> {

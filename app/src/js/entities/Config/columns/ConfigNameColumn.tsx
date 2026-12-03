@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { Box } from "@mui/material";
 import { getIn } from "formik";
+import React from "react";
 import { getFeatureName } from "~app/entities/Config/utilities";
 
 const ConfigNameColumn = ({ result, columnName, path }: ColumnPathInterface) => {

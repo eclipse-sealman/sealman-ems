@@ -20,6 +20,7 @@ use App\Entity\DeviceType;
 use App\Enum\FirmwareVersionSchema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 use Tests\Utilities\ApiClient\ApiClientAssert;
 use Tests\Utilities\WebApi\FirmwareUpdatePath\FirmwareUpdatePathTrait;
@@ -37,6 +38,7 @@ class DeviceTypeTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             ProdFixtures\DeviceTypeFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

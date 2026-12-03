@@ -1,0 +1,33 @@
+# Copyright (c) 2025 Contributors to the Eclipse Foundation.
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+
+parameters:
+    level: 4
+    ignoreErrors:
+        -
+            message: '#Call to an undefined method App\\Model\\ResponseModel|Symfony\\Component\\HttpFoundation\\Response#'
+            path: src/DeviceCommunication/*
+        # PHPStan doctrine extension solves it, but adds more errors to fix, leave as is until doctrine extension is installed and errors fixed
+        -
+            message: '#Call to an undefined method Doctrine\\ORM\\EntityRepository::findTechnicianVpn\(\)#'
+            path: src/*
+        # PHPStan doctrine extension solves it, but adds more errors to fix, leave as is until doctrine extension is installed and errors fixed
+        -
+            message: '#Call to an undefined method Doctrine\\ORM\\EntityRepository::findDeviceVpn\(\)#'
+            path: src/*
+    paths:
+        - bin/
+        - config/
+        - migrations/
+        - public/
+        - src/
+        - templates/
+        - tests/

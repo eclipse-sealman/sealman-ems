@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ContentCopyOutlined } from "@mui/icons-material";
-import CopyToClipBoard from "react-copy-to-clipboard";
 import { Button, ButtonProps, TranslateVariablesInterface, useSnackbar } from "@arteneo/forge";
+import { ContentCopyOutlined } from "@mui/icons-material";
+import React from "react";
+import CopyToClipBoard from "react-copy-to-clipboard";
 
 interface ButtonCopyToClipboardProps extends Omit<ButtonProps, "onCopy"> {
     text: string;

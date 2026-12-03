@@ -15,7 +15,7 @@ import { DisplayRowsInterface } from "~app/components/Display/Display";
 export const pickRows = (
     names: undefined | string[],
     skipNames: undefined | string[],
-    rows: DisplayRowsInterface
+    rows: DisplayRowsInterface,
 ): DisplayRowsInterface => {
     const _rows: DisplayRowsInterface = {};
     const rowNames = typeof names === "undefined" ? Object.keys(rows) : names;

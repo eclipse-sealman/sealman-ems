@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getFields, RadioEnum, RadioFalseTrue, Text } from "@arteneo/forge";
+import React from "react";
 import { routerIdentifier } from "~app/entities/Configuration/enums";
 import { showAndRequireOnTrue } from "~app/utilities/fields";
 

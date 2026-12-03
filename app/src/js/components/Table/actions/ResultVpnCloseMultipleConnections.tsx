@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ButtonDialogBatchFormMultiAlertFieldset,
     ButtonDialogBatchFormMultiAlertFieldsetProps,
@@ -21,6 +20,7 @@ import {
     useTable,
 } from "@arteneo/forge";
 import { LinkOffOutlined } from "@mui/icons-material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useDetails } from "~app/contexts/Details";
 

@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { HistoryOutlined } from "@mui/icons-material";
+import React from "react";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import Table from "~app/components/Table/components/Table";
 import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
 import getColumns from "~app/entities/MaintenanceLog/columns";
 import getFilters from "~app/entities/MaintenanceLog/filters";
-import Table from "~app/components/Table/components/Table";
 
 const logsConfiguration: DashboardTileInterface = {
     title: "logs",

@@ -74,6 +74,7 @@ class Scenario3Test extends AbstractTestCase
             TestFixtures\Configuration\ScepFixtures::class,
             TestFixtures\Configuration\VpnFixtures::class,
             TestFixtures\Configuration\DisablePasswordRequirementsFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -358,7 +359,7 @@ class Scenario3Test extends AbstractTestCase
                 'id' => $deviceIds['device1'],
             ],
             asserts: fn () => [
-                 Assert::RESPONSE_404,
+                Assert::RESPONSE_404,
             ],
         );
 
@@ -369,7 +370,7 @@ class Scenario3Test extends AbstractTestCase
                 'id' => $endpointDeviceIds['ed3'],
             ],
             asserts: fn () => [
-                 Assert::RESPONSE_404,
+                Assert::RESPONSE_404,
             ],
         );
 

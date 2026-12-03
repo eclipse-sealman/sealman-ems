@@ -28,12 +28,12 @@ class JWTUserProvider implements PayloadAwareUserProviderInterface
     /**
      * @deprecated since 2.12, implement loadUserByIdentifierAndPayload() instead.
      */
-    public function loadUserByUsernameAndPayload(string $username, array $payload = []): UserInterface
+    public function loadUserByUsernameAndPayload(string $username, array $payload = []): User
     {
         return $this->loadUserByIdentifierAndPayload($username, $payload);
     }
 
-    public function loadUserByIdentifierAndPayload(string $identifier, array $payload = []): UserInterface
+    public function loadUserByIdentifierAndPayload(string $identifier, array $payload = []): User
     {
         $user = $this->loadUserByIdentifier($identifier);
 
@@ -48,7 +48,7 @@ class JWTUserProvider implements PayloadAwareUserProviderInterface
         return $user;
     }
 
-    public function loadUserByIdentifier(string $identifier): UserInterface
+    public function loadUserByIdentifier(string $identifier): User
     {
         $user = $this->getRepository(User::class)->findOneBy(['username' => $identifier]);
 

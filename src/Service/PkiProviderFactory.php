@@ -39,7 +39,7 @@ class PkiProviderFactory
     public function getProvider(?Certificate $certificate = null, ?CertificateType $certificateType = null): PkiProviderInterface
     {
         if (null === $certificate && null === $certificateType) {
-            throw new \LogsException('Either $certificate or $certificateType must be provided.');
+            throw new LogsException('Either $certificate or $certificateType must be provided.');
         }
 
         if (null === $certificateType) {

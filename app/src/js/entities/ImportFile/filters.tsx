@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     DateTimeFromFilter,
     DateTimeToFilter,
@@ -18,6 +17,7 @@ import {
     SelectEnumFilter,
     TextFilter,
 } from "@arteneo/forge";
+import React from "react";
 import { status } from "~app/entities/ImportFile/enums";
 
 const filters = {

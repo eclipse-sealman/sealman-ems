@@ -9,14 +9,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-ARG CORE_REGISTRY_IMAGE
-ARG CORE_VERSION
-ARG COMPOSER_REGISTRY_IMAGE
-ARG COMPOSER_VERSION
+ARG REGISTRY_IMAGE
+ARG VERSION
 
-FROM ${COMPOSER_REGISTRY_IMAGE}:${COMPOSER_VERSION} AS composer
+FROM ${REGISTRY_IMAGE}-composer:${VERSION} AS composer
 
-FROM ${CORE_REGISTRY_IMAGE}:${CORE_VERSION}
+FROM ${REGISTRY_IMAGE}-core:${VERSION}
 
 # Copy leverages .dockerignore to copy ONLY necessary files
 COPY . /var/www/application
@@ -24,14 +22,15 @@ COPY . /var/www/application
 WORKDIR /var/www/application
 
 RUN --mount=type=bind,from=composer,source=/var/www/html/composer.phar,target=/usr/local/bin/composer \
-    export COMPOSER_ALLOW_SUPERUSER=1; \
-    composer install --no-cache --no-dev --optimize-autoloader; \
+    export COMPOSER_ALLOW_SUPERUSER=1 && \
+    composer install --no-cache --no-dev --optimize-autoloader && \
+    mkdir -p /var/www/application/var/log /var/www/application/var/cache && \
     chown -R www-data:www-data \
     /var/www/application/var/log \
     /var/www/application/var/cache \
     /var/www/application/public \
     /var/www/application/private \
-    /var/lib/nginx; \
-    php bin/console --no-debug app:licenses:composer-dump; \
+    /var/lib/nginx && \
+    php bin/console --no-debug app:licenses:composer-dump && \
     # Remove var/cache/* as it was populated by running bin/console command
     rm -rf /var/www/application/var/cache/*

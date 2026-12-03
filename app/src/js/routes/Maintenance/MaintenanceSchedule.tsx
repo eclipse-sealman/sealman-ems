@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { EventRepeatOutlined } from "@mui/icons-material";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
 import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
-import getFilters from "~app/entities/MaintenanceSchedule/filters";
 import getColumns from "~app/entities/MaintenanceSchedule/columns";
 import getFields from "~app/entities/MaintenanceSchedule/fields";
-import Builder from "~app/components/Crud/Builder";
+import getFilters from "~app/entities/MaintenanceSchedule/filters";
 
 const maintenanceScheduleConfiguration: DashboardTileInterface = {
     title: "maintenanceSchedule",

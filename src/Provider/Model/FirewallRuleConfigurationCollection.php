@@ -27,6 +27,14 @@ class FirewallRuleConfigurationCollection extends \IteratorIterator
         return parent::current();
     }
 
+    public function getInnerIterator(): \ArrayIterator
+    {
+        /** @var \ArrayIterator $innerIterator */
+        $innerIterator = parent::getInnerIterator();
+
+        return $innerIterator;
+    }
+
     public function add(FirewallRuleConfiguration $firewallRuleConfiguration): void
     {
         $this->getInnerIterator()->append($firewallRuleConfiguration);

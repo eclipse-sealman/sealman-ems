@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, FieldsInterface } from "@arteneo/forge";
+import React from "react";
 
 const fields: FieldsInterface = {
     externalUrl: <Text {...{ required: true }} />,

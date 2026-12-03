@@ -71,8 +71,8 @@ trait VpnContainerClientCommunicationTrait
 
         $path = $deviceType->getValidRoutePrefix().'/register';
         $defaults = [
-                '_controller' => $controllerName.'::registerAction',
-            ];
+            '_controller' => $controllerName.'::registerAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -87,8 +87,8 @@ trait VpnContainerClientCommunicationTrait
 
         $path = $deviceType->getValidRoutePrefix().'/configuration/{uuid}';
         $defaults = [
-                '_controller' => $controllerName.'::configurationAction',
-            ];
+            '_controller' => $controllerName.'::configurationAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -103,8 +103,8 @@ trait VpnContainerClientCommunicationTrait
 
         $path = $deviceType->getValidRoutePrefix().'/send/logs/{uuid}';
         $defaults = [
-                '_controller' => $controllerName.'::sendLogsAction',
-            ];
+            '_controller' => $controllerName.'::sendLogsAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -228,7 +228,7 @@ trait VpnContainerClientCommunicationTrait
         return null;
     }
 
-    protected function initilizeVpnContainerClientEndpoint(DeviceType $deviceType, Request $request, ?VpnContainerClientModel $vpnContainerClientModel, null|string $uuid = null): Response|ResponseModel|null
+    protected function initilizeVpnContainerClientEndpoint(DeviceType $deviceType, Request $request, ?VpnContainerClientModel $vpnContainerClientModel, ?string $uuid = null): Response|ResponseModel|null
     {
         $this->setDeviceType($deviceType);
         $this->setRequest($request);
@@ -389,7 +389,7 @@ trait VpnContainerClientCommunicationTrait
         }
 
         // Keeping autorenew before checks, so in case of unforseen errors proper error will be responded
-        $this->processAutoRenewCertificates();
+        $this->processVpnContainerClientAutoRenewCertificates();
 
         $certificate = $this->getCertificateByType($this->getDevice(), $deviceVpnCertificateType);
         if (!$certificate || !$certificate->hasCertificate()) {
@@ -430,6 +430,12 @@ trait VpnContainerClientCommunicationTrait
     public function processVpnContainerClientAutoGenerationOrRenewDeviceSecrets(): void
     {
         $this->processAutoGenerationOrRenewDeviceSecrets();
+    }
+
+    // Method is separated from main flow to allow easier override especially in EdgeGatewayWithVpnContainerClientCommunication
+    public function processVpnContainerClientAutoRenewCertificates(): bool
+    {
+        return $this->processAutoRenewCertificates();
     }
 
     protected function prepareConfiguration()
@@ -527,9 +533,9 @@ trait VpnContainerClientCommunicationTrait
         if ($this->getDevice()->getDeviceType()->getIsEndpointDevicesAvailable()) {
             foreach ($this->getDevice()->getEndpointDevices() as $endpointDevice) {
                 $config[] = [
-                'source' => $endpointDevice->getVirtualIp(),
-                'destination' => $endpointDevice->getPhysicalIp(),
-            ];
+                    'source' => $endpointDevice->getVirtualIp(),
+                    'destination' => $endpointDevice->getPhysicalIp(),
+                ];
             }
         }
 
@@ -610,9 +616,9 @@ trait VpnContainerClientCommunicationTrait
     {
         return !(
             // Empty lines
-            preg_match('/^\n+|^[\t\s]*\n+/m', $line) ||
+            preg_match('/^\n+|^[\t\s]*\n+/m', $line)
             // Lines with comments
-            preg_match('/^#/m', $line)
+            || preg_match('/^#/m', $line)
         );
     }
 

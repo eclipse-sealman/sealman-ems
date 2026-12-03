@@ -17,11 +17,16 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class DeviceLockValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof DeviceLock) {
+            throw new UnexpectedTypeException($constraint, DeviceLock::class);
+        }
+
         // Skip new devices
         if (!$protocol->getId()) {
             return;

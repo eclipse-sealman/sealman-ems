@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Box, CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import React from "react";
 import { Helmet } from "react-helmet";
 import { useTranslation } from "react-i18next";
-import { Box, CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import theme from "~app/theme";
-import favicon from "~images/favicon.png";
-import appleTouchIcon from "~images/apple-touch-icon.png";
 import ErrorContent from "~app/components/ErrorContent";
 import { MicrosoftOidcCredentialType, SingleSignOnType } from "~app/entities/Configuration/enums";
+import theme from "~app/theme";
+import appleTouchIcon from "~images/apple-touch-icon.png";
+import favicon from "~images/favicon.png";
 
 interface ConfigurationContextInterface {
     maintenanceMode: boolean;
@@ -148,7 +148,7 @@ const ConfigurationProvider = ({ children }: ConfigurationProviderProps) => {
             complexityParts.push(
                 t("passwordComplexity.passwordBlockReuseOldPasswordCount", {
                     count: passwordBlockReuseOldPasswordCount,
-                })
+                }),
             );
         }
 

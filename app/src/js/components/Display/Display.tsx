@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button } from "@arteneo/forge";
 import { KeyboardDoubleArrowDownOutlined, KeyboardDoubleArrowUpOutlined } from "@mui/icons-material";
+import React from "react";
 import DisplayRow from "~app/components/Display/DisplayRow";
 import { DisplayRowTitleProps } from "~app/components/Display/DisplayRowTitle";
 import DisplayWrapper from "~app/components/Display/DisplayWrapper";

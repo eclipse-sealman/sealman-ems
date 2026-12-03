@@ -9,20 +9,20 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BuildOutlined } from "@mui/icons-material";
 import { Box } from "@mui/material";
+import React from "react";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
 import Tile from "~app/components/Common/Tile";
+import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
+import { backupCreateConfiguration } from "~app/routes/Maintenance/BackupCreate";
+import { backupForUpdateCreateConfiguration } from "~app/routes/Maintenance/BackupForUpdateCreate";
+import { backupUploadConfiguration } from "~app/routes/Maintenance/BackupUpload";
 import { jobsConfiguration } from "~app/routes/Maintenance/Jobs";
 import { logsConfiguration } from "~app/routes/Maintenance/Logs";
-import { maintenanceScheduleConfiguration } from "~app/routes/Maintenance/MaintenanceSchedule";
-import { backupUploadConfiguration } from "~app/routes/Maintenance/BackupUpload";
-import { backupCreateConfiguration } from "~app/routes/Maintenance/BackupCreate";
-import { restoreCreateConfiguration } from "~app/routes/Maintenance/RestoreCreate";
-import { backupForUpdateCreateConfiguration } from "~app/routes/Maintenance/BackupForUpdateCreate";
 import { maintenanceModeConfiguration } from "~app/routes/Maintenance/MaintenanceMode";
-import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
+import { maintenanceScheduleConfiguration } from "~app/routes/Maintenance/MaintenanceSchedule";
+import { restoreCreateConfiguration } from "~app/routes/Maintenance/RestoreCreate";
 
 const Dashboard = () => {
     const titlePrefix = "route.title.maintenance.";

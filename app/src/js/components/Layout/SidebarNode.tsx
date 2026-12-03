@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { ExpandLessOutlined, ExpandMoreOutlined } from "@mui/icons-material";
+import { Collapse, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Collapse, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
-import { ExpandLessOutlined, ExpandMoreOutlined } from "@mui/icons-material";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import SidebarChildNode, { SidebarChildNodeProps } from "~app/components/Layout/SidebarChildNode";
-import { isLocationActive } from "~app/utilities/location";
 import { useSidebar } from "~app/contexts/Sidebar";
 import { RoleCheckerProps, useUser } from "~app/contexts/User";
+import { isLocationActive } from "~app/utilities/location";
 
 interface SidebarNodeProps extends RoleCheckerProps {
     label: string;
@@ -37,7 +37,7 @@ const SidebarNode = ({ label, to, active, icon, children = [], ...roleCheckerPro
 
     if (hasTo && children.length > 0) {
         throw new Error(
-            "SidebarNode component: Passing both 'to' and 'active' props or 'children' prop is not supported"
+            "SidebarNode component: Passing both 'to' and 'active' props or 'children' prop is not supported",
         );
     }
 

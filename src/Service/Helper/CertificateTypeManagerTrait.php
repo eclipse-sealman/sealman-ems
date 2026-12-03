@@ -18,6 +18,8 @@ namespace App\Service\Helper;
 use App\Service\CertificateTypeManager;
 use Symfony\Contracts\Service\Attribute\Required;
 
+// Unused trait keep for consistency
+/** @phpstan-ignore trait.unused */
 trait CertificateTypeManagerTrait
 {
     /**

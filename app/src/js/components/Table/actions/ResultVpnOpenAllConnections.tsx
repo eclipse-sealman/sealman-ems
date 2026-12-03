@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ColumnActionPathInterface,
     useTable,
@@ -20,6 +19,7 @@ import {
     Optional,
 } from "@arteneo/forge";
 import { LinkOutlined } from "@mui/icons-material";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 
 type ResultVpnOpenAllConnectionsProps = Optional<ButtonDialogBatchAlertConfirmMultiProps, "dialogProps"> &
@@ -51,7 +51,7 @@ const ResultVpnOpenAllConnections = ({ result, dialogProps, ...props }: ResultVp
             // I need to include information whether this result is an endpoint device to determine the endpoint
             type: "endpointDevice",
             ...endpointDevice,
-        }))
+        })),
     );
 
     return (

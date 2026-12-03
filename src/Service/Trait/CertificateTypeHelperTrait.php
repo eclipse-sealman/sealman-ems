@@ -97,10 +97,6 @@ trait CertificateTypeHelperTrait
 
     protected function hasDeviceTypeDeviceVpnCertificate(DeviceType $deviceType): bool
     {
-        if (!$deviceType->getCertificateTypes()) {
-            return false;
-        }
-
         foreach ($deviceType->getCertificateTypes() as $deviceTypeCertificateType) {
             if (CertificateCategory::DEVICE_VPN == $deviceTypeCertificateType->getCertificateType()->getCertificateCategory()) {
                 return true;
@@ -171,11 +167,11 @@ trait CertificateTypeHelperTrait
             return $availableCertificateTypes;
         }
 
+        // Keep for readability
+        // @phpstan-ignore instanceof.alwaysTrue
         if ($object instanceof User) {
             return $this->getAvailableCertificateTypesForCertificateEntity(CertificateEntity::USER);
         }
-
-        return [];
     }
 
     protected function getAvailableCertificateTypesForCertificateEntity(CertificateEntity $certificateEntity): array|Collection

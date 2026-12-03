@@ -71,6 +71,7 @@ class AuditLogTest extends AbstractTestCase
             ProdFixtures\UserFixtures::class,
             TestFixtures\Configuration\VpnFixtures::class,
             TestFixtures\User\AdminFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -1200,7 +1201,7 @@ class AuditLogTest extends AbstractTestCase
             'cellularUptime1' => $cellularUptime1,
             'cellularUptimeSeconds1' => UptimeConverter::convertToSeconds($cellularUptime1),
         ], [
-            'cellularUptimeSeconds1' => $newCellularUptime1,
+            'cellularUptime1' => $newCellularUptime1,
             'cellularUptimeSeconds1' => UptimeConverter::convertToSeconds($newCellularUptime1),
         ]);
 
@@ -1212,7 +1213,7 @@ class AuditLogTest extends AbstractTestCase
 
         $change = $this->findChange(Device::class, $id);
         $this->assertChange($change, AuditLogChangeType::DELETE, [
-            'cellularUptimeSeconds1' => $newCellularUptime1,
+            'cellularUptime1' => $newCellularUptime1,
             'cellularUptimeSeconds1' => UptimeConverter::convertToSeconds($newCellularUptime1),
         ]);
     }

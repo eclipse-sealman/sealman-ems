@@ -28,7 +28,7 @@ class DigestData
         $this->header = $header;
         preg_match_all('/(\w+)=("((?:[^"\\\\]|\\\\.)+)"|([^\s,$]+))/', $header, $matches, PREG_SET_ORDER);
         foreach ($matches as $match) {
-            if (isset($match[1]) && isset($match[3])) {
+            if (isset($match[3])) {
                 $this->elements[$match[1]] = isset($match[4]) ? $match[4] : $match[3];
             }
         }
@@ -60,12 +60,11 @@ class DigestData
             throw new BadCredentialsException(sprintf('Response realm name "%s" does not match system realm name of "%s".', $this->elements['realm'], $expectedRealm));
         }
 
-        if (false === $nonceAsPlainText = base64_decode($this->elements['nonce'])) {
+        if (false === $nonceAsPlainText = base64_decode($this->elements['nonce'], true)) {
             throw new BadCredentialsException(sprintf('Nonce is not encoded in Base64; received nonce "%s".', $this->elements['nonce']));
         }
 
         $nonceTokens = explode(':', $nonceAsPlainText);
-
         if (2 !== count($nonceTokens)) {
             throw new BadCredentialsException(sprintf('Nonce should have yielded two tokens but was "%s".', $nonceAsPlainText));
         }

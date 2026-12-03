@@ -109,7 +109,7 @@ class EdgeGatewayModel
     /**
      * Config content.
      */
-    private null|string|array $config = null;
+    private string|array|null $config = null;
 
     public function getRegistrationId(): ?string
     {
@@ -251,12 +251,12 @@ class EdgeGatewayModel
         $this->commandStatusErrorMessage = $commandStatusErrorMessage;
     }
 
-    public function getConfig(): null|string|array
+    public function getConfig(): string|array|null
     {
         return $this->config;
     }
 
-    public function setConfig(null|string|array $config)
+    public function setConfig(string|array|null $config)
     {
         $this->config = $config;
     }

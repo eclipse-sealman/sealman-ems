@@ -19,15 +19,22 @@ use App\Entity\CommunicationLog;
 use App\Entity\Device;
 use App\Entity\DeviceSecret;
 use App\Entity\DeviceType;
+use App\Entity\DeviceTypeCustomDataMapping;
 use App\Entity\Traits\CommunicationEntityInterface;
 use App\Entity\Traits\FirmwareStatusEntityInterface;
 use App\Entity\Traits\GsmEntityInterface;
 use App\Model\FieldRequirementsModel;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouteCollection;
 
 interface DeviceCommunicationInterface
 {
     public function setDeviceType(?DeviceType $deviceType);
+
+    /**
+     * Sets current device.
+     */
+    public function setDevice(?Device $device);
 
     // Should device while downloading firmware provide authentication as in regular communication
     public function isFirmwareSecured(): bool;
@@ -49,7 +56,7 @@ interface DeviceCommunicationInterface
 
     public function getDeviceSecretVariables(bool $decryptSecretValues = false, bool $createLogs = true): array;
 
-    public function getDeviceSecretValueEncodedVariables(DeviceSecret $deviceSecret, null|string $decryptedSecretValue = null, bool $createLogs = true): array;
+    public function getDeviceSecretValueEncodedVariables(DeviceSecret $deviceSecret, ?string $decryptedSecretValue = null, bool $createLogs = true): array;
 
     public function getCommunicationProcedureRequirementsRequired(): array;
 
@@ -103,4 +110,30 @@ interface DeviceCommunicationInterface
     public function fillVersionFirmware3(FirmwareStatusEntityInterface $entity): FirmwareStatusEntityInterface;
 
     public function fillCommunicationData(CommunicationEntityInterface $entity): CommunicationEntityInterface;
+
+    /**
+     * Method generates unique uuid for device (unique in deviceType group).
+     */
+    public function getDeviceTypeUniqueUuid(): ?string;
+
+    /**
+     * Method generates unique hashIdentifier for device.
+     */
+    public function getDeviceUniqueHashIdentifier(): ?string;
+
+    /**
+     * Method provides device by checking request - method is specifically used during authentication, before controller is executed.
+     */
+    public function getRequestedDevice(Request $request): ?Device;
+
+    /**
+     * Method provides list of device predefined variables.
+     * CertificateType variables are listing variables for all certificateTypes (this increases limit enforced by validator - no need to filter CertificateTypes).
+     */
+    public function getAllPredefinedDeviceVariableNames(bool $createLogs = true): array;
+
+    /**
+     * List of fields with dynamic requirements to use in DeviceTypeValidator.
+     */
+    public function getPropertiesWithFieldRequirements(): array;
 }

@@ -19,11 +19,16 @@ use Carve\ApiBundle\Helper\Arr;
 use phpseclib3\File\X509;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class X509CrlValidator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof X509Crl) {
+            throw new UnexpectedTypeException($constraint, X509Crl::class);
+        }
+
         if (!$value) {
             return;
         }

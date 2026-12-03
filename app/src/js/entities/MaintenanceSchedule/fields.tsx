@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { OptionInterface, Checkbox, getFields, Select, Text } from "@arteneo/forge";
-import SelectCronSchedule from "~app/components/Form/fields/SelectCronSchedule";
+import React from "react";
 import PasswordWithObfuscatedValue from "~app/components/Form/fields/PasswordWithObfuscatedValue";
+import SelectCronSchedule from "~app/components/Form/fields/SelectCronSchedule";
 
 const dayOfWeekOptions: OptionInterface[] = [
     { id: -1, representation: "selectCronDayOfWeek.any" },

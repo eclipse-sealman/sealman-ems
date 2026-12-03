@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField } from "@arteneo/forge";
 import { Alert, Box, Typography } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface DeviceTypeFieldsetContentProps {

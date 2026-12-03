@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { ResultButtonDialogAlertConfirm, ResultButtonDialogAlertConfirmProps, Optional } from "@arteneo/forge";
+import { CloseOutlined } from "@mui/icons-material";
 import { getIn } from "formik";
 import _ from "lodash";
-import { CloseOutlined } from "@mui/icons-material";
-import { ResultButtonDialogAlertConfirm, ResultButtonDialogAlertConfirmProps, Optional } from "@arteneo/forge";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 
 type DetachProductionProps = Optional<ResultButtonDialogAlertConfirmProps, "dialogProps">;

@@ -20,6 +20,7 @@ use App\Attribute\IsGrantedOr;
 use App\Deny\UserDeny;
 use App\Entity\User;
 use App\Service\Helper\CertificateManagerTrait;
+use App\Service\Helper\UserTrait;
 use App\Trait\ApiCertificatesDownloadCaTrait;
 use App\Trait\ApiCertificatesDownloadCertificateTrait;
 use App\Trait\ApiCertificatesDownloadPkcs12Trait;
@@ -49,6 +50,7 @@ class UserCertificateController extends AbstractApiController
     use ApiCertificatesDownloadPrivateTrait;
     use DenyManagerTrait;
     use CertificateManagerTrait;
+    use UserTrait;
 
     protected function modifyQueryBuilder(QueryBuilder $queryBuilder, string $alias): void
     {

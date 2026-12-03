@@ -189,7 +189,7 @@ trait DeviceRequests
         return new ApiClientRequest(
             uri: '/web/api/device/{id}/generate/config/primary',
             uriParameters: [
-               'id' => '{id}',
+                'id' => '{id}',
             ],
             method: 'GET',
             entityClass: Device::class,
@@ -204,7 +204,7 @@ trait DeviceRequests
         return new ApiClientRequest(
             uri: '/web/api/device/{id}/generate/config/secondary',
             uriParameters: [
-               'id' => '{id}',
+                'id' => '{id}',
             ],
             method: 'GET',
             entityClass: Device::class,
@@ -219,7 +219,7 @@ trait DeviceRequests
         return new ApiClientRequest(
             uri: '/web/api/device/{id}/generate/config/tertiary',
             uriParameters: [
-               'id' => '{id}',
+                'id' => '{id}',
             ],
             method: 'GET',
             entityClass: Device::class,

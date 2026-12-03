@@ -16,11 +16,11 @@ declare(strict_types=1);
 namespace Tests\Utilities\DeviceCommunicationApiClient\Requests;
 
 use App\Enum\CommunicationProcedure;
+use Tests\Utilities\ApiClient\ApiClientAssert as Assert;
+use Tests\Utilities\DeviceCommunicationApiClient\DeviceCommunicationApiClientAssert;
 use Tests\Utilities\DeviceCommunicationApiClient\DeviceCommunicationApiClientRequest;
 use Tests\Utilities\DeviceCommunicationApiClient\Enum\DeviceCommunicationRequestTypeEnum;
 use Tests\Utilities\DeviceCommunicationApiClient\Model\DeviceTypeModel;
-use Tests\Utilities\ApiClient\ApiClientAssert as Assert;
-use Tests\Utilities\DeviceCommunicationApiClient\DeviceCommunicationApiClientAssert;
 
 trait VpnContainerClientRequests
 {
@@ -72,7 +72,7 @@ trait VpnContainerClientRequests
             ->mergeWith(
                 requestType: DeviceCommunicationRequestTypeEnum::DISABLED,
                 variables: [
-                'error' => "VPN Container Client with identifier = '{deviceIdentifier}' is disabled",
+                    'error' => "VPN Container Client with identifier = '{deviceIdentifier}' is disabled",
                 ],
                 asserts: [
                     DeviceCommunicationApiClientAssert::DEVICE_ENTITY_EXISTS_AND_DISABLED,

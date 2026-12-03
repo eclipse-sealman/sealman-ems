@@ -10,11 +10,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { To } from "react-router-dom";
+import { To } from "react-router";
+import { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
 import Tile from "~app/components/Common/Tile";
 import SelectEndpointTiles, { SelectEndpointTilesProps } from "~app/components/Page/SelectEndpointTiles";
 import { DeviceTypeOptionInterface } from "~app/entities/DeviceType/definitions";
-import { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
 
 interface SelectDeviceTypeProps extends Partial<SelectEndpointTilesProps<DeviceTypeOptionInterface>> {
     to: (deviceType: DeviceTypeOptionInterface) => To;

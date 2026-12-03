@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Dialog, DialogProps, Optional } from "@arteneo/forge";
+import React from "react";
 import DialogShowDeviceSecretContent from "~app/components/Dialog/DialogShowDeviceSecretContent";
 
 type DialogShowDeviceSecretProps = Optional<DialogProps, "children" | "title">;

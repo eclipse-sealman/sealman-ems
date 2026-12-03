@@ -14,4 +14,6 @@
 # Allow necessary files
 !.env.test
 !phpunit.xml.dist
+!phpstan.dist.neon
+!.php-cs-fixer.dist.php
 !tests/

@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import * as Yup from "yup";
+import { useForm, OptionsType, FieldInterface, Button, ButtonProps } from "@arteneo/forge";
+import { Close } from "@mui/icons-material";
 import {
     Radio as MuiRadio,
     RadioGroup,
@@ -25,10 +25,10 @@ import {
     IconButton,
     Tooltip,
 } from "@mui/material";
-import { Close } from "@mui/icons-material";
 import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { useForm, OptionsType, FieldInterface, Button, ButtonProps } from "@arteneo/forge";
+import * as Yup from "yup";
 
 interface RadioButtonSpecificProps {
     options: OptionsType;
@@ -44,7 +44,7 @@ interface RadioButtonSpecificProps {
         value: string,
         onChange: () => void,
         values: FormikValues,
-        name: string
+        name: string,
     ) => void;
     formLabelProps?: FormLabelProps;
     radioGroupProps?: RadioGroupProps;

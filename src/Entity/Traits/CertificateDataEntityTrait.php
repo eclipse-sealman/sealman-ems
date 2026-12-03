@@ -21,7 +21,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-
 trait CertificateDataEntityTrait
 {
     #[Groups(['certificate:admin', 'certificate:vpn', 'certificate:smartems', 'certificate:private', AuditableInterface::GROUP])]

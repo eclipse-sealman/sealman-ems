@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, EndpointType, resolveEndpoint, useHandleCatch, useLoader } from "@arteneo/forge";
 import axios from "axios";
+import React from "react";
 import { useDeepCompareEffectNoCheck } from "use-deep-compare-effect";
 
 interface UseEndpointInterface<T> {

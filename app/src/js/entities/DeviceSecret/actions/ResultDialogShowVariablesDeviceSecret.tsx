@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
 import { Button, ColumnActionPathInterface } from "@arteneo/forge";
+import { RemoveRedEyeOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import React from "react";
 import ButtonDialogShowDeviceSecret, {
     ButtonDialogShowDeviceSecretProps,
 } from "~app/components/Common/ButtonDialogShowDeviceSecret";
-import { RemoveRedEyeOutlined } from "@mui/icons-material";
 import DialogShowDeviceSecretVariables from "~app/components/Dialog/DialogShowDeviceSecretVariables";
 
 type ResultDialogShowVariablesDeviceSecretProps = Omit<ButtonDialogShowDeviceSecretProps, "dialogProps"> &

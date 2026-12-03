@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useError } from "@arteneo/forge";
+import React from "react";
 
 const TriggerError404 = () => {
     const { setError } = useError();

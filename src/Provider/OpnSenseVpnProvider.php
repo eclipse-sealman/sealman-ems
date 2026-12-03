@@ -107,12 +107,12 @@ class OpnSenseVpnProvider implements VpnProviderInterface
                 }
 
                 if (
-                    isset($connection['common_name']) &&
-                    is_string($connection['common_name']) &&
-                    !empty($connection['common_name']) &&
-                    isset($connection['virtual_addr']) &&
-                    is_string($connection['virtual_addr']) &&
-                    !empty($connection['virtual_addr'])
+                    isset($connection['common_name'])
+                    && is_string($connection['common_name'])
+                    && !empty($connection['common_name'])
+                    && isset($connection['virtual_addr'])
+                    && is_string($connection['virtual_addr'])
+                    && !empty($connection['virtual_addr'])
                 ) {
                     // if common name and virtual IP address are not provided this is not counted as valid connection
                     $vpnConnectedClient->setCommonName($connection['common_name']);
@@ -362,8 +362,8 @@ class OpnSenseVpnProvider implements VpnProviderInterface
             // '' means 'other' in OPNSense -> OPNSense validation will now require dstbeginport to be set
             $data['srcbeginport'] = $firewallRuleConfiguration->getSourceBeginPort() ? $firewallRuleConfiguration->getSourceBeginPort() : '';
             $data['srcendport'] = $firewallRuleConfiguration->getSourceEndPort() ? $firewallRuleConfiguration->getSourceEndPort() : '';
-            $data['dstbeginport'] = $firewallRuleConfiguration->getDestinatioBeginPort() ? $firewallRuleConfiguration->getDestinatioBeginPort() : '';
-            $data['dstendport'] = $firewallRuleConfiguration->getDestinatioEndPort() ? $firewallRuleConfiguration->getDestinatioEndPort() : '';
+            $data['dstbeginport'] = $firewallRuleConfiguration->getDestinationBeginPort() ? $firewallRuleConfiguration->getDestinationBeginPort() : '';
+            $data['dstendport'] = $firewallRuleConfiguration->getDestinationEndPort() ? $firewallRuleConfiguration->getDestinationEndPort() : '';
         }
 
         $addFirewallRuleResponse = $this->httpClient->post(self::ENDPOINT_FIREWALL_ADD_RULE, $data);
@@ -399,7 +399,7 @@ class OpnSenseVpnProvider implements VpnProviderInterface
      */
     public function deleteFirewallRule(FirewallRuleConfiguration $firewallRuleConfiguration): void
     {
-        if (!$firewallRuleConfiguration->getRuleIndex()) {
+        if (null === $firewallRuleConfiguration->getRuleIndex()) {
             throw new ProviderException($this->addLogError('log.opnSenseVpnProvider.deleteFirewallRule.invalidParameter'));
         }
 

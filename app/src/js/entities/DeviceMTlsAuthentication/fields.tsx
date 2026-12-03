@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { getFields, RadioEnum, RadioFalseTrue, Text, Textarea } from "@arteneo/forge";
 import React from "react";
-import { getFields, RadioEnum, Text, Textarea } from "@arteneo/forge";
 import MultiselectDeviceTypeApi from "~app/components/Form/fields/MultiselectDeviceTypeApi";
 import { crlType } from "~app/entities/DeviceMTlsAuthentication/enums";
-import { showAndRequireOnEqual } from "~app/utilities/fields";
+import { showAndRequireOnEqual, showOnEqual } from "~app/utilities/fields";
 
 const fields = {
     name: <Text {...{ required: true }} />,
@@ -22,6 +22,8 @@ const fields = {
     crlType: <RadioEnum {...{ enum: crlType, required: true, help: true }} />,
     certificateCrl: <Textarea {...{ ...showAndRequireOnEqual("crlType", "pem"), help: true }} />,
     certificateCrlUrl: <Text {...{ ...showAndRequireOnEqual("crlType", "url"), help: true }} />,
+    certificateCrlUrlTimeout: <Text {...{ ...showAndRequireOnEqual("crlType", "url"), help: true }} />,
+    certificateCrlUrlVerifyServerSslCertificate: <RadioFalseTrue {...{ ...showOnEqual("crlType", "url") }} />,
 };
 
 export default getFields(fields);

@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Dialog, DialogProps, Optional, resolveDialogPayload, ResolveDialogPayloadType } from "@arteneo/forge";
-import DialogDiffValuesContent from "~app/entities/AuditLogChange/dialogs/DialogDiffValuesContent";
+import React from "react";
 import ButtonCopyToClipboard from "~app/components/Common/ButtonCopyToClipboard";
+import DialogDiffValuesContent from "~app/entities/AuditLogChange/dialogs/DialogDiffValuesContent";
 
 type InternalDialogDiffValuesProps = Optional<DialogProps, "children" | "title">;
 

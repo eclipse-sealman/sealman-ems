@@ -9,25 +9,25 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Box } from "@mui/material";
+import React from "react";
 import DisplaySurface from "~app/components/Common/DisplaySurface";
-import { DeviceInterface } from "~app/entities/Device/definitions";
-import DeviceDetailsDisplay from "~app/components/Details/Device/DeviceDetailsDisplay";
-import DeviceDefinedVariablesDisplay from "~app/components/Details/Device/DeviceDefinedVariablesDisplay";
-import DevicePredefinedVariablesDisplay from "~app/components/Details/Device/DevicePredefinedVariablesDisplay";
-import TableEndpointDevices from "~app/components/Details/Device/TableEndpointDevices";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
-import TableVpnLogs from "~app/components/Details/Device/TableVpnLogs";
-import TableCommunicationLogs from "~app/components/Details/Device/TableCommunicationLogs";
-import TableConfigLogs from "~app/components/Details/Device/TableConfigLogs";
-import TableDiagnoseLogs from "~app/components/Details/Device/TableDiagnoseLogs";
-import { useUser } from "~app/contexts/User";
-import TableDeviceCommands from "~app/components/Details/Device/TableDeviceCommands";
 import DeviceCertificateDetails from "~app/components/Details/Device/DeviceCertificateDetails";
-import TableDeviceSecrets from "~app/components/Details/Device/TableDeviceSecrets";
 import DeviceCustomDataValuesDisplay from "~app/components/Details/Device/DeviceCustomDataValuesDisplay";
 import DeviceCustomDataVariablesDisplay from "~app/components/Details/Device/DeviceCustomDataVariablesDisplay";
+import DeviceDefinedVariablesDisplay from "~app/components/Details/Device/DeviceDefinedVariablesDisplay";
+import DeviceDetailsDisplay from "~app/components/Details/Device/DeviceDetailsDisplay";
+import DevicePredefinedVariablesDisplay from "~app/components/Details/Device/DevicePredefinedVariablesDisplay";
+import TableCommunicationLogs from "~app/components/Details/Device/TableCommunicationLogs";
+import TableConfigLogs from "~app/components/Details/Device/TableConfigLogs";
+import TableDeviceCommands from "~app/components/Details/Device/TableDeviceCommands";
+import TableDeviceSecrets from "~app/components/Details/Device/TableDeviceSecrets";
+import TableDiagnoseLogs from "~app/components/Details/Device/TableDiagnoseLogs";
+import TableEndpointDevices from "~app/components/Details/Device/TableEndpointDevices";
+import TableVpnLogs from "~app/components/Details/Device/TableVpnLogs";
+import { useUser } from "~app/contexts/User";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface DeviceDetailsProps {
     device: DeviceInterface;

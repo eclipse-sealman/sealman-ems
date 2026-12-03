@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { FormikValues, FormikProps, useFormikContext } from "formik";
-import { Box, FormHelperText, SxProps, Typography } from "@mui/material";
 import { FieldInterface, FieldsInterface, useForm } from "@arteneo/forge";
+import { Box, FormHelperText, SxProps, Typography } from "@mui/material";
+import { FormikValues, FormikProps, useFormikContext } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { CertificateTypeInterface } from "~app/entities/Common/definitions";
 
@@ -24,7 +24,7 @@ interface CertificateTypeCollectionSpecificProps {
     getFieldProps?: (
         fieldName: string,
         certificateType: CertificateTypeInterface,
-        key: string | number
+        key: string | number,
     ) => FieldInterface;
     isRowHidden?: (certificateType: CertificateTypeInterface, key: string | number) => boolean;
 }
@@ -95,7 +95,7 @@ const CertificateTypeCollection = ({
     const resolvedGetFieldProps = (
         fieldName: string,
         certificateType: CertificateTypeInterface,
-        key: string | number
+        key: string | number,
     ) => {
         if (getFieldProps) {
             return getFieldProps(fieldName, certificateType, key);

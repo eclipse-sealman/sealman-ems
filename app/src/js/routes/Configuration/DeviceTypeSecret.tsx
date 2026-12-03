@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { VpnKeyOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/DeviceTypeSecret/columns";
-import getFilters from "~app/entities/DeviceTypeSecret/filters";
-import getFields, { clearSubmitValues } from "~app/entities/DeviceTypeSecret/fields";
-import Builder from "~app/components/Crud/Builder";
-import { FormikValues } from "formik";
-import { useParams } from "react-router-dom";
 import { useHandleCatch, useLoader } from "@arteneo/forge";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
+import { VpnKeyOutlined } from "@mui/icons-material";
 import axios from "axios";
+import { FormikValues } from "formik";
+import React from "react";
+import { useParams } from "react-router";
+import Builder from "~app/components/Crud/Builder";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
+import getColumns from "~app/entities/DeviceTypeSecret/columns";
+import getFields, { clearSubmitValues } from "~app/entities/DeviceTypeSecret/fields";
+import getFilters from "~app/entities/DeviceTypeSecret/filters";
 
 const DeviceTypeSecret = () => {
     const { deviceTypeId } = useParams();

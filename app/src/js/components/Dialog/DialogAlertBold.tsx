@@ -9,9 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Alert, AlertProps, Box } from "@mui/material";
-import { useTranslation } from "react-i18next";
 import {
     Optional,
     Dialog,
@@ -21,6 +18,9 @@ import {
     ResolveDialogPayloadType,
     useDialog,
 } from "@arteneo/forge";
+import { Alert, AlertProps, Box } from "@mui/material";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface DialogAlertBoldProps extends Optional<DialogProps, "children"> {
     label: ResolveDialogPayloadType<string>;
@@ -45,14 +45,14 @@ const DialogAlertBold = ({
     const resolvedLabelVariables = resolveDialogPayload<TranslateVariablesInterface>(
         labelVariables,
         payload,
-        initialized
+        initialized,
     );
 
     const resolvedBoldLabel = resolveDialogPayload<string>(boldLabel, payload, initialized);
     const resolvedBoldLabelVariables = resolveDialogPayload<TranslateVariablesInterface>(
         boldLabelVariables,
         payload,
-        initialized
+        initialized,
     );
 
     return (

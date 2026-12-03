@@ -1,24 +1,36 @@
 {
     "compilerOptions": {
-        "baseUrl": ".",
-        "module": "CommonJS",
-        "target": "ES6",
-        "lib": ["es6", "dom", "es2017"],
-        "sourceMap": true,
-        "allowSyntheticDefaultImports": true,
-        "jsx": "react",
-        "moduleResolution": "node",
-        "resolveJsonModule": true,
-        "esModuleInterop": true,
-        "strict": true,
-        "typeRoots": ["node_modules/@types", "src/js/definitions"],
-        "types": ["node"],
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+        "target": "es2023",
+        "lib": ["ES2023", "DOM"],
+        "module": "esnext",
+        "types": ["vite/client"],
+        "allowArbitraryExtensions": true,
+        "skipLibCheck": true,
+
+        /* Bundler mode */
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true,
+        // TODO Switch to true and fix as soon as time allows
+        "verbatimModuleSyntax": false,
+        "moduleDetection": "force",
+        "noEmit": true,
+        "jsx": "react-jsx",
+
+        /* Linting */
+        // TODO Switch to true and fix as soon as time allows
+        "noUnusedLocals": false,
+        // TODO Switch to true and fix as soon as time allows
+        "noUnusedParameters": false,
+        "erasableSyntaxOnly": true,
+        "noFallthroughCasesInSwitch": true,
+
         "paths": {
-            "~app/*": ["src/js/*"],
-            "~translations/*": ["src/translations/*"],
-            "~assets/*": ["src/assets/*"],
-            "~images/*": ["src/assets/images/*"]
+            "~app/*": ["./src/js/*"],
+            "~translations/*": ["./src/translations/*"],
+            "~assets/*": ["./src/assets/*"],
+            "~images/*": ["./src/assets/images/*"]
         }
     },
-    "include": ["src"]
+    "include": ["./src"]
 }

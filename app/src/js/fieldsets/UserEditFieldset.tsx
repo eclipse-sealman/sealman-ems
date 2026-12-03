@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { FormikValues, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-import { Alert, Box } from "@mui/material";
 import { FieldsInterface, renderField, useForm } from "@arteneo/forge";
-import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
+import { Alert, Box } from "@mui/material";
+import { FormikValues, useFormikContext } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { useUser } from "~app/contexts/User";
+import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
 
 interface UserEditFieldsetProps extends Omit<CrudFormViewProps, "children"> {
     fields: FieldsInterface;

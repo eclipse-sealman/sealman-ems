@@ -45,7 +45,7 @@ class DeviceSecret implements DenyInterface, TimestampableEntityInterface, Blame
     /**
      * Secret value - encoded by encoding algorythm.
      */
-    #[Assert\NotBlank(groups: ['device:common'])]
+    #[Assert\NotBlank(groups: ['deviceSecret:common'])]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $secretValue = null;
 
@@ -54,10 +54,26 @@ class DeviceSecret implements DenyInterface, TimestampableEntityInterface, Blame
     private ?string $decryptedSecretValue = null;
 
     /**
+     * Fallback enabled (depending on configuration might mean fallbackSecretValue or Device Authentication User).
+     */
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private ?bool $fallbackEnabled = false;
+
+    /**
+     * Fallback secret value - encoded by encoding algorythm.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $fallbackSecretValue = null;
+
+    #[Groups(['deviceSecret:fallbackSecret'])]
+    #[SerializedName('secretValue')]
+    private ?string $decryptedFallbackSecretValue = null;
+
+    /**
      * Secret variable encoded variable list.
      */
     // Collection based on VariableValueModel
-    #[Groups(['deviceSecret:secret'])]
+    #[Groups(['deviceSecret:secret', 'deviceSecret:fallbackSecret'])]
     private Collection $encodedVariables;
 
     /**
@@ -201,5 +217,35 @@ class DeviceSecret implements DenyInterface, TimestampableEntityInterface, Blame
     public function setForceRenewal(?bool $forceRenewal)
     {
         $this->forceRenewal = $forceRenewal;
+    }
+
+    public function getFallbackSecretValue(): ?string
+    {
+        return $this->fallbackSecretValue;
+    }
+
+    public function setFallbackSecretValue(?string $fallbackSecretValue)
+    {
+        $this->fallbackSecretValue = $fallbackSecretValue;
+    }
+
+    public function getDecryptedFallbackSecretValue(): ?string
+    {
+        return $this->decryptedFallbackSecretValue;
+    }
+
+    public function setDecryptedFallbackSecretValue(?string $decryptedFallbackSecretValue)
+    {
+        $this->decryptedFallbackSecretValue = $decryptedFallbackSecretValue;
+    }
+
+    public function getFallbackEnabled(): ?bool
+    {
+        return $this->fallbackEnabled;
+    }
+
+    public function setFallbackEnabled(?bool $fallbackEnabled)
+    {
+        $this->fallbackEnabled = $fallbackEnabled;
     }
 }

@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router";
 import { useUser } from "~app/contexts/User";
 
 const RoleChangePasswordRequired = () => {

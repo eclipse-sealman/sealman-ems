@@ -9,12 +9,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box, Divider, ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { Button } from "@arteneo/forge";
-import { usePopupState, bindTrigger, bindMenu } from "material-ui-popup-state/hooks";
 import {
     AccessTimeOutlined,
     BuildOutlined,
@@ -28,10 +23,15 @@ import {
     SettingsOutlined,
     ShieldOutlined,
 } from "@mui/icons-material";
+import { Box, Divider, ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
 import { isValid } from "date-fns";
-import { useUser } from "~app/contexts/User";
+import { usePopupState, bindTrigger, bindMenu } from "material-ui-popup-state/hooks";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { useConfiguration } from "~app/contexts/Configuration";
+import { useUser } from "~app/contexts/User";
 
 const HeaderProfile = () => {
     const { t } = useTranslation();

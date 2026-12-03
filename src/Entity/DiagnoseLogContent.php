@@ -36,7 +36,7 @@ class DiagnoseLogContent
     #[Groups(['representation', 'identification'])]
     public function getRepresentation(): string
     {
-        return (string) ('DiagnoseLogContent');
+        return (string) 'DiagnoseLogContent';
     }
 
     public function __construct()

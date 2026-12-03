@@ -15,11 +15,12 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Traits\BlameableEntityTrait;
 use App\Entity\Traits\BlameableEntityInterface;
+use App\Entity\Traits\BlameableEntityTrait;
 use App\Entity\Traits\CertificateDataEntityTrait;
-use App\Entity\Traits\TimestampableEntityTrait;
+use App\Entity\Traits\CertificateFallbackDataEntityTrait;
 use App\Entity\Traits\TimestampableEntityInterface;
+use App\Entity\Traits\TimestampableEntityTrait;
 use App\Enum\CertificateCategory;
 use App\Model\AuditableInterface;
 use Carve\ApiBundle\Deny\DenyInterface;
@@ -33,6 +34,7 @@ class Certificate implements DenyInterface, TimestampableEntityInterface, Blamea
 {
     use DenyTrait;
     use CertificateDataEntityTrait;
+    use CertificateFallbackDataEntityTrait;
     use TimestampableEntityTrait;
     use BlameableEntityTrait;
 

@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import { ColumnPathInterface } from "@arteneo/forge";
-import { Chip, ChipProps, Tooltip } from "@mui/material";
-import EnumColor from "~app/classes/EnumColor";
-import { useTranslation } from "react-i18next";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { HelpOutlineOutlined } from "@mui/icons-material";
+import { Chip, ChipProps, Tooltip } from "@mui/material";
+import { getIn } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import EnumColor from "~app/classes/EnumColor";
 
 interface EnumColorColumnProps extends ColumnPathInterface {
     enum: EnumColor;

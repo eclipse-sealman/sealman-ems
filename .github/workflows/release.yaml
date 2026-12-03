@@ -69,60 +69,66 @@ jobs:
                   username: ${{ github.repository_owner }}
                   password: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Image "core" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "core" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.core == 'true'
               with:
                   name: "core"
-                  version: "${GITHUB_SHA}"
 
-            - name: Image "composer" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "composer" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.composer == 'true'
               with:
                   name: "composer"
-                  version: "${GITHUB_SHA}"
 
-            - name: Image "scep" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "scep" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.scep == 'true'
               with:
                   name: "scep"
-                  version: "${GITHUB_SHA}"
 
-            - name: Image "backend" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "backend" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.backend == 'true'
               with:
                   name: "backend"
-                  version: "${GITHUB_SHA}"
 
-            - name: Image "frontend" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "frontend" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.frontend == 'true'
               with:
                   name: "frontend"
-                  version: "${GITHUB_SHA}"
+                  version: "dev"
 
-            - name: Image "app" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "app" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.app == 'true'
               with:
                   name: "app"
-                  version: "${GITHUB_SHA}"
 
-            - name: Image "test" - update version and build
-              uses: ./.github/actions/image-build
+            - name: Image "release" - build dev
+              uses: ./.github/actions/image-build-dev
+              if: steps.changes.outputs.app == 'true'
+              with:
+                  name: "release"
+
+            - name: Image "test" - build dev
+              uses: ./.github/actions/image-build-dev
               if: needs.changes.outputs.app == 'true'
               with:
                   name: "test"
-                  version: "${GITHUB_SHA}"
+
+            - name: Run PHPStan
+              uses: ./.github/actions/phpstan
+              if: needs.changes.outputs.app == 'true'
+              with:
+                  version: "dev"
 
             - name: PHPUnit smoke tests
               uses: ./.github/actions/phpunit
               if: needs.changes.outputs.app == 'true'
               with:
-                  version: "${GITHUB_SHA}"
+                  version: "dev"
                   group: "smoke"
 
     release-rc:
@@ -143,54 +149,89 @@ jobs:
                   username: ${{ github.repository_owner }}
                   password: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Image "core" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "core" - build and push
+              uses: ./.github/actions/image-build-push
               if: needs.changes.outputs.core == 'true'
               with:
                   name: "core"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "composer" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "core" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.core == 'false'
+              with:
+                  name: "core"
+
+            - name: Image "composer" - build and push
+              uses: ./.github/actions/image-build-push
               if: needs.changes.outputs.composer == 'true'
               with:
                   name: "composer"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "scep" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "composer" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.composer == 'false'
+              with:
+                  name: "composer"
+
+            - name: Image "scep" - build and push
+              uses: ./.github/actions/image-build-push
               if: needs.changes.outputs.scep == 'true'
               with:
                   name: "scep"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "backend" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "scep" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.scep == 'false'
+              with:
+                  name: "scep"
+
+            - name: Image "backend" - build and push
+              uses: ./.github/actions/image-build-push
               if: needs.changes.outputs.backend == 'true'
               with:
                   name: "backend"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "frontend" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "backend" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.backend == 'false'
+              with:
+                  name: "backend"
+
+            - name: Image "frontend" - build and push
+              uses: ./.github/actions/image-build-push
               if: needs.changes.outputs.frontend == 'true'
               with:
                   name: "frontend"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "app" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "frontend" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.frontend == 'false'
+              with:
+                  name: "frontend"
+
+            - name: Image "app" - build and push
+              uses: ./.github/actions/image-build-push
+              if: needs.changes.outputs.app == 'true'
               with:
                   name: "app"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "test" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "app" - retag
+              uses: ./.github/actions/image-retag
+              if: needs.changes.outputs.app == 'false'
+              with:
+                  name: "app"
+
+            - name: Image "release" - build and push
+              uses: ./.github/actions/image-build-push
+              with:
+                  name: "release"
+
+            - name: Image "test" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "test"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Update deployment versions and git add
+            - name: Update deployment version and git add
               uses: ./.github/actions/deployment-update-add
               with:
                   version: "${{ needs.changes.outputs.version }}"
@@ -225,87 +266,45 @@ jobs:
                   username: ${{ github.repository_owner }}
                   password: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Image "core" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
-              if: needs.changes.outputs.core == 'true'
+            - name: Image "core" - retag
+              uses: ./.github/actions/image-retag
               with:
                   name: "core"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "core" - add tag to existing image, update version and git add
-              uses: ./.github/actions/image-tag
-              if: needs.changes.outputs.core == 'false'
-              with:
-                  name: "core"
-                  version: "${{ needs.changes.outputs.version }}"
-
-            - name: Image "composer" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
-              if: needs.changes.outputs.composer == 'true'
+            - name: Image "composer" - retag
+              uses: ./.github/actions/image-retag
               with:
                   name: "composer"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "composer" - add tag to existing image, update version and git add
-              uses: ./.github/actions/image-tag
-              if: needs.changes.outputs.composer == 'false'
-              with:
-                  name: "composer"
-                  version: "${{ needs.changes.outputs.version }}"
-
-            - name: Image "scep" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
-              if: needs.changes.outputs.scep == 'true'
+            - name: Image "scep" - retag
+              uses: ./.github/actions/image-retag
               with:
                   name: "scep"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "scep" - add tag to existing image, update version and git add
-              uses: ./.github/actions/image-tag
-              if: needs.changes.outputs.scep == 'false'
-              with:
-                  name: "scep"
-                  version: "${{ needs.changes.outputs.version }}"
-
-            - name: Image "backend" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
-              if: needs.changes.outputs.backend == 'true'
+            - name: Image "backend" - retag
+              uses: ./.github/actions/image-retag
               with:
                   name: "backend"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "backend" - add tag to existing image, update version and git add
-              uses: ./.github/actions/image-tag
-              if: needs.changes.outputs.backend == 'false'
-              with:
-                  name: "backend"
-                  version: "${{ needs.changes.outputs.version }}"
-
-            - name: Image "frontend" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
-              if: needs.changes.outputs.frontend == 'true'
+            - name: Image "frontend" - retag
+              uses: ./.github/actions/image-retag
               with:
                   name: "frontend"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "frontend" - add tag to existing image, update version and git add
-              uses: ./.github/actions/image-tag
-              if: needs.changes.outputs.frontend == 'false'
-              with:
-                  name: "frontend"
-                  version: "${{ needs.changes.outputs.version }}"
-
-            - name: Image "app" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "app" - retag
+              uses: ./.github/actions/image-retag
               with:
                   name: "app"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "test" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "release" - build and push
+              uses: ./.github/actions/image-build-push
+              with:
+                  name: "release"
+
+            - name: Image "test" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "test"
-                  version: "${{ needs.changes.outputs.version }}"
 
             - name: Update deployment versions and git add
               uses: ./.github/actions/deployment-update-add
@@ -317,12 +316,6 @@ jobs:
               with:
                   message: "Production release v${{ needs.changes.outputs.version }}"
                   version: "${{ needs.changes.outputs.version }}"
-
-            - name: PHPUnit full tests
-              uses: ./.github/actions/phpunit
-              with:
-                  version: "${{ needs.changes.outputs.version }}"
-                  group: "full"
 
     release-initial:
         needs: changes
@@ -342,49 +335,47 @@ jobs:
                   username: ${{ github.repository_owner }}
                   password: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Image "core" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "core" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "core"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "composer" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "composer" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "composer"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "scep" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "scep" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "scep"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "backend" - add tag to existing image, update version and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "backend" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "backend"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "frontend" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "frontend" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "frontend"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "app" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "app" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "app"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Image "test" - update version, build, push and git add
-              uses: ./.github/actions/image-build-push-add
+            - name: Image "release" - build and push
+              uses: ./.github/actions/image-build-push
+              with:
+                  name: "release"
+
+            - name: Image "test" - build and push
+              uses: ./.github/actions/image-build-push
               with:
                   name: "test"
-                  version: "${{ needs.changes.outputs.version }}"
 
-            - name: Update deployment versions and git add
+            - name: Update deployment version and git add
               uses: ./.github/actions/deployment-update-add
               with:
                   version: "${{ needs.changes.outputs.version }}"
@@ -392,7 +383,7 @@ jobs:
             - name: Git commit, tag and push changes to git
               uses: ./.github/actions/commit-tag-push
               with:
-                  message: "Production release v${{ needs.changes.outputs.version }}"
+                  message: "Release candidate v${{ needs.changes.outputs.version }}"
                   version: "${{ needs.changes.outputs.version }}"
 
             - name: PHPUnit full tests

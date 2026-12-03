@@ -78,6 +78,7 @@ class UserChangePasswordCommand extends Command
         $plainPassword = $input->getArgument('password');
         $hashedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
         $user->setPassword($hashedPassword);
+        $user->setForcePasswordChange(true);
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();

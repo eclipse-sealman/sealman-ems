@@ -15,9 +15,8 @@ declare(strict_types=1);
 
 namespace App\Exception;
 
-use RuntimeException;
 use Doctrine\Migrations\Exception\MigrationException;
 
-final class InvalidDatabaseStateException extends RuntimeException implements MigrationException
+final class InvalidDatabaseStateException extends \RuntimeException implements MigrationException
 {
 }

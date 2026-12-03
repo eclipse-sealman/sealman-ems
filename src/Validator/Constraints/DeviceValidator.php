@@ -23,9 +23,11 @@ use App\Security\SecurityHelperTrait;
 use App\Service\Helper\AuthorizationCheckerTrait;
 use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\UserTrait;
+use App\Validator\Constraints\Device as DeviceConstraint;
 use App\Validator\Constraints\Trait\AccessTagsValidatorTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 /**
  * Notice! Similar logic is used in ImportDeviceManager. Please be aware of that when adjusting this validator.
@@ -40,6 +42,10 @@ class DeviceValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof DeviceConstraint) {
+            throw new UnexpectedTypeException($constraint, DeviceConstraint::class);
+        }
+
         $deviceType = $protocol->getDeviceType();
         if (!$deviceType) {
             return;
@@ -66,14 +72,14 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateName(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateName(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if ($this->isFieldDuplicated($deviceType, $protocol->getName(), 'name', $protocol->getId())) {
             $this->context->buildViolation($constraint->messageNameNotUnique)->atPath('name')->addViolation();
         }
     }
 
-    protected function validateSerialNumberAndImsi(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateSerialNumberAndImsi(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (FieldRequirement::REQUIRED == $deviceType->getFieldSerialNumber() && !$protocol->getSerialNumber()) {
             $this->context->buildViolation($constraint->messageRequired)->atPath('serialNumber')->addViolation();
@@ -96,7 +102,7 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateEdgeGatewayFields(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateEdgeGatewayFields(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (FieldRequirement::REQUIRED == $deviceType->getFieldRegistrationId() && !$protocol->getRegistrationId()) {
             $this->context->buildViolation($constraint->messageRequired)->atPath('registrationId')->addViolation();
@@ -123,35 +129,35 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateModelField(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateModelField(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (FieldRequirement::REQUIRED == $deviceType->getFieldModel() && !$protocol->getModel()) {
             $this->context->buildViolation($constraint->messageRequired)->atPath('model')->addViolation();
         }
     }
 
-    protected function validateRequestDiagnoseData(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateRequestDiagnoseData(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$deviceType->getHasRequestDiagnose() && $protocol->getRequestDiagnoseData()) {
             $this->context->buildViolation($constraint->messageRequestDiagnoseDataDisabled)->atPath('requestDiagnoseData')->addViolation();
         }
     }
 
-    protected function validateRequestConfigData(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateRequestConfigData(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$deviceType->getHasRequestConfig() && $protocol->getRequestConfigData()) {
             $this->context->buildViolation($constraint->messageRequestConfigDataDisabled)->atPath('requestConfigData')->addViolation();
         }
     }
 
-    protected function validateStaging(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateStaging(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$deviceType->getHasTemplates() && $protocol->getStaging()) {
             $this->context->buildViolation($constraint->messageTemplatesDisabled)->atPath('staging')->addViolation();
         }
     }
 
-    protected function validateGsm(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateGsm(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$deviceType->getHasGsm() && $protocol->getImsi()) {
             $this->context->buildViolation($constraint->messageGsmDisabled)->atPath('imsi')->addViolation();
@@ -162,14 +168,14 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateVariables(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateVariables(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$deviceType->getHasVariables() && count($protocol->getVariables()) > 0) {
             $this->context->buildViolation($constraint->messageVariablesDisabled)->atPath('variables')->addViolation();
         }
     }
 
-    protected function validateMasquerade(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateMasquerade(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$this->isGranted('ROLE_ADMIN_VPN')) {
             // $masquerades and $masqueradeType fields has been removed. Skip validation
@@ -206,7 +212,7 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateConfigs(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateConfigs(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         // Decided not to check hasAlwaysReinstallConfig flag for easier UX during API call
         // Cleanup code added to controller
@@ -223,7 +229,7 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateFirmwares(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateFirmwares(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$deviceType->getHasFirmware1() && $protocol->getReinstallFirmware1()) {
             $this->context->buildViolation($constraint->messageFirmware1Disabled)->atPath('reinstallFirmware1')->addViolation();
@@ -238,7 +244,7 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateEndpointDevices(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateEndpointDevices(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$this->isGranted('ROLE_ADMIN_VPN')) {
             // $virtualSubnetCidr and endpointDevices field has been removed. Skip validation
@@ -254,7 +260,7 @@ class DeviceValidator extends ConstraintValidator
         }
     }
 
-    protected function validateTemplate(DeviceType $deviceType, $protocol, Constraint $constraint): void
+    protected function validateTemplate(DeviceType $deviceType, $protocol, DeviceConstraint $constraint): void
     {
         if (!$this->isGranted('ROLE_ADMIN') && !$this->isGranted('ROLE_SMARTEMS')) {
             // $template field has been removed. Skip validation

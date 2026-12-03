@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Checkbox, getFields, SelectApi } from "@arteneo/forge";
+import React from "react";
 import PasswordWithObfuscatedValue from "~app/components/Form/fields/PasswordWithObfuscatedValue";
 
 const fields = {

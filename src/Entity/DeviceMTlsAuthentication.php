@@ -100,6 +100,18 @@ class DeviceMTlsAuthentication implements DenyInterface, TimestampableEntityInte
     #[ORM\Column(type: Types::STRING, nullable: true)]
     private ?string $certificateCrlUrl = null;
 
+    /**
+     * CRL URL download timeout in seconds.
+     */
+    #[Groups(['deviceMTlsAuthentication:public', AuditableInterface::GROUP])]
+    #[Assert\GreaterThanOrEqual(value: 1, groups: ['deviceMTlsAuthentication:common'])]
+    #[ORM\Column(type: Types::INTEGER)]
+    private ?int $certificateCrlUrlTimeout = 5;
+
+    #[Groups(['deviceMTlsAuthentication:public', AuditableInterface::GROUP])]
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private ?bool $certificateCrlUrlVerifyServerSslCertificate = true;
+
     #[Groups(['deviceMTlsAuthentication:public', AuditableInterface::GROUP])]
     #[ORM\ManyToMany(inversedBy: 'deviceMTlsAuthentications', targetEntity: DeviceType::class)]
     private Collection $deviceTypes;
@@ -161,16 +173,6 @@ class DeviceMTlsAuthentication implements DenyInterface, TimestampableEntityInte
         $this->certificateCa = $certificateCa;
     }
 
-    public function getDecryptedCertificateCa(): ?string
-    {
-        return $this->decryptedCertificateCa;
-    }
-
-    public function setDecryptedCertificateCa(?string $decryptedCertificateCa)
-    {
-        $this->decryptedCertificateCa = $decryptedCertificateCa;
-    }
-
     public function getCertificateCaSubject(): ?string
     {
         return $this->certificateCaSubject;
@@ -219,6 +221,26 @@ class DeviceMTlsAuthentication implements DenyInterface, TimestampableEntityInte
     public function setCertificateCrlUrl(?string $certificateCrlUrl)
     {
         $this->certificateCrlUrl = $certificateCrlUrl;
+    }
+
+    public function getCertificateCrlUrlTimeout(): ?int
+    {
+        return $this->certificateCrlUrlTimeout;
+    }
+
+    public function setCertificateCrlUrlTimeout(?int $certificateCrlUrlTimeout)
+    {
+        $this->certificateCrlUrlTimeout = $certificateCrlUrlTimeout;
+    }
+
+    public function getCertificateCrlUrlVerifyServerSslCertificate(): ?bool
+    {
+        return $this->certificateCrlUrlVerifyServerSslCertificate;
+    }
+
+    public function setCertificateCrlUrlVerifyServerSslCertificate(?bool $certificateCrlUrlVerifyServerSslCertificate)
+    {
+        $this->certificateCrlUrlVerifyServerSslCertificate = $certificateCrlUrlVerifyServerSslCertificate;
     }
 
     public function getDeviceTypes(): Collection

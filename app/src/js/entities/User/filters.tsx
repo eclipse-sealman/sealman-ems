@@ -9,13 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanFilter, getFields, TextFilter } from "@arteneo/forge";
+import React from "react";
 
 const filters = {
     username: <TextFilter />,
     enabled: <BooleanFilter />,
     disablePasswordExpire: <BooleanFilter />,
+    forcePasswordChange: <BooleanFilter />,
     tooManyFailedLoginAttempts: <BooleanFilter />,
     totpEnabled: <BooleanFilter />,
     radiusUser: <BooleanFilter />,

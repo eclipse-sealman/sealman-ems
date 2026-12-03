@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ExportCsv as ForgeExportCsv,
     ExportCsvProps as ForgeExportCsvProps,
@@ -19,6 +18,7 @@ import {
 } from "@arteneo/forge";
 import { DownloadOutlined } from "@mui/icons-material";
 import { format } from "date-fns";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface ExportCsvProps extends Optional<ForgeExportCsvProps, "filename"> {
@@ -60,7 +60,7 @@ const ExportCsv = ({
                 createdAtByIndex,
                 1,
                 { field: "createdAt", label: "label.createdAt" },
-                { field: "createdBy", label: "label.createdBy" }
+                { field: "createdBy", label: "label.createdBy" },
             );
         }
 
@@ -70,7 +70,7 @@ const ExportCsv = ({
                 updatedAtByIndex,
                 1,
                 { field: "updatedAt", label: "label.updatedAt" },
-                { field: "updatedBy", label: "label.updatedBy" }
+                { field: "updatedBy", label: "label.updatedBy" },
             );
         }
 

@@ -9,19 +9,17 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-ARG APP_REGISTRY_IMAGE
-ARG APP_VERSION
-ARG COMPOSER_REGISTRY_IMAGE
-ARG COMPOSER_VERSION
+ARG REGISTRY_IMAGE
+ARG VERSION
 
-FROM ${COMPOSER_REGISTRY_IMAGE}:${COMPOSER_VERSION} AS composer
+FROM ${REGISTRY_IMAGE}-composer:${VERSION} AS composer
 
-FROM ${APP_REGISTRY_IMAGE}:${APP_VERSION}
+FROM ${REGISTRY_IMAGE}:${VERSION}
 
 # Copy leverages .dockerignore to copy ONLY necessary files
 COPY . /var/www/application
 
 RUN --mount=type=bind,from=composer,source=/var/www/html/composer.phar,target=/usr/local/bin/composer \
-    export COMPOSER_ALLOW_SUPERUSER=1; \
-    composer install --no-cache --optimize-autoloader; \
+    export COMPOSER_ALLOW_SUPERUSER=1 && \
+    composer install --no-cache --optimize-autoloader && \
     rm -rf /var/www/application/var/cache/*

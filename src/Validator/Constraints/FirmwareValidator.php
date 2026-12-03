@@ -21,8 +21,10 @@ use App\Enum\FirmwareVersionSchema;
 use App\Security\SecurityHelperTrait;
 use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\FirmwareVersionSchemaManagerTrait;
+use App\Validator\Constraints\Firmware as FirmwareConstraint;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class FirmwareValidator extends ConstraintValidator
 {
@@ -32,6 +34,10 @@ class FirmwareValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof FirmwareConstraint) {
+            throw new UnexpectedTypeException($constraint, FirmwareConstraint::class);
+        }
+
         $deviceType = $protocol->getDeviceType();
         if (!$deviceType) {
             return;
@@ -75,10 +81,12 @@ class FirmwareValidator extends ConstraintValidator
             }
 
             $requiredFirmware = $protocol->getRequiredFirmware();
-            $requiredFirmwareIdOption = $this->context->getRoot()->getConfig()->getOption('requiredFirmwareId');
-            if (null !== $requiredFirmware?->getId() && $requiredFirmware?->getId() !== $requiredFirmwareIdOption) {
-                if (!$this->isFirmwareAccessible($requiredFirmware)) {
-                    $this->context->buildViolation($constraint->messageRequiredFirmwareInvalid)->atPath('requiredFirmware')->addViolation();
+            if (null !== $requiredFirmware) {
+                $requiredFirmwareIdOption = $this->context->getRoot()->getConfig()->getOption('requiredFirmwareId');
+                if (null !== $requiredFirmware->getId() && $requiredFirmware->getId() !== $requiredFirmwareIdOption) {
+                    if (!$this->isFirmwareAccessible($requiredFirmware)) {
+                        $this->context->buildViolation($constraint->messageRequiredFirmwareInvalid)->atPath('requiredFirmware')->addViolation();
+                    }
                 }
             }
         }
@@ -86,7 +94,7 @@ class FirmwareValidator extends ConstraintValidator
         $this->validateFirmwareUpdatePath($protocol, $firmwareSchema, $constraint);
     }
 
-    protected function validateFirmwareUpdatePath(Firmware $firmware, FirmwareVersionSchema $firmwareSchema, Constraint $constraint): void
+    protected function validateFirmwareUpdatePath(Firmware $firmware, FirmwareVersionSchema $firmwareSchema, FirmwareConstraint $constraint): void
     {
         $currentFirmwareVersion = $firmware->getVersion();
         $currentFirmware = $firmware;

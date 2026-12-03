@@ -15,6 +15,7 @@ namespace App\Service;
 
 use App\Enum\PkiHashAlgorithm;
 use App\Enum\PkiKeyType;
+use App\Exception\ProviderException;
 use App\Exception\UnsupportedValueException;
 use App\Service\Helper\FileManagerTrait;
 use App\Service\Helper\SymfonyDirTrait;
@@ -544,7 +545,7 @@ class OpenSslManager
         // openssl cms -decrypt -in scep_pkcs7.pem -inform der -inkey ca.key -recip ca.crt -rctform PEM -outform DER -out csrscep.req
         try {
             $command = [
-               'openssl',
+                'openssl',
                 'cms',
                 '-decrypt',
                 '-in',
@@ -594,7 +595,7 @@ class OpenSslManager
         // openssl smime -verify -in $scepResponsePath -inform DER -out $scepResponseMessagePath -CAfile $caPublicPath
         try {
             $command = [
-               'openssl',
+                'openssl',
                 'smime',
                 '-verify',
                 '-in',
@@ -641,7 +642,7 @@ class OpenSslManager
         // openssl smime -decrypt -in $scepResponseMessagePath -inform DER -out $scepResponseEnvelopePath -inkey $selfSignPrivatePath -outform DER
         try {
             $command = [
-               'openssl',
+                'openssl',
                 'smime',
                 '-decrypt',
                 '-in',
@@ -686,7 +687,7 @@ class OpenSslManager
         // openssl pkcs7 -in $scepEnvelopePath -inform DER -print_certs
         try {
             $command = [
-               'openssl',
+                'openssl',
                 'pkcs7',
                 '-in',
                 $scepEnvelopePath,

@@ -51,10 +51,14 @@ class FirmwareDeny extends AbstractApiDuplicateObjectDeny
             return 'hardwareFilesDisabled';
         }
 
-        // We assume that from security perspective creating a hardware file is the same as editing firmware
-        $editDeny = $this->editDeny($object);
-        if (null !== $editDeny) {
-            return $editDeny;
+        if (!$this->isAllDevicesGranted()) {
+            if ($this->getUser() != $object->getCreatedBy()) {
+                return 'accessDeniedNotOwned';
+            }
+
+            if ($this->isAnyDeviceInaccessibleUsingTemplateComponent($object)) {
+                return 'accessDeniedDeviceOutsideAccessScope';
+            }
         }
 
         return null;

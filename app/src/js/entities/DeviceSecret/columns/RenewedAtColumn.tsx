@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
-import { getIn } from "formik";
-import { ColumnInterface } from "@arteneo/forge";
-import { addDays, format } from "date-fns";
-import { Box, SvgIconProps, Tooltip } from "@mui/material";
+import { type ColumnInterface } from "@arteneo/forge";
 import { ManageAccountsOutlined, RefreshOutlined, SyncOutlined, SyncProblemOutlined } from "@mui/icons-material";
+import { Box, SvgIconProps, Tooltip } from "@mui/material";
+import { useUtils } from "@mui/x-date-pickers/internals/hooks/useUtils";
+import { addDays, format } from "date-fns";
+import { getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { isGenerate, isRenew } from "~app/entities/DeviceTypeSecret/enums";
 

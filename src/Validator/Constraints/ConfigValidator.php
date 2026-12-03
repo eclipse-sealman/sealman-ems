@@ -21,8 +21,10 @@ use App\Enum\Feature;
 use App\Service\Helper\ConfigManagerTrait;
 use App\Service\Helper\ConfigurationManagerTrait;
 use App\Service\Helper\EntityManagerTrait;
+use App\Validator\Constraints\Config as ConfigConstraint;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ConfigValidator extends ConstraintValidator
 {
@@ -32,6 +34,10 @@ class ConfigValidator extends ConstraintValidator
 
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof ConfigConstraint) {
+            throw new UnexpectedTypeException($constraint, ConfigConstraint::class);
+        }
+
         if (ConfigGenerator::PHP === $protocol->getGenerator() && !$this->getConfiguration()->getConfigGeneratorPhp()) {
             $this->context->buildViolation($constraint->messageConfigGeneratorPhpDisabled)->atPath('generator')->addViolation();
 

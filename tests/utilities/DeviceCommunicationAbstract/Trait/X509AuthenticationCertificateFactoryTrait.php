@@ -131,9 +131,9 @@ trait X509AuthenticationCertificateFactoryTrait
         $fs = new Filesystem();
 
         $expectedFiles = [
-          'certificate' => $cacheDir.'/'.$certificateState->value.'.crt',
-          'privateKey' => $cacheDir.'/'.$certificateState->value.'.key',
-          'ca' => $cacheDir.'/'.$certificateState->value.'.ca',
+            'certificate' => $cacheDir.'/'.$certificateState->value.'.crt',
+            'privateKey' => $cacheDir.'/'.$certificateState->value.'.key',
+            'ca' => $cacheDir.'/'.$certificateState->value.'.ca',
         ];
 
         if (DeviceCertificateState::VALID_SELF_SIGNED == $certificateState) {
@@ -191,7 +191,7 @@ trait X509AuthenticationCertificateFactoryTrait
                     $this::$caArray[$certificateState->value] = $content;
                     break;
                 default:
-                }
+            }
         }
     }
 
@@ -216,101 +216,101 @@ trait X509AuthenticationCertificateFactoryTrait
             case DeviceCertificateState::NOT_IN_DEVICE_TYPE_CREDENTIAL:
             case DeviceCertificateState::VALID:
                 $this->runCommand(['openssl', 'genrsa',
-                                    '-out', $expectedFiles['ca'].'.key',
-                                    '2048', ]);
+                    '-out', $expectedFiles['ca'].'.key',
+                    '2048', ]);
 
                 $this->runCommand(['openssl', 'req', '-x509', '-new', '-nodes',
-                                    '-key', $expectedFiles['ca'].'.key',
-                                    '-out', $expectedFiles['ca'],
-                                    '-subj', '/CN=validCa/C=DE',
-                                ]);
+                    '-key', $expectedFiles['ca'].'.key',
+                    '-out', $expectedFiles['ca'],
+                    '-subj', '/CN=validCa/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'req', '-new', '-nodes', '-newkey', 'rsa:2048',
-                                    '-keyout', $expectedFiles['privateKey'],
-                                    '-out', $expectedFiles['certificate'].'.csr',
-                                    '-subj', '/CN=validCert/C=DE',
-                                ]);
+                    '-keyout', $expectedFiles['privateKey'],
+                    '-out', $expectedFiles['certificate'].'.csr',
+                    '-subj', '/CN=validCert/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'x509', '-req', '-days', '365',
-                                    '-CAkey', $expectedFiles['ca'].'.key',
-                                    '-CA', $expectedFiles['ca'],
-                                    '-in', $expectedFiles['certificate'].'.csr',
-                                    '-out', $expectedFiles['certificate'],
-                                ]);
+                    '-CAkey', $expectedFiles['ca'].'.key',
+                    '-CA', $expectedFiles['ca'],
+                    '-in', $expectedFiles['certificate'].'.csr',
+                    '-out', $expectedFiles['certificate'],
+                ]);
                 break;
 
             case DeviceCertificateState::VALID_SELF_SIGNED:
                 $this->runCommand(['openssl', 'genrsa',
-                                    '-out', $expectedFiles['privateKey'],
-                                    '2048',
-                                ]);
+                    '-out', $expectedFiles['privateKey'],
+                    '2048',
+                ]);
 
                 $this->runCommand(['openssl', 'req', '-new',
-                                    '-key', $expectedFiles['privateKey'],
-                                    '-out', $expectedFiles['certificate'].'.csr',
-                                    '-subj', '/CN=validCertSelfSigned/C=DE',
-                                ]);
+                    '-key', $expectedFiles['privateKey'],
+                    '-out', $expectedFiles['certificate'].'.csr',
+                    '-subj', '/CN=validCertSelfSigned/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'x509', '-req', '-days', '365',
-                                    '-signkey', $expectedFiles['privateKey'],
-                                    '-in', $expectedFiles['certificate'].'.csr',
-                                    '-out', $expectedFiles['certificate'],
-                                    '-subj', '/CN=validCertSelfSigned/C=DE',
-                                ]);
+                    '-signkey', $expectedFiles['privateKey'],
+                    '-in', $expectedFiles['certificate'].'.csr',
+                    '-out', $expectedFiles['certificate'],
+                    '-subj', '/CN=validCertSelfSigned/C=DE',
+                ]);
 
                 break;
             case DeviceCertificateState::DIFFERENT:
                 $this->runCommand(['openssl', 'genrsa',
-                                    '-out', $expectedFiles['ca'].'.key',
-                                    '2048',
-                                ]);
+                    '-out', $expectedFiles['ca'].'.key',
+                    '2048',
+                ]);
 
                 $this->runCommand(['openssl', 'req', '-x509', '-new', '-nodes',
-                                    '-key', $expectedFiles['ca'].'.key',
-                                    '-out', $expectedFiles['ca'],
-                                    '-subj', '/CN=differentCa/C=DE',
-                                ]);
+                    '-key', $expectedFiles['ca'].'.key',
+                    '-out', $expectedFiles['ca'],
+                    '-subj', '/CN=differentCa/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'req', '-new', '-nodes', '-newkey', 'rsa:2048',
-                                    '-keyout', $expectedFiles['privateKey'],
-                                    '-out', $expectedFiles['certificate'].'.csr',
-                                    '-subj', '/CN=differentCert/C=DE',
-                                ]);
+                    '-keyout', $expectedFiles['privateKey'],
+                    '-out', $expectedFiles['certificate'].'.csr',
+                    '-subj', '/CN=differentCert/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'x509', '-req', '-days', '365',
-                                    '-CAkey', $expectedFiles['ca'].'.key',
-                                    '-CA', $expectedFiles['ca'],
-                                    '-in', $expectedFiles['certificate'].'.csr',
-                                    '-out', $expectedFiles['certificate'],
-                                        ]);
+                    '-CAkey', $expectedFiles['ca'].'.key',
+                    '-CA', $expectedFiles['ca'],
+                    '-in', $expectedFiles['certificate'].'.csr',
+                    '-out', $expectedFiles['certificate'],
+                ]);
                 break;
             case DeviceCertificateState::EXPIRED:
                 $this->runCommand(['openssl', 'genrsa',
-                                    '-out', $expectedFiles['ca'].'.key',
-                                    '2048',
-                                ]);
+                    '-out', $expectedFiles['ca'].'.key',
+                    '2048',
+                ]);
 
                 $this->runCommand(['openssl', 'req', '-x509', '-new', '-nodes',
-                                    '-key', $expectedFiles['ca'].'.key',
-                                    '-out', $expectedFiles['ca'],
-                                    '-subj', '/CN=expiredCertCa/C=DE',
-                                ]);
+                    '-key', $expectedFiles['ca'].'.key',
+                    '-out', $expectedFiles['ca'],
+                    '-subj', '/CN=expiredCertCa/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'req', '-new', '-nodes', '-newkey', 'rsa:2048',
-                                    '-keyout', $expectedFiles['privateKey'],
-                                    '-out', $expectedFiles['certificate'].'.csr',
-                                    '-subj', '/CN=expiredCert/C=DE',
-                                ]);
+                    '-keyout', $expectedFiles['privateKey'],
+                    '-out', $expectedFiles['certificate'].'.csr',
+                    '-subj', '/CN=expiredCert/C=DE',
+                ]);
 
                 $this->runCommand(['openssl', 'x509', '-req', '-days', '-1',
-                                    '-CAkey', $expectedFiles['ca'].'.key',
-                                    '-CA', $expectedFiles['ca'],
-                                    '-in', $expectedFiles['certificate'].'.csr',
-                                    '-out', $expectedFiles['certificate'],
-                                ]);
+                    '-CAkey', $expectedFiles['ca'].'.key',
+                    '-CA', $expectedFiles['ca'],
+                    '-in', $expectedFiles['certificate'].'.csr',
+                    '-out', $expectedFiles['certificate'],
+                ]);
                 break;
             default:
-            // Do nothing if null
-            }
+                // Do nothing if null
+        }
     }
 }

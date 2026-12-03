@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
+import { type ColumnPathInterface, IconButtonDialog } from "@arteneo/forge";
 import { VisibilityOutlined } from "@mui/icons-material";
-import { ColumnPathInterface, IconButtonDialog } from "@arteneo/forge";
+import { Box } from "@mui/material";
+import { getIn } from "formik";
+import React from "react";
 import DisplayVariables from "~app/components/Display/DisplayVariables";
 import EntityVariableInterface from "~app/definitions/EntityVariableInterface";
-import { Box } from "@mui/material";
 
 const VariablesColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     if (typeof columnName === "undefined") {

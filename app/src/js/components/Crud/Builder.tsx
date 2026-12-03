@@ -9,17 +9,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional, TranslateVariablesInterface } from "@arteneo/forge";
-import { Route, Routes } from "react-router-dom";
-import List, { ListProps } from "~app/components/Crud/List";
-import Details, { DetailsProps } from "~app/components/Crud/Details";
-import Edit, { EditProps } from "~app/components/Crud/Edit";
+import React from "react";
+import { Route, Routes } from "react-router";
+import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
 import ChangePassword, { ChangePasswordProps } from "~app/components/Crud/ChangePassword";
 import Create, { CreateProps } from "~app/components/Crud/Create";
-import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
-import { DetailsProvider } from "~app/contexts/Details";
+import Details, { DetailsProps } from "~app/components/Crud/Details";
+import Edit, { EditProps } from "~app/components/Crud/Edit";
+import List, { ListProps } from "~app/components/Crud/List";
 import TriggerError404 from "~app/components/TriggerError404";
+import { DetailsProvider } from "~app/contexts/Details";
 
 interface BuilderProps {
     endpointPrefix: string;

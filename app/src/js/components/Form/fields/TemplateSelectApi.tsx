@@ -9,23 +9,23 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ButtonDialogFormAlertFieldset,
     Checkbox,
     FieldsInterface,
     SelectApi,
-    SelectApiProps,
+    type SelectApiProps,
     useSnackbar,
 } from "@arteneo/forge";
-import { Box } from "@mui/material";
 import { EditOutlined } from "@mui/icons-material";
+import { Box } from "@mui/material";
 import { FormikValues, useFormikContext } from "formik";
-import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
+import React from "react";
+import SelectApiGroupedByDeviceType from "~app/components/Form/fields/SelectApiGroupedByDeviceType";
 import { useUser } from "~app/contexts/User";
+import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
 import { TemplateInterface } from "~app/entities/Template/definitions";
 import { TemplateVersionInterface } from "~app/entities/TemplateVersion/definitions";
-import SelectApiGroupedByDeviceType from "~app/components/Form/fields/SelectApiGroupedByDeviceType";
 
 interface TemplateSelectApiProps extends SelectApiProps {
     deviceType: DeviceConfigurationTypeInterface;
@@ -155,7 +155,7 @@ const TemplateSelectApi = ({ deviceType, ...selectApiProps }: TemplateSelectApiP
                     name: variable.name,
                     variableType: variable.variableType,
                     variableValue: variable.variableValue,
-                })) ?? []
+                })) ?? [],
             );
         }
 
@@ -173,7 +173,7 @@ const TemplateSelectApi = ({ deviceType, ...selectApiProps }: TemplateSelectApiP
                 "masquerades",
                 templateVersion.masquerades?.map((masquerade) => ({
                     subnet: masquerade.subnet,
-                })) ?? []
+                })) ?? [],
             );
         }
 
@@ -191,7 +191,7 @@ const TemplateSelectApi = ({ deviceType, ...selectApiProps }: TemplateSelectApiP
                     virtualIpHostPart: endpointDevice.virtualIpHostPart,
                     description: endpointDevice.description,
                     accessTags: endpointDevice.accessTags?.map((accessTag) => accessTag.id) ?? [],
-                })) ?? []
+                })) ?? [],
             );
         }
 
@@ -246,16 +246,21 @@ const TemplateSelectApi = ({ deviceType, ...selectApiProps }: TemplateSelectApiP
 
                                 if (values.template) {
                                     const template: TemplateInterface = response.data;
-                                    const templateVersion = (
-                                        isStaging ? template.stagingTemplate : template.productionTemplate
-                                    ) as TemplateVersionInterface;
+                                    let templateVersion: TemplateVersionInterface | null = null;
+
+                                    if (isStaging) {
+                                        templateVersion = (template.stagingTemplate ??
+                                            template.productionTemplate) as TemplateVersionInterface;
+                                    } else {
+                                        templateVersion = template.productionTemplate as TemplateVersionInterface;
+                                    }
 
                                     if (!templateVersion) {
                                         showWarning(
                                             "templateSelectApi.snackbar.warning." +
                                                 (isStaging
                                                     ? "missingStagingTemplateVersion"
-                                                    : "missingProductionTemplateVersion")
+                                                    : "missingProductionTemplateVersion"),
                                         );
                                         onClose();
                                         return;

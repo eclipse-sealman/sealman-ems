@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import { ButtonDialogFormFieldset, ColumnInterface } from "@arteneo/forge";
-import composeGetFields from "~app/entities/TemplateVersion/fields";
-import { getReinstallInitialValues } from "~app/routes/TemplateVersionStagingEdit";
+import { ButtonDialogFormFieldset, type ColumnInterface } from "@arteneo/forge";
 import { EditOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 import { useUser } from "~app/contexts/User";
+import composeGetFields from "~app/entities/TemplateVersion/fields";
+import { getReinstallInitialValues } from "~app/routes/TemplateVersionStagingEdit";
 
 const TemplateDetailsColumn = ({ result, columnName }: ColumnInterface) => {
     const { isAccessGranted } = useUser();
@@ -37,7 +37,12 @@ const TemplateDetailsColumn = ({ result, columnName }: ColumnInterface) => {
     }
 
     let details = <>{template.representation}</>;
-    const templateVersion = result.staging ? template.stagingTemplate : template.productionTemplate;
+
+    const isStagingTemplateUsed = result.staging && !!template.stagingTemplate;
+    const templateVersion = result.staging
+        ? (template.stagingTemplate ?? template.productionTemplate)
+        : template.productionTemplate;
+
     if (!templateVersion) {
         return details;
     }
@@ -48,7 +53,7 @@ const TemplateDetailsColumn = ({ result, columnName }: ColumnInterface) => {
         </>
     );
 
-    if (result.staging) {
+    if (result.staging && isStagingTemplateUsed) {
         const deviceType = result.deviceType;
         const getFields = composeGetFields(deviceType, !isAccessGranted({ admin: true }), template.id);
         const fields = getFields();

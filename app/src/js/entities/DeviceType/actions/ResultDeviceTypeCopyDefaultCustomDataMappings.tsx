@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultButtonDialogAlertConfirm, ResultButtonDialogAlertConfirmProps, Optional } from "@arteneo/forge";
 import { ContentCopyOutlined } from "@mui/icons-material";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 
 type ResultDeviceTypeCopyDefaultCustomDataMappingsProps = Optional<ResultButtonDialogAlertConfirmProps, "dialogProps">;

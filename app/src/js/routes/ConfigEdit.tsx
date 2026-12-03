@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { SettingsOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { SettingsOutlined } from "@mui/icons-material";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import composeGetFields from "~app/entities/Config/fields";
-import { ConfigInterface } from "~app/entities/Config/definitions";
-import { getFeatureName, getFormatConfig, getHasAlwaysReinstallConfig } from "~app/entities/Config/utilities";
-import { useConfiguration } from "~app/contexts/Configuration";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { useConfiguration } from "~app/contexts/Configuration";
+import { ConfigInterface } from "~app/entities/Config/definitions";
+import composeGetFields from "~app/entities/Config/fields";
+import { getFeatureName, getFormatConfig, getHasAlwaysReinstallConfig } from "~app/entities/Config/utilities";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const ConfigEdit = () => {
     const navigate = useNavigate();
@@ -61,7 +61,7 @@ const ConfigEdit = () => {
         configGeneratorPhp,
         configGeneratorTwig,
         config.feature,
-        id
+        id,
     );
     const fields = getFields();
 

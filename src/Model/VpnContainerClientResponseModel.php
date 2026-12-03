@@ -49,13 +49,13 @@ class VpnContainerClientResponseModel extends ResponseModel
      *  Clear UUID command.
      */
     // Value has to be not serialized for backwards compatibilty with VPN Container Client (1.0.5)
-    private bool $clearUuid = false;
+    private ?bool $clearUuid = false;
 
     /**
      *  UnRegister command.
      */
     // Value has to be not serialized for backwards compatibilty with VPN Container Client (1.0.5)
-    private bool $unregister = false;
+    private ?bool $unregister = false;
 
     #[Groups(['vpnContainerClient:register', 'vpnContainerClient:configuration'])]
     #[SerializedName('clearUuid')]

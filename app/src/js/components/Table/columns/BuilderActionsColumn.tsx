@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box } from "@mui/material";
 import { ColumnInterface } from "@arteneo/forge";
+import { Box } from "@mui/material";
+import React from "react";
 
 interface BuilderActionsColumnRenderActionsInterface {
     detailsAction?: React.ReactNode;
@@ -68,7 +68,7 @@ const BuilderActionsColumn = ({
                             // eslint-disable-next-line
                             React.cloneElement(childChild as React.ReactElement<any>, {
                                 result,
-                            })
+                            }),
                         );
                     });
                 } else {
@@ -77,10 +77,10 @@ const BuilderActionsColumn = ({
                         // eslint-disable-next-line
                         React.cloneElement(child as React.ReactElement<any>, {
                             result,
-                        })
+                        }),
                     );
                 }
-            }
+            },
         );
 
         return children;

@@ -79,7 +79,7 @@ class IndexedCollectionType extends AbstractType
             // Entity that owns this collection. Entity on OneToMany side of the relation.
             // Example: Device - 1:N - DeviceEndpointDevice (owner is Device, collection includes endpoint devices)
             $owner = $collection->getOwner();
-            if (ClassMetadata::ONE_TO_MANY === !$collection->getMapping()['type']) {
+            if (ClassMetadata::ONE_TO_MANY !== $collection->getMapping()['type']) {
                 throw new \Exception('IndexedCollectionType supports only one-to-many relationships');
             }
 

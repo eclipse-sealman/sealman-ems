@@ -17,6 +17,7 @@ namespace Tests\Suites\Scenario\WebApi;
 
 use App\Entity\DeviceType;
 use PHPUnit\Framework\Attributes\Group;
+use Tests\DataFixtures as TestFixtures;
 use Tests\Utilities\Abstract\AbstractTestCase;
 
 /**
@@ -44,6 +45,7 @@ class Scenario1Test extends AbstractTestCase
     {
         return [
             'prod',
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { SyncLockOutlined } from "@mui/icons-material";
-import getFields from "~app/entities/Configuration/ssoFields";
-import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
+import React from "react";
 import { useConfiguration } from "~app/contexts/Configuration";
-import ConfigurationSsoFieldset from "~app/fieldsets/ConfigurationSsoFieldset";
 import { useUser } from "~app/contexts/User";
+import getFields from "~app/entities/Configuration/ssoFields";
+import ConfigurationSsoFieldset from "~app/fieldsets/ConfigurationSsoFieldset";
+import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
 
 const ssoConfiguration: ConfigurationChangeInterface = {
     endpoint: "/sso",
@@ -30,7 +30,7 @@ const Sso = () => {
 
     const fields = getFields(
         undefined,
-        isAccessGranted({ adminVpn: true }) ? undefined : ["ssoRoleVpnCertificateAutoGenerate"]
+        isAccessGranted({ adminVpn: true }) ? undefined : ["ssoRoleVpnCertificateAutoGenerate"],
     );
 
     return (

@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { Box } from "@mui/material";
 import { getIn } from "formik";
-import { getFeatureName } from "~app/entities/Firmware/utilities";
-import FirmwareSourceTypeColumn from "~app/entities/Firmware/columns/FirmwareSourceTypeColumn";
+import React from "react";
 import FirmwareNameColumn from "~app/entities/Firmware/columns/FirmwareNameColumn";
+import FirmwareSourceTypeColumn from "~app/entities/Firmware/columns/FirmwareSourceTypeColumn";
+import { getFeatureName } from "~app/entities/Firmware/utilities";
 
 const FirmwareNameExtendedColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     if (typeof columnName === "undefined") {

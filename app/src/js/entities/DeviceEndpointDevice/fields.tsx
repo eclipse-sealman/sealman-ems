@@ -9,15 +9,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, MultiselectApi, Textarea } from "@arteneo/forge";
 import { FormikValues } from "formik";
+import React from "react";
 import VirtualIpHostPart from "~app/components/Form/fields/VirtualIpHostPart";
 
 const composeGetFields = (
     virtualSubnetCidr: number,
     endpointDevices: FormikValues[],
-    virtualSubnetIpSortable?: number
+    virtualSubnetIpSortable?: number,
 ) => {
     const fields = {
         name: <Text {...{ required: true }} />,

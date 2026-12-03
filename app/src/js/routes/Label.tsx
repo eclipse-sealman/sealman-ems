@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { LockOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/Label/columns";
-import getFilters from "~app/entities/Label/filters";
-import getFields from "~app/entities/Label/fields";
+import React from "react";
 import Builder from "~app/components/Crud/Builder";
+import getColumns from "~app/entities/Label/columns";
+import getFields from "~app/entities/Label/fields";
+import getFilters from "~app/entities/Label/filters";
 
 const Label = () => {
     const columns = getColumns();

@@ -14,7 +14,7 @@ import EnumColor from "~app/classes/EnumColor";
 const commandStatus = new EnumColor(
     ["success", "error", "critical", "pending", "expired"],
     ["success", "error", "critical", "info", "warning"],
-    "enum.deviceCommand.commandStatus."
+    "enum.deviceCommand.commandStatus.",
 );
 
 export { commandStatus };

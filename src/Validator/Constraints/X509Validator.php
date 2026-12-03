@@ -17,16 +17,21 @@ namespace App\Validator\Constraints;
 
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class X509Validator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof X509) {
+            throw new UnexpectedTypeException($constraint, X509::class);
+        }
+
         // Common validation logic for X.509 certificates
         $this->getNotExpiredCertificateArrayOrBuildViolation($value, $constraint);
     }
 
-    public function getNotExpiredCertificateArrayOrBuildViolation($value, Constraint $constraint): false|array
+    public function getNotExpiredCertificateArrayOrBuildViolation($value, X509 $constraint): false|array
     {
         $certificateArray = $this->getCertificateArray($value, $constraint);
 
@@ -44,7 +49,7 @@ class X509Validator extends ConstraintValidator
         return $certificateArray;
     }
 
-    public function getCertificateArray($value, Constraint $constraint): false|array
+    public function getCertificateArray($value, X509 $constraint): false|array
     {
         if (!$value) {
             return false;

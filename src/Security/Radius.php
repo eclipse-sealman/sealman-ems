@@ -60,16 +60,16 @@ class Radius
     /** @var string Network Access Server (client) IP Address */
     protected $nasIpAddress;
 
-    /** @var string NAS port. Physical port of the NAS authenticating the user */
+    /** @var int NAS port. Physical port of the NAS authenticating the user */
     protected $nasPort;
 
     /** @var string Encrypted password, as described in RFC 2865 */
     protected $encryptedPassword;
 
-    /** @var int Request-Authenticator, 16 octets random number */
+    /** @var string Request-Authenticator, 16 octets random number */
     protected $requestAuthenticator;
 
-    /** @var int Request-Authenticator from the response */
+    /** @var string Request-Authenticator from the response */
     protected $responseAuthenticator;
 
     /** @var string Username to send to the RADIUS server */
@@ -81,10 +81,10 @@ class Radius
     /** @var int The CHAP identifier for CHAP-Password attributes */
     protected $chapIdentifier;
 
-    /** @var string Identifier field for the packet to be sent */
+    /** @var int Identifier field for the packet to be sent */
     protected $identifierToSend;
 
-    /** @var string Identifier field for the received packet */
+    /** @var int Identifier field for the received packet */
     protected $identifierReceived;
 
     /** @var int RADIUS packet type (1=Access-Request, 2=Access-Accept, etc) */
@@ -93,10 +93,10 @@ class Radius
     /** @var int Packet type received in response from RADIUS server */
     protected $radiusPacketReceived;
 
-    /** @var array List of RADIUS attributes to send */
+    /** @var ?array List of RADIUS attributes to send */
     protected $attributesToSend;
 
-    /** @var array List of attributes received in response */
+    /** @var ?array List of attributes received in response */
     protected $attributesReceived;
 
     /** @var array List of vendor specific attributes received in response */
@@ -131,11 +131,11 @@ class Radius
      * @param number $accountingPort     The port for accounting requests (default = 1813)
      */
     public function __construct($radiusHost = '127.0.0.1',
-                                $sharedSecret = '',
-                                $radiusSuffix = '',
-                                $timeout = 5,
-                                $authenticationPort = 1812,
-                                $accountingPort = 1813)
+        $sharedSecret = '',
+        $radiusSuffix = '',
+        $timeout = 5,
+        $authenticationPort = 1812,
+        $accountingPort = 1813)
     {
         $this->radiusPackets = [];
         $this->radiusPackets[1] = 'Access-Request';
@@ -226,9 +226,9 @@ class Radius
     {
         if (0 < $this->errorCode) {
             return $this->errorMessage.' ('.$this->errorCode.')';
-        } else {
-            return '';
         }
+
+        return '';
     }
 
     /**
@@ -256,7 +256,7 @@ class Radius
      *
      * @param bool $enabled boolean true to enable debugging, anything else to disable it
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setDebug($enabled = true)
     {
@@ -270,7 +270,7 @@ class Radius
      *
      * @param string $hostOrIp The hostname or IP address of the RADIUS server
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setServer($hostOrIp)
     {
@@ -284,7 +284,7 @@ class Radius
      *
      * @param string $secret The shared secret
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setSecret($secret)
     {
@@ -309,7 +309,7 @@ class Radius
      *
      * @param string $suffix The RADIUS user suffix (e.g. .ppp)
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setRadiusSuffix($suffix)
     {
@@ -325,7 +325,7 @@ class Radius
      *
      * @param string $username The username for authentication
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setUsername($username = '')
     {
@@ -355,7 +355,7 @@ class Radius
      *
      * @param string $password The plain text password for authentication
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setPassword($password)
     {
@@ -393,7 +393,7 @@ class Radius
         $paddedPassword = $password;
 
         if (0 != (strlen($password) % 16)) {
-            $paddedPassword .= str_repeat(chr(0), (16 - strlen($password) % 16));
+            $paddedPassword .= str_repeat(chr(0), 16 - strlen($password) % 16);
         }
 
         $previous = $requestAuthenticator;
@@ -420,7 +420,7 @@ class Radius
      *
      * @param bool $include Boolean true to include in packets, false otherwise
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setIncludeMessageAuthenticator($include = true)
     {
@@ -439,7 +439,7 @@ class Radius
      *
      * @param int $nextId The CHAP packet identifier number
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setChapId($nextId)
     {
@@ -466,7 +466,7 @@ class Radius
      *
      * @param string $password the plaintext password to hash using CHAP
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setChapPassword($password)
     {
@@ -493,39 +493,11 @@ class Radius
     }
 
     /**
-     * Set the MS-CHAP password in the RADIUS packet (for authentication using MS-CHAP passwords).
-     *
-     * @param string $password  The plaintext password
-     * @param string $challenge The CHAP challenge
-     *
-     * @return \Dapphp\Radius\Radius
-     */
-    public function setMsChapPassword($password, $challenge = null)
-    {
-        $chap = new \Crypt_CHAP_MSv1();
-        $chap->chapid = mt_rand(1, 255);
-        $chap->password = $password;
-        if (is_null($challenge)) {
-            $chap->generateChallenge();
-        } else {
-            $chap->challenge = $challenge;
-        }
-
-        $response = "\x00\x01".str_repeat("\0", 24).$chap->ntChallengeResponse();
-
-        $this->setIncludeMessageAuthenticator();
-        $this->setVendorSpecificAttribute(VendorId::MICROSOFT, 11, $chap->challenge);
-        $this->setVendorSpecificAttribute(VendorId::MICROSOFT, 1, $response);
-
-        return $this;
-    }
-
-    /**
      * Sets the Network Access Server (NAS) IP address (the RADIUS client IP).
      *
      * @param string $hostOrIp The hostname or IP address of the RADIUS client
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setNasIPAddress($hostOrIp = '')
     {
@@ -563,7 +535,7 @@ class Radius
      *
      * @param number $port The NAS port
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setNasPort($port = 0)
     {
@@ -576,7 +548,7 @@ class Radius
     /**
      * Get the NAS port attribute.
      *
-     * @return string
+     * @return int
      */
     public function getNasPort()
     {
@@ -588,7 +560,7 @@ class Radius
      *
      * @param number $timeout the timeout (in seconds) for waiting for RADIUS responses
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setTimeout($timeout = 5)
     {
@@ -614,7 +586,7 @@ class Radius
      *
      * @param number $port The port for sending Access-Request packets
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setAuthenticationPort($port)
     {
@@ -640,7 +612,7 @@ class Radius
      *
      * @param number $port The port for sending Accounting request packets
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setAccountingPort($port)
     {
@@ -654,7 +626,7 @@ class Radius
     /**
      * Returns the raw wire data of the last received RADIUS packet.
      *
-     * @return string The raw packet data of the last RADIUS response
+     * @return int The raw packet data of the last RADIUS response
      */
     public function getResponsePacket()
     {
@@ -701,7 +673,7 @@ class Radius
                     $vendorArr = $this->decodeVendorSpecificContent($receivedAttr[1]);
                     foreach ($vendorArr as $vendor) {
                         $attributes .= sprintf('Vendor-Id: %s, Vendor-type: %s, Attribute-specific: %s',
-                                               $vendor[0], $vendor[1], $vendor[2]);
+                            $vendor[0], $vendor[1], $vendor[2]);
                     }
                 } else {
                     $attribues = $receivedAttr[1];
@@ -779,9 +751,9 @@ class Radius
     {
         if (isset($this->radiusPackets[intval($info_index)])) {
             return $this->radiusPackets[intval($info_index)];
-        } else {
-            return '';
         }
+
+        return '';
     }
 
     /**
@@ -796,9 +768,9 @@ class Radius
     {
         if (isset($this->attributesInfo[intval($info_index)])) {
             return $this->attributesInfo[intval($info_index)];
-        } else {
-            return ['', ''];
         }
+
+        return ['', ''];
     }
 
     /**
@@ -807,7 +779,7 @@ class Radius
      * @param number $type  The number of the RADIUS attribute
      * @param mixed  $value The value of the attribute
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setAttribute($type, $value)
     {
@@ -848,7 +820,7 @@ class Radius
                     $temp = chr($type).chr(6).
                             chr(intval($value / (256 * 256 * 256)) % 256).
                             chr(intval($value / (256 * 256)) % 256).
-                            chr(intval($value / (256)) % 256).
+                            chr(intval($value / 256) % 256).
                             chr(intval($value) % 256);
                     break;
                 case 'D':
@@ -891,20 +863,20 @@ class Radius
         if (is_array($this->attributesToSend)) {
             if (null == $type) {
                 return $this->attributesToSend;
-            } else {
-                foreach ($this->attributesToSend as $i => $attr) {
-                    if (is_array($attr)) {
-                        $tmp = $attr[0];
-                    } else {
-                        $tmp = $attr;
-                    }
-                    if ($type == ord(substr($tmp, 0, 1))) {
-                        return $this->decodeAttribute(substr($tmp, 2), $type);
-                    }
-                }
-
-                return null;
             }
+
+            foreach ($this->attributesToSend as $i => $attr) {
+                if (is_array($attr)) {
+                    $tmp = $attr[0];
+                } else {
+                    $tmp = $attr;
+                }
+                if ($type == ord(substr($tmp, 0, 1))) {
+                    return $this->decodeAttribute(substr($tmp, 2), $type);
+                }
+            }
+
+            return null;
         }
 
         return [];
@@ -917,7 +889,7 @@ class Radius
      * @param number $attributeType  The attribute number of the vendor specific attribute
      * @param mixed  $attributeValue The data for the attribute
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setVendorSpecificAttribute($vendorId, $attributeType, $attributeValue)
     {
@@ -936,7 +908,7 @@ class Radius
      *
      * @param number $type The attribute number to remove
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function removeAttribute($type)
     {
@@ -961,7 +933,7 @@ class Radius
     /**
      * Clear all attributes to send so the next packet contains no attributes except ones added after calling this function.
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function resetAttributes()
     {
@@ -973,7 +945,7 @@ class Radius
     /**
      * Remove vendor specific attributes from the request.
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function resetVendorSpecificAttributes()
     {
@@ -1000,8 +972,8 @@ class Radius
 
         $offset += 4;
         while ($offset < strlen($rawValue)) {
-            $vendorType = (ord(substr($rawValue, 0 + $offset, 1)));
-            $vendorLength = (ord(substr($rawValue, 1 + $offset, 1)));
+            $vendorType = ord(substr($rawValue, 0 + $offset, 1));
+            $vendorLength = ord(substr($rawValue, 1 + $offset, 1));
             $attributeSpecific = substr($rawValue, 2 + $offset, $vendorLength);
             $result[] = [$vendorId, $vendorType, $attributeSpecific];
             $offset += $vendorLength;
@@ -1085,280 +1057,7 @@ class Radius
             $this->errorMessage = 'Access rejected';
         }
 
-        return self::TYPE_ACCESS_ACCEPT == ($this->radiusPacketReceived);
-    }
-
-    /**
-     * Perform an accessRequest against a list of servers.  Each server must
-     * share the same RADIUS secret.  This is useful if you have more than one
-     * RADIUS server.  This function tries each server until it receives an
-     * Access-Accept or Access-Reject response.  That is, it will try more than
-     * one server in the event of a timeout or other failure.
-     *
-     * @see \Dapphp\Radius\Radius::accessRequest()
-     *
-     * @param array  $serverList Array of servers to authenticate against
-     * @param string $username   Username to authenticate as
-     * @param string $password   Password to authenticate with using PAP
-     * @param number $timeout    The timeout (in seconds) to wait for a response packet
-     * @param string $state      The state of the request (default is Service-Type=1)
-     *
-     * @return bool true if the server sent an Access-Accept packet, false otherwise
-     */
-    public function accessRequestList($serverList, $username = '', $password = '', $timeout = 0, $state = null)
-    {
-        if (!is_array($serverList)) {
-            $this->errorCode = 127;
-            $this->errorMessage = sprintf(
-                'server list passed to accessRequestl must be array; %s given', gettype($serverList)
-                );
-
-            return false;
-        }
-
-        foreach ($serverList as $server) {
-            $this->setServer($server);
-
-            $result = $this->accessRequest($username, $password, $timeout, $state);
-
-            if (true === $result) {
-                break; // success
-            } elseif (self::TYPE_ACCESS_REJECT === $this->getErrorCode()) {
-                break; // access rejected
-            } else {
-                /* timeout or other possible transient error; try next host */
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Authenticate using EAP-MSCHAP v2.  This is a 4-way authentication
-     * process that sends an Access-Request, receives an Access-Challenge,
-     * responsds with an Access-Request, and finally sends an Access-Request with
-     * an EAP success packet if the last Access-Challenge was a success.
-     *
-     * Windows Server NPS: EAP Type: MS-CHAP v2
-     *
-     * @param string $username The username to authenticate as
-     * @param string $password The plain text password that will be hashed using MS-CHAPv2
-     *
-     * @return bool true if negotiation resulted in an Access-Accept packet, false otherwise
-     */
-    public function accessRequestEapMsChapV2($username, $password)
-    {
-        /*
-         * RADIUS EAP MSCHAPv2 Process:
-         * > RADIUS ACCESS_REQUEST w/ EAP identity packet
-         * < ACCESS_CHALLENGE w/ MSCHAP challenge encapsulated in EAP request
-         *   CHAP packet contains auth_challenge value
-         *   Calculate encrypted password based on challenge for response
-         * > ACCESS_REQUEST w/ MSCHAP challenge response, peer_challenge &
-         *   encrypted password encapsulated in an EAP response packet
-         * < ACCESS_CHALLENGE w/ MSCHAP success or failure in EAP packet.
-         * > ACCESS_REQUEST w/ EAP success packet if challenge was accepted
-         *
-         */
-
-        $attributes = $this->getAttributesToSend();
-
-        $this->clearDataToSend()
-             ->clearError()
-             ->setPacketType(self::TYPE_ACCESS_REQUEST);
-
-        $this->attributesToSend = $attributes;
-
-        $eapPacket = EAPPacket::identity($username);
-        $this->setUsername($username)
-             ->setAttribute(79, $eapPacket)
-             ->setIncludeMessageAuthenticator();
-
-        $this->accessRequest();
-
-        if ($this->errorCode) {
-            return false;
-        } elseif (self::TYPE_ACCESS_CHALLENGE != $this->radiusPacketReceived) {
-            $this->errorCode = 102;
-            $this->errorMessage = 'Access-Request did not get Access-Challenge response';
-
-            return false;
-        }
-
-        $state = $this->getReceivedAttribute(24);
-        $eap = $this->getReceivedAttribute(79);
-
-        if (null == $eap) {
-            $this->errorCode = 102;
-            $this->errorMessage = 'EAP packet missing from MSCHAP v2 access response';
-
-            return false;
-        }
-
-        $eap = EAPPacket::fromString($eap);
-
-        if (EAPPacket::TYPE_EAP_MS_AUTH != $eap->type) {
-            $this->errorCode = 102;
-            $this->errorMessage = 'EAP type is not EAP_MS_AUTH in access response';
-
-            return false;
-        }
-
-        $chapPacket = MsChapV2Packet::fromString($eap->data);
-
-        if (!$chapPacket || MsChapV2Packet::OPCODE_CHALLENGE != $chapPacket->opcode) {
-            $this->errorCode = 102;
-            $this->errorMessage = 'MSCHAP v2 access response packet missing challenge';
-
-            return false;
-        }
-
-        $challenge = $chapPacket->challenge;
-        $chapId = $chapPacket->msChapId;
-
-        $msChapV2 = new \Crypt_CHAP_MSv2();
-        $msChapV2->username = $username;
-        $msChapV2->password = $password;
-        $msChapV2->chapid = $chapPacket->msChapId;
-        $msChapV2->authChallenge = $challenge;
-
-        $response = $msChapV2->challengeResponse();
-
-        $chapPacket->opcode = MsChapV2Packet::OPCODE_RESPONSE;
-        $chapPacket->response = $response;
-        $chapPacket->name = $username;
-        $chapPacket->challenge = $msChapV2->peerChallenge;
-
-        $eapPacket = EAPPacket::mschapv2($chapPacket, $chapId);
-
-        $this->clearDataToSend()
-             ->setPacketType(self::TYPE_ACCESS_REQUEST)
-             ->setUsername($username)
-             ->setAttribute(79, $eapPacket)
-             ->setIncludeMessageAuthenticator();
-
-        $resp = $this->accessRequest(null, null, 0, $state);
-
-        if ($this->errorCode) {
-            return false;
-        }
-
-        $eap = $this->getReceivedAttribute(79);
-
-        if (null == $eap) {
-            $this->errorCode = 102;
-            $this->errorMessage = 'EAP packet missing from MSCHAP v2 challenge response';
-
-            return false;
-        }
-
-        $eap = EAPPacket::fromString($eap);
-
-        if (EAPPacket::TYPE_EAP_MS_AUTH != $eap->type) {
-            $this->errorCode = 102;
-            $this->errorMessage = 'EAP type is not EAP_MS_AUTH in access response';
-
-            return false;
-        }
-
-        $chapPacket = MsChapV2Packet::fromString($eap->data);
-
-        if (MsChapV2Packet::OPCODE_SUCCESS != $chapPacket->opcode) {
-            $this->errorCode = 3;
-
-            $err = (!empty($chapPacket->response)) ? $chapPacket->response : 'General authentication failure';
-
-            if (preg_match('/E=(\d+)/', $chapPacket->response, $err)) {
-                switch ($err[1]) {
-                    case '691':
-                        $err = 'Authentication failure, username or password incorrect.';
-                        break;
-
-                    case '646':
-                        $err = 'Authentication failure, restricted logon hours.';
-                        break;
-
-                    case '647':
-                        $err = 'Account disabled';
-                        break;
-
-                    case '648':
-                        $err = 'Password expired';
-                        break;
-
-                    case '649':
-                        $err = 'No dial in permission';
-                        break;
-                }
-            }
-
-            $this->errorMessage = $err;
-
-            return false;
-        }
-
-        // got a success response - send success acknowledgement
-
-        $state = $this->getReceivedAttribute(24);
-        $chapPacket = new MsChapV2Packet();
-        $chapPacket->opcode = MsChapV2Packet::OPCODE_SUCCESS;
-
-        $eapPacket = EAPPacket::mschapv2($chapPacket, $chapId + 1);
-
-        $this->clearDataToSend()
-             ->setPacketType(self::TYPE_ACCESS_REQUEST)
-             ->setUsername($username)
-             ->setAttribute(79, $eapPacket)
-             ->setIncludeMessageAuthenticator();
-
-        $resp = $this->accessRequest(null, null, 0, $state);
-
-        if (true !== $resp) {
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    /**
-     * Perform a EAP-MSCHAP v2 4-way authentication against a list of servers.
-     * Each server must share the same RADIUS secret.
-     *
-     * @see \Dapphp\Radius\Radius::accessRequestEapMsChapV2()
-     * @see \Dapphp\Radius\Radius::accessRequestList()
-     *
-     * @param array  $serverList Array of servers to authenticate against
-     * @param string $username   The username to authenticate as
-     * @param string $password   The plain text password that will be hashed using MS-CHAPv2
-     *
-     * @return bool true if negotiation resulted in an Access-Accept packet, false otherwise
-     */
-    public function accessRequestEapMsChapV2List($serverList, $username, $password)
-    {
-        if (!is_array($serverList)) {
-            $this->errorCode = 127;
-            $this->errorMessage = sprintf(
-                'server list passed to accessRequestl must be array; %s given', gettype($serverList)
-                );
-
-            return false;
-        }
-
-        foreach ($serverList as $server) {
-            $this->setServer($server);
-
-            $result = $this->accessRequestEapMsChapV2($username, $password);
-
-            if (true === $result) {
-                break; // success
-            } elseif (self::TYPE_ACCESS_REJECT === $this->getErrorCode()) {
-                break; // access rejected
-            } else {
-                /* timeout or other possible transient error; try next host */
-            }
-        }
-
-        return $result;
+        return self::TYPE_ACCESS_ACCEPT == $this->radiusPacketReceived;
     }
 
     /**
@@ -1603,9 +1302,9 @@ class Radius
         $id = $this->findVendorSpecificId($vendorId, $vendorType);
         if ($id) {
             return $this->attributesInfoVendorSpecific[$id][0];
-        } else {
-            return 'Atribute Unknown';
         }
+
+        return 'Atribute Unknown';
     }
 
     protected function findVendorSpecificType($vendorId, $vendorType)
@@ -1613,9 +1312,9 @@ class Radius
         $id = $this->findVendorSpecificId($vendorId, $vendorType);
         if ($id) {
             return $this->attributesInfoVendorSpecific[$id][3];
-        } else {
-            return 'S';
         }
+
+        return 'S';
     }
 
     /**
@@ -1674,7 +1373,7 @@ class Radius
      *
      * @param number $identifierToSend The packet identifier to send
      *
-     * @return \Dapphp\Radius\Radius
+     * @return Radius
      */
     public function setNextIdentifier($identifierToSend = 0)
     {
@@ -1692,7 +1391,7 @@ class Radius
      */
     public function getNextIdentifier()
     {
-        $this->identifierToSend = (($this->identifierToSend + 1) % 256);
+        $this->identifierToSend = (((int) $this->identifierToSend + 1) % 256);
 
         return $this->identifierToSend;
     }
@@ -1714,7 +1413,7 @@ class Radius
      *
      * @param string $requestAuthenticator The 16 octet request identifier
      *
-     * @return bool|\Dapphp\Radius\Radius
+     * @return bool|Radius
      */
     public function setRequestAuthenticator($requestAuthenticator)
     {

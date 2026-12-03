@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { IconButton, IconButtonProps } from "@arteneo/forge";
+import React from "react";
 import DialogMonaco, { DialogMonacoProps } from "~app/components/Dialog/DialogMonaco";
 
 interface IconButtonDialogMonacoProps extends IconButtonProps {

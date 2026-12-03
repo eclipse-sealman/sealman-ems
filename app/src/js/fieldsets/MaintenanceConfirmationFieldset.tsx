@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, renderField, TranslateVariablesInterface } from "@arteneo/forge";
 import { Alert, Box } from "@mui/material";
-import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import CrudFormView, { CrudFormViewProps } from "~app/views/CrudFormView";
 
 interface MaintenanceConfirmationFieldsetProps extends Omit<CrudFormViewProps, "children"> {
     label?: string;

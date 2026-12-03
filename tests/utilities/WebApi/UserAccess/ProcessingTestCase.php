@@ -19,11 +19,11 @@ class ProcessingTestCase
 {
     public function __construct(
         public string $deviceName,
-        public null|AccessibleEndpointDevice|NonAccessibleEndpointDevice $element1,
-        public null|AccessibleEndpointDevice|NonAccessibleEndpointDevice $element2,
-        public null|AccessibleEndpointDevice|NonAccessibleEndpointDevice $element3,
-        public null|AccessibleEndpointDevice|NonAccessibleEndpointDevice $element4,
-        public null|AccessibleEndpointDevice|NonAccessibleEndpointDevice $element5,
+        public AccessibleEndpointDevice|NonAccessibleEndpointDevice|null $element1,
+        public AccessibleEndpointDevice|NonAccessibleEndpointDevice|null $element2,
+        public AccessibleEndpointDevice|NonAccessibleEndpointDevice|null $element3,
+        public AccessibleEndpointDevice|NonAccessibleEndpointDevice|null $element4,
+        public AccessibleEndpointDevice|NonAccessibleEndpointDevice|null $element5,
     ) {
     }
 
@@ -48,20 +48,12 @@ class ProcessingTestCase
         return 'Endpoint device #'.$key.' updated';
     }
 
-    public static function getDataElementName(null|NonAccessibleEndpointDevice|AccessibleEndpointDevice $element): string
+    public static function getDataElementName(NonAccessibleEndpointDevice|AccessibleEndpointDevice|null $element): string
     {
-        if (null === $element) {
-            return '(empty)';
-        }
-
-        if ($element instanceof NonAccessibleEndpointDevice) {
-            return 'Non-accessible [action = '.$element->action->value.']';
-        }
-
-        if ($element instanceof AccessibleEndpointDevice) {
-            return 'Accessible [action = '.$element->action->value.']';
-        }
-
-        throw new \LogicException('Unsupported element');
+        return match (true) {
+            null === $element => '(empty)',
+            $element instanceof NonAccessibleEndpointDevice => 'Non-accessible [action = '.$element->action->value.']',
+            $element instanceof AccessibleEndpointDevice => 'Accessible [action = '.$element->action->value.']',
+        };
     }
 }

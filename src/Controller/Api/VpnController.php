@@ -22,6 +22,7 @@ use App\Deny\VpnConfigDenyInterface;
 use App\Entity\User;
 use App\Model\ConnectionStatus;
 use App\Service\Helper\CertificateManagerTrait;
+use App\Service\Helper\UserTrait;
 use App\Service\Helper\VpnManagerTrait;
 use App\Service\Trait\CertificateTypeHelperTrait;
 use Carve\ApiBundle\Attribute as Api;
@@ -44,6 +45,7 @@ class VpnController extends AbstractFOSRestController
     use CertificateManagerTrait;
     use CertificateTypeHelperTrait;
     use VpnManagerTrait;
+    use UserTrait;
 
     #[Rest\Get('/connection/status')]
     #[Rest\View(serializerGroups: ['identification', 'user:openVpnPublic', 'vpnConnection:public'])]

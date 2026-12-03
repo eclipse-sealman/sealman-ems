@@ -22,12 +22,14 @@ use App\Model\UseableCertificate;
 use App\Service\Helper\AuthorizationCheckerTrait;
 use App\Service\Helper\ConfigurationManagerTrait;
 use App\Service\Helper\SimpleDenyManagerTrait;
+use App\Service\Helper\UserTrait;
 use App\Service\Trait\CertificateTypeHelperTrait;
 use Carve\ApiBundle\Deny\DenyInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 
 abstract class AbstractApiDuplicateCertificateTypeObjectDeny extends AbstractApiDuplicateObjectDeny
 {
+    use UserTrait;
     use AuthorizationCheckerTrait;
     use CertificateTypeHelperTrait;
     use ConfigurationManagerTrait;
@@ -47,13 +49,9 @@ abstract class AbstractApiDuplicateCertificateTypeObjectDeny extends AbstractApi
         return $this->getAvailableCertificateTypes($object);
     }
 
+    // for now only Device and User are valid
     public function certificateTypeDeny(Device|User $object): ?string
     {
-        // for now only Device and User are valid
-        if (!$object instanceof Device && !$object instanceof User) {
-            return 'accessDenied';
-        }
-
         if ($object instanceof Device) {
             if (!$this->isGranted('ROLE_ADMIN') && !$this->isGranted('ROLE_SMARTEMS')) {
                 return 'accessDenied';

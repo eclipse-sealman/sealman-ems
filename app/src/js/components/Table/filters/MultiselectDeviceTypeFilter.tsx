@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FilterFieldInterface } from "@arteneo/forge";
+import React from "react";
 import MultiselectDeviceTypeApi, {
     MultiselectDeviceTypeApiProps,
 } from "~app/components/Form/fields/MultiselectDeviceTypeApi";

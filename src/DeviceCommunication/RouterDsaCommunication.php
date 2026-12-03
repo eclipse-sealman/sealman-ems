@@ -22,6 +22,7 @@ use App\Entity\Traits\FirmwareStatusEntityInterface;
 use App\Enum\CommunicationProcedureRequirement;
 use App\Enum\Feature;
 use App\Enum\RouterIdentifier;
+use App\Exception\UnsupportedValueException;
 use App\Model\ConfigDevice;
 use App\Model\RouterModel;
 use Symfony\Component\HttpFoundation\Request;
@@ -43,8 +44,8 @@ class RouterDsaCommunication extends RouterCommunication
         // route config
         $path = $deviceType->getValidRoutePrefix().'/config';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\RouterDsaController::configAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\RouterDsaController::configAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -60,8 +61,8 @@ class RouterDsaCommunication extends RouterCommunication
         // route dsa
         $path = $deviceType->getValidRoutePrefix().'/device-supervisor-config';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\RouterDsaController::deviceSupervisorConfigAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\RouterDsaController::deviceSupervisorConfigAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -107,6 +108,23 @@ class RouterDsaCommunication extends RouterCommunication
         ];
 
         return $requirements;
+    }
+
+    /**
+     * Processing secondary firmware in config endpoint.
+     * Method extracted from processRouter to be able to disable this processing in DSA routers.
+     */
+    protected function processSecondaryFirmwareInConfigEndpoint(): void
+    {
+    }
+
+    /**
+     * Processing reinstall secondary firmware in config endpoint.
+     * Method extracted from processRouter to be able to disable this processing in DSA routers.
+     */
+    protected function processReinstallSecondaryFirmwareInConfigEndpoint(bool $reinstallingFirmware): bool
+    {
+        return $reinstallingFirmware;
     }
 
     public function processDeviceSupervisorAgent(DeviceType $deviceType, Request $request, RouterModel $routerModel): Response
@@ -195,18 +213,21 @@ class RouterDsaCommunication extends RouterCommunication
 
     protected function handleReinstallConfig(Feature $feature, ConfigDevice $generatedConfigDevice): void
     {
-        if (Feature::PRIMARY == $feature) {
-            $contentType = self::CONFIG_TYPE_STARTUP;
-            $this->getDevice()->setReinstallConfig1(false);
-        }
-        if (Feature::SECONDARY == $feature) {
-            $contentType = self::CONFIG_TYPE_RUNNING;
-            $this->getDevice()->setReinstallConfig2(false);
-        }
-
-        if (Feature::TERTIARY == $feature) {
-            $contentType = self::RESPONSE_AGENT_CONFIG_HEADER;
-            $this->getDevice()->setReinstallConfig3(false);
+        switch ($feature) {
+            case Feature::PRIMARY:
+                $contentType = self::CONFIG_TYPE_STARTUP;
+                $this->getDevice()->setReinstallConfig1(false);
+                break;
+            case Feature::SECONDARY:
+                $contentType = self::CONFIG_TYPE_RUNNING;
+                $this->getDevice()->setReinstallConfig2(false);
+                break;
+            case Feature::TERTIARY:
+                $contentType = self::RESPONSE_AGENT_CONFIG_HEADER;
+                $this->getDevice()->setReinstallConfig3(false);
+                break;
+            default:
+                throw new UnsupportedValueException($feature);
         }
 
         if (Feature::TERTIARY !== $feature) {
@@ -225,20 +246,23 @@ class RouterDsaCommunication extends RouterCommunication
     {
         $bootloader = '';
 
-        if (Feature::PRIMARY == $feature) {
-            $contentType = self::RESPONSE_FIRMWARE_HEADER;
-            $contentType = $this->normalizeContentType($contentType, $this->normalizeFirmwareVersion($firmware->getVersion()));
-            $this->getDevice()->setReinstallFirmware1(false);
-            $bootloader = "\r\nBooloader=Ture";
-        }
-        if (Feature::SECONDARY == $feature) {
-            $contentType = self::RESPONSE_AGENT_PACKAGE_HEADER;
-            $this->getDevice()->setReinstallFirmware2(false);
-        }
-
-        if (Feature::TERTIARY == $feature) {
-            $contentType = self::RESPONSE_PYSDK_PACKAGE_HEADER;
-            $this->getDevice()->setReinstallFirmware3(false);
+        switch ($feature) {
+            case Feature::PRIMARY:
+                $contentType = self::RESPONSE_FIRMWARE_HEADER;
+                $contentType = $this->normalizeContentType($contentType, $this->normalizeFirmwareVersion($firmware->getVersion()));
+                $this->getDevice()->setReinstallFirmware1(false);
+                $bootloader = "\r\nBooloader=Ture";
+                break;
+            case Feature::SECONDARY:
+                $contentType = self::RESPONSE_AGENT_PACKAGE_HEADER;
+                $this->getDevice()->setReinstallFirmware2(false);
+                break;
+            case Feature::TERTIARY:
+                $contentType = self::RESPONSE_PYSDK_PACKAGE_HEADER;
+                $this->getDevice()->setReinstallFirmware3(false);
+                break;
+            default:
+                throw new UnsupportedValueException($feature);
         }
 
         $md5 = null !== $firmwareHardwareFile ? $firmwareHardwareFile->getMd5() : $firmware->getMd5();
@@ -253,8 +277,6 @@ class RouterDsaCommunication extends RouterCommunication
      * Processing missing Router. Possible when:
      * - Identifier is IMSI = New IMSI was sent
      * - Identifier is Serial = New Serial was sent.
-     *
-     * @return Response
      */
     protected function processMissingDsaRouter()
     {

@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, Optional, RadioEnum, RadioEnumProps, useHandleCatch } from "@arteneo/forge";
-import axios from "axios";
 import { Alert } from "@mui/material";
-import { useTranslation } from "react-i18next";
+import axios from "axios";
 import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import { masqueradeType as masqueradeTypeEnum } from "~app/enums/MasqueradeType";
 
 interface MasqueradeRadioEnumProps extends Optional<RadioEnumProps, "enum"> {
@@ -76,7 +76,7 @@ const MasqueradeRadioEnum = ({
                         setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void,
                         event: React.ChangeEvent<HTMLInputElement>,
                         value: string,
-                        onChange: () => void
+                        onChange: () => void,
                     ) => {
                         onChange();
 
@@ -85,7 +85,7 @@ const MasqueradeRadioEnum = ({
                                 masqueradesField,
                                 defaultSubnetsArray.map((subnet) => ({
                                     subnet,
-                                }))
+                                })),
                             );
                         } else {
                             setFieldValue(masqueradesField, []);

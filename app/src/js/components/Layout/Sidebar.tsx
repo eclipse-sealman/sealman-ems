@@ -9,8 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Alert, Box, Drawer, Toolbar } from "@mui/material";
 import { IconButton } from "@arteneo/forge";
 import {
     ContentCopyOutlined,
@@ -28,11 +26,13 @@ import {
     SearchOffOutlined,
     SettingsOutlined,
 } from "@mui/icons-material";
+import { Alert, Box, Drawer, Toolbar } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import CollapsedSidebarNode from "~app/components/Layout/CollapsedSidebarNode";
 import SidebarNode, { SidebarNodeProps } from "~app/components/Layout/SidebarNode";
-import { useSidebar } from "~app/contexts/Sidebar";
 import { useConfiguration } from "~app/contexts/Configuration";
+import { useSidebar } from "~app/contexts/Sidebar";
 
 const Sidebar = () => {
     const { t } = useTranslation();
@@ -240,7 +240,7 @@ const Sidebar = () => {
                     </Alert>
                 )}
                 {nodes.map((node, key) =>
-                    expanded ? <SidebarNode key={key} {...node} /> : <CollapsedSidebarNode key={key} {...node} />
+                    expanded ? <SidebarNode key={key} {...node} /> : <CollapsedSidebarNode key={key} {...node} />,
                 )}
                 <Box
                     {...{

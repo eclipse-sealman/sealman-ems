@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     Text,
     getFields,
@@ -22,6 +21,13 @@ import {
     SelectApi,
     SelectApiProps,
 } from "@arteneo/forge";
+import { FormikValues, getIn } from "formik";
+import React from "react";
+import { Translation } from "react-i18next";
+import CertificateTypeCollectionDeviceType from "~app/components/Form/fields/CertificateTypeCollectionDeviceType";
+import MasqueradeRadioEnum from "~app/components/Form/fields/MasqueradeRadioEnum";
+import SelectDeviceTypeIcon from "~app/components/Form/fields/SelectDeviceTypeIcon";
+import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
 import {
     altNameType,
     authenticationMethod,
@@ -31,20 +37,7 @@ import {
     firmwareVersionSchema,
     formatConfig,
 } from "~app/entities/DeviceType/enums";
-import {
-    collectionShowAndRequireOnTrue,
-    collectionShowOnTrue,
-    showAndRequireOnTrue,
-    showOnTrue,
-} from "~app/utilities/fields";
-import { CommunicationProcedureRequirements } from "~app/entities/DeviceType/definitions";
-import SelectDeviceTypeIcon from "~app/components/Form/fields/SelectDeviceTypeIcon";
-import { FormikValues, getIn } from "formik";
-import MasqueradeRadioEnum from "~app/components/Form/fields/MasqueradeRadioEnum";
-import { cidr } from "~app/enums/Cidr";
-import { fieldRequirement } from "~app/enums/FieldRequirement";
-import { Translation } from "react-i18next";
-import CertificateTypeCollectionDeviceType from "~app/components/Form/fields/CertificateTypeCollectionDeviceType";
+import DeviceTypeCertificateTypeCredentialSelect from "~app/entities/DeviceType/fields/DeviceTypeCertificateTypeCredentialSelect";
 import {
     getHasHardwareProps,
     hasFirmwareSpecificSchema,
@@ -53,7 +46,14 @@ import {
     isCredentialsSourceUsed,
     isDeviceSecretCredentialUsed,
 } from "~app/entities/DeviceType/utilities";
-import DeviceTypeCertificateTypeCredentialSelect from "~app/entities/DeviceType/fields/DeviceTypeCertificateTypeCredentialSelect";
+import { cidr } from "~app/enums/Cidr";
+import { fieldRequirement } from "~app/enums/FieldRequirement";
+import {
+    collectionShowAndRequireOnTrue,
+    collectionShowOnTrue,
+    showAndRequireOnTrue,
+    showOnTrue,
+} from "~app/utilities/fields";
 
 const falsifyFieldsValueOnChange = (
     // eslint-disable-next-line
@@ -61,7 +61,7 @@ const falsifyFieldsValueOnChange = (
     checked: boolean,
     onChange: () => void,
     values: FormikValues,
-    names: string[] = []
+    names: string[] = [],
 ) => {
     if (!checked) {
         names.forEach((name: string) => {
@@ -78,7 +78,7 @@ const falsifyCertificateTypesFieldsValueOnChange = (
     // eslint-disable-next-line
     setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void,
     checked: boolean,
-    values: FormikValues
+    values: FormikValues,
 ) => {
     if (!checked) {
         if (Array.isArray(values?.certificateTypes)) {
@@ -102,7 +102,7 @@ const getFieldWithRequiredProps = (
     requirements: CommunicationProcedureRequirements,
     requiredField?: string,
     help?: string,
-    requireDeviceVpnCertificate = false
+    requireDeviceVpnCertificate = false,
 ): FieldInterface => {
     if (!requiredField && !requireDeviceVpnCertificate) {
         return {
@@ -147,7 +147,7 @@ const getFieldWithRequiredProps = (
                             t(
                                 requireDeviceVpnCertificate
                                     ? "label.enableDeviceVpnCertificate"
-                                    : "label." + (requiredField ?? "unknown")
+                                    : "label." + (requiredField ?? "unknown"),
                             ) +
                             " " +
                             t("help.requiredFieldEnableToUse") +
@@ -174,7 +174,7 @@ const getFieldProps = (
     name: string,
     requiredField?: string,
     help?: string,
-    requireDeviceVpnCertificate = false
+    requireDeviceVpnCertificate = false,
 ): FieldInterface => {
     if (requirements.communicationProcedureRequirementsRequired.includes(name)) {
         return {
@@ -189,7 +189,7 @@ const getFieldProps = (
             {
                 required: false,
             },
-            getFieldWithRequiredProps(requirements, requiredField, help, requireDeviceVpnCertificate)
+            getFieldWithRequiredProps(requirements, requiredField, help, requireDeviceVpnCertificate),
         );
     }
     return {
@@ -202,7 +202,7 @@ const getFieldProps = (
 const getAlwaysReinstallConfigFieldProps = (
     requirements: CommunicationProcedureRequirements,
     name: string,
-    requiredField: string
+    requiredField: string,
 ): FieldInterface => {
     const help = "help." + name;
 
@@ -220,7 +220,7 @@ const getAlwaysReinstallConfigFieldProps = (
                 required: false,
                 hidden: (values: FormikValues) => values[requiredField] !== true,
             },
-            getFieldWithRequiredProps(requirements, requiredField, help)
+            getFieldWithRequiredProps(requirements, requiredField, help),
         );
     }
     return {
@@ -264,7 +264,7 @@ const handleHasFirmwareOnChange = (
     event: React.SyntheticEvent,
     checked: boolean,
     onChange: () => void,
-    values: FormikValues
+    values: FormikValues,
 ) => {
     // using loop because values variables are not updated yet (using setFieldValue first will not update values variable in this function execution)
     const fieldNamePrefix = "hasFirmware";
@@ -339,10 +339,10 @@ const getDeviceTypeCertificateTypeMTlsScepAuthenticationProps = (): FieldInterfa
 
 const composeGetFields = (
     requirements: CommunicationProcedureRequirements,
-    deviceTypeId: undefined | string | number = undefined
+    deviceTypeId: undefined | string | number = undefined,
 ) => {
     const certificateTypes = requirements.communicationProcedureCertificateCategoryRequired.concat(
-        requirements.communicationProcedureCertificateCategoryOptional
+        requirements.communicationProcedureCertificateCategoryOptional,
     );
 
     const hasCertificateTypeFields: FieldsInterface = {
@@ -571,7 +571,7 @@ const composeGetFields = (
                         event: React.SyntheticEvent,
                         checked: boolean,
                         onChange: () => void,
-                        values: FormikValues
+                        values: FormikValues,
                     ) => {
                         falsifyCertificateTypesFieldsValueOnChange(setFieldValue, checked, values);
                         falsifyFieldsValueOnChange(setFieldValue, checked, onChange, values, [
@@ -596,7 +596,7 @@ const composeGetFields = (
                         event: React.SyntheticEvent,
                         checked: boolean,
                         onChange: () => void,
-                        values: FormikValues
+                        values: FormikValues,
                     ) => {
                         falsifyCertificateTypesFieldsValueOnChange(setFieldValue, checked, values);
                         falsifyFieldsValueOnChange(setFieldValue, checked, onChange, values, [
@@ -620,7 +620,7 @@ const composeGetFields = (
                         event: React.SyntheticEvent,
                         checked: boolean,
                         onChange: () => void,
-                        values: FormikValues
+                        values: FormikValues,
                     ) =>
                         falsifyFieldsValueOnChange(setFieldValue, checked, onChange, values, [
                             "hasMasquerade",

@@ -46,7 +46,7 @@ class TypeCaster
      * handles on, off, etc.
      * Returns boolean value or if convert fail null is returned.
      */
-    public static function toBoolOrNull(mixed $value): null|bool
+    public static function toBoolOrNull(mixed $value): ?bool
     {
         if (is_null($value)) {
             return null;
@@ -80,7 +80,7 @@ class TypeCaster
     /**
      * Converts a mixed input value into a string representation for a given variable type.
      */
-    public static function mixedToString(null|bool|int|string|float|array $inputValue): string
+    public static function mixedToString(bool|int|string|float|array|null $inputValue): string
     {
         if (\is_null($inputValue)) {
             return 'null';
@@ -100,7 +100,7 @@ class TypeCaster
     /**
      * Parses a string value into the typed value for a given variable type.
      */
-    public static function getTypedVariableTypeValue(VariableType $variableType, bool|int|string|float|array $inputValue): null|bool|int|float|string|array
+    public static function getTypedVariableTypeValue(VariableType $variableType, bool|int|string|float|array $inputValue): bool|int|float|string|array|object|null
     {
         switch ($variableType) {
             case VariableType::STRING:
@@ -112,7 +112,7 @@ class TypeCaster
             case VariableType::FLOAT:
                 return filter_var($inputValue, FILTER_VALIDATE_FLOAT, FILTER_NULL_ON_FAILURE);
             case VariableType::JSON_OBJECT:
-                return json_decode($inputValue, true);
+                return json_decode($inputValue);
             default:
                 throw new UnsupportedValueException($variableType);
         }

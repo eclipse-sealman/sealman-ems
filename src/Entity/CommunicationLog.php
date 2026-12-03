@@ -100,7 +100,7 @@ class CommunicationLog implements DenyInterface, CreatedAtEntityInterface, LogLe
     #[Groups(['representation', 'identification'])]
     public function getRepresentation(): string
     {
-        return (string) ('CommunicationLog');
+        return (string) 'CommunicationLog';
     }
 
     public function addAccessTag(AccessTag $accessTag)

@@ -70,8 +70,8 @@ class SgGatewayCommunication extends AbstractDeviceCommunication
 
         $path = $deviceType->getValidRoutePrefix().'/configuration';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\SgGatewayController::configurationAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\SgGatewayController::configurationAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';

@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { FieldsInterface, getFields } from "@arteneo/forge";
+import React from "react";
 import RadioDisableDocumentation from "~app/components/Form/fields/RadioDisableDocumentation";
 
 const composeGetFields = (isVpnAvailable: boolean) => {

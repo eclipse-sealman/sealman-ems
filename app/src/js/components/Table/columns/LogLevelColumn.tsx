@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import { logLevel } from "~app/enums/LogLevel";
+import React from "react";
 import EnumColorColumn, { EnumColorColumnProps } from "~app/components/Table/columns/EnumColorColumn";
+import { logLevel } from "~app/enums/LogLevel";
 
 type LogLevelColumnProps = Optional<EnumColorColumnProps, "enum">;
 

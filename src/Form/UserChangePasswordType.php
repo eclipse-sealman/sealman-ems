@@ -19,6 +19,7 @@ use App\Validator\Constraints\Password;
 use Carve\ApiBundle\Validator\Constraints\NotBlank;
 use Carve\ApiBundle\Validator\Constraints\PasswordIdenticalCompare;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -38,6 +39,8 @@ class UserChangePasswordType extends AbstractType
                 new NotBlank(),
             ],
         ]);
+
+        $builder->add('forcePasswordChange', CheckboxType::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, RadioEnum, FieldsInterface, SelectApi } from "@arteneo/forge";
-import { sourceType } from "~app/entities/Firmware/enums";
+import React from "react";
 import FirmwareFilepath from "~app/components/Form/fields/FirmwareFilepath";
+import { sourceType } from "~app/entities/Firmware/enums";
 import { showAndRequireOnEqual } from "~app/utilities/fields";
 
 const composeGetFields = (deviceTypeId: number) => {

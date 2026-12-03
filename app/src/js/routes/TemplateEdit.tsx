@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { ContentCopyOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import { ContentCopyOutlined } from "@mui/icons-material";
+import axios from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import getFields from "~app/entities/Template/fields";
-import { TemplateInterface } from "~app/entities/Template/definitions";
 import SurfaceTitle from "~app/components/Common/SurfaceTitle";
+import { TemplateInterface } from "~app/entities/Template/definitions";
+import getFields from "~app/entities/Template/fields";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const TemplateEdit = () => {
     const navigate = useNavigate();

@@ -16,7 +16,7 @@ type LogLevelType = "debug" | "info" | "warning" | "error" | "critical";
 const logLevel = new EnumColor(
     ["debug", "info", "warning", "error", "critical"],
     ["default", "info", "warning", "error", "critical"],
-    "enum.common.logLevel."
+    "enum.common.logLevel.",
 );
 
 export { logLevel, LogLevelType };

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { useLoader } from "@arteneo/forge";
 import { Box, LinearProgress } from "@mui/material";
+import React from "react";
 
 const GlobalLoader = () => {
     const { visibleGlobalLoader } = useLoader();

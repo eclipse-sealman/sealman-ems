@@ -16,10 +16,11 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Entity\User;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-class UserDeviceSecretCredentialsFixtures extends AbstractFixtureGroupProd
+class UserDeviceSecretCredentialsFixtures extends AbstractFixtureGroupProd implements DependentFixtureInterface
 {
     /**
      * @var UserPasswordHasherInterface
@@ -42,5 +43,12 @@ class UserDeviceSecretCredentialsFixtures extends AbstractFixtureGroupProd
         $manager->persist($deviceSecretCredential);
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            SystemUserFixtures::class,
+        ];
     }
 }

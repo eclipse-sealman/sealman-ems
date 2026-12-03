@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ResultButtonLink, ResultButtonLinkProps, ColumnActionInterface, Optional } from "@arteneo/forge";
 import { KeyboardDoubleArrowRightOutlined } from "@mui/icons-material";
+import React from "react";
 
 type ImportFileProcessProps = Optional<ResultButtonLinkProps, "to"> & ColumnActionInterface;
 

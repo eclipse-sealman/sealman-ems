@@ -55,6 +55,7 @@ services:
                 - "/web"
             int $sessionTimeout: "%env(int:SESSION_TIMEOUT)%"
             int $accessTokenTtl: "%env(int:ACCESS_TOKEN_TTL)%"
+            string $ssoMicrosoftOidcOauthAuthority: "%env(string:SSO_MICROSOFTOIDC_OAUTH_AUTHORITY)%"
             string $refreshTokenParameterName: "%gesdinet_jwt_refresh_token.token_parameter_name%"
             string $refreshTokenReturnExpirationParameterName: "%gesdinet_jwt_refresh_token.return_expiration_parameter_name%"
 

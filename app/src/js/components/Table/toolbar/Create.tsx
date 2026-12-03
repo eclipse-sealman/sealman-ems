@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Create as ForgeCreate, CreateProps } from "@arteneo/forge";
+import { Create as ForgeCreate, type CreateProps } from "@arteneo/forge";
 import { AddOutlined } from "@mui/icons-material";
+import React from "react";
 
 const Create = (props: CreateProps) => {
     return (

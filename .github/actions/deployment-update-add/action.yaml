@@ -1,5 +1,5 @@
-name: "Update deployment version (production and test) and git add"
-description: "Update deployment version (production and test) and git add"
+name: "Update deployment version and git add"
+description: "Update deployment version and git add"
 
 inputs:
     version:
@@ -13,5 +13,4 @@ runs:
           shell: bash
           run: |
               sed -i "s/^APPLICATION_VERSION=.*/APPLICATION_VERSION=${{ inputs.version }}/" "docker/deployments/production/.env"
-              sed -i "s/^APPLICATION_VERSION=.*/APPLICATION_VERSION=${{ inputs.version }}/" "docker/deployments/test/.env"
-              git add "docker/deployments/production/.env" "docker/deployments/test/.env"
+              git add "docker/deployments/production/.env""

@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { type ColumnPathInterface, ResultInterface } from "@arteneo/forge";
 import { getIn } from "formik";
-import { ColumnPathInterface, ResultInterface } from "@arteneo/forge";
+import React from "react";
 import ConfigShow from "~app/entities/Config/actions/ConfigShow";
 
 const ConfigShowColumn = ({ result, columnName, path }: ColumnPathInterface) => {

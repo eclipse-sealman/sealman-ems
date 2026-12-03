@@ -9,9 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { EditOutlined } from "@mui/icons-material";
-import axios from "axios";
 import {
     ButtonDialogFormFieldset,
     ColumnActionInterface,
@@ -20,11 +17,14 @@ import {
     useHandleCatch,
     AXIOS_CANCELLED_UNMOUNTED,
 } from "@arteneo/forge";
-import { ConfigInterface } from "~app/entities/Config/definitions";
-import { getFormatConfig, getHasAlwaysReinstallConfig } from "~app/entities/Config/utilities";
-import composeGetFields from "~app/entities/Config/fields";
+import { EditOutlined } from "@mui/icons-material";
+import axios from "axios";
+import React from "react";
 import { useConfiguration } from "~app/contexts/Configuration";
 import { useDetails } from "~app/contexts/Details";
+import { ConfigInterface } from "~app/entities/Config/definitions";
+import composeGetFields from "~app/entities/Config/fields";
+import { getFormatConfig, getHasAlwaysReinstallConfig } from "~app/entities/Config/utilities";
 
 type ConfigEditProps = ColumnActionInterface & Optional<ButtonDialogFormFieldsetProps, "dialogProps">;
 
@@ -67,7 +67,7 @@ const ConfigEdit = ({ result, ...props }: ConfigEditProps) => {
         configGeneratorPhp,
         configGeneratorTwig,
         config.feature,
-        config.id
+        config.id,
     );
     const fields = getFields();
 

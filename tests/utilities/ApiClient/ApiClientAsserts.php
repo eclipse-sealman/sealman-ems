@@ -16,7 +16,7 @@ declare(strict_types=1);
 namespace Tests\Utilities\ApiClient;
 
 use Carve\ApiBundle\Helper\Arr;
-use Doctrine\ORM\Proxy\Proxy;
+use Doctrine\Persistence\Proxy;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 
@@ -224,7 +224,7 @@ trait ApiClientAsserts
         $id = Arr::get($response, $parameterId);
         $this->testCase->getEntityManager()->clear();
         $entity = $this->testCase->getRepository($request->entityClass)->find($id);
-        if (!$entity instanceof $request->entityClass) {
+        if (null === $entity || null === $request->entityClass || !$entity instanceof $request->entityClass) {
             $this->throw('Entity of class "'.$request->entityClass.'" with ID = "'.$id.'" not found in the database', __FUNCTION__, $request);
         }
 

@@ -14,7 +14,9 @@ import EnumColor from "~app/classes/EnumColor";
 type SecretOperationType =
     | "communicationShow"
     | "communicationRenew"
+    | "communicationClearFallback"
     | "userShow"
+    | "userShowFallback"
     | "userShowPreviousLog"
     | "userShowUpdatedLog"
     | "userShowCommunicationLog"
@@ -28,7 +30,9 @@ const secretOperation = new EnumColor(
     [
         "communicationShow",
         "communicationRenew",
+        "communicationClearFallback",
         "userShow",
+        "userShowFallback",
         "userShowPreviousLog",
         "userShowUpdatedLog",
         "userShowCommunicationLog",
@@ -38,7 +42,7 @@ const secretOperation = new EnumColor(
         "userEdit",
         "userCreate",
     ],
-    ["info", "success", "info", "info", "info", "info", "info", "info", "error", "warning", "warning"],
-    "enum.configuration.secretOperation."
+    ["info", "success", "info", "info", "info", "info", "info", "info", "info", "info", "error", "warning", "warning"],
+    "enum.configuration.secretOperation.",
 );
 export { secretOperation, SecretOperationType };

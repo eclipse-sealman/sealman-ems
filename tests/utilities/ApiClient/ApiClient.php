@@ -19,9 +19,6 @@ use Carve\ApiBundle\Helper\Arr;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-
-use function Symfony\Component\String\u;
-
 use Symfony\Component\Uid\Uuid;
 use Tests\Utilities\Abstract\AbstractTestCase;
 use Tests\Utilities\ApiClient\Requests\AccessTagRequests;
@@ -30,6 +27,7 @@ use Tests\Utilities\ApiClient\Requests\ConfigRequests;
 use Tests\Utilities\ApiClient\Requests\DeviceAuthenticationRequests;
 use Tests\Utilities\ApiClient\Requests\DeviceEndpointDeviceRequests;
 use Tests\Utilities\ApiClient\Requests\DeviceRequests;
+use Tests\Utilities\ApiClient\Requests\DeviceSecretRequests;
 use Tests\Utilities\ApiClient\Requests\DeviceTypeRequests;
 use Tests\Utilities\ApiClient\Requests\DocumentationRequests;
 use Tests\Utilities\ApiClient\Requests\FirmwareRequests;
@@ -40,6 +38,8 @@ use Tests\Utilities\ApiClient\Requests\TemplateVersionRequests;
 use Tests\Utilities\ApiClient\Requests\UserRequests;
 use Tests\Utilities\ApiClient\Requests\VpnConnectionRequests;
 use Tests\Utilities\ApiClient\Requests\VpnRequests;
+
+use function Symfony\Component\String\u;
 
 /**
  * TODO:
@@ -59,6 +59,7 @@ class ApiClient
     use TemplateRequests;
     use TemplateVersionRequests;
     use DeviceRequests;
+    use DeviceSecretRequests;
     use DeviceEndpointDeviceRequests;
     use ImportRequests;
     use DeviceTypeRequests;
@@ -87,6 +88,7 @@ class ApiClient
         $requests = array_merge($requests, $this->getTemplateRequests());
         $requests = array_merge($requests, $this->getTemplateVersionRequests());
         $requests = array_merge($requests, $this->getDeviceRequests());
+        $requests = array_merge($requests, $this->getDeviceSecretRequests());
         $requests = array_merge($requests, $this->getDeviceEndpointDeviceRequests());
         $requests = array_merge($requests, $this->getDeviceTypeRequests());
         $requests = array_merge($requests, $this->getImportRequests());

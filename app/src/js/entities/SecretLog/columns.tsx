@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { ActionsColumn, getColumns, RepresentationColumn } from "@arteneo/forge";
-import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
+import React from "react";
 import ResultDialogMessage from "~app/components/Table/actions/ResultDialogMessage";
 import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
+import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
 import EnumColorColumn from "~app/components/Table/columns/EnumColorColumn";
-import { secretOperation } from "~app/entities/SecretLog/enums";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import ResultShowPreviousSecretValue from "~app/entities/SecretLog/actions/ResultShowPreviousSecretValue";
 import ResultShowUpdatedSecretValue from "~app/entities/SecretLog/actions/ResultShowUpdatedSecretValue";
+import { secretOperation } from "~app/entities/SecretLog/enums";
 
 const columns = {
     operation: <EnumColorColumn {...{ enum: secretOperation }} />,

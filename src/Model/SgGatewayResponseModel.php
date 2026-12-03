@@ -31,7 +31,7 @@ class SgGatewayResponseModel extends ResponseModel
      * Configuration
      */
     #[Groups(['sgGateway:configuration'])]
-    private null|string|SerializableJson $configuration = null;
+    private string|SerializableJson|null $configuration = null;
 
     /**
      *  Error information.
@@ -49,12 +49,12 @@ class SgGatewayResponseModel extends ResponseModel
         $this->serialNumber = $serialNumber;
     }
 
-    public function getConfiguration(): null|string|SerializableJson
+    public function getConfiguration(): string|SerializableJson|null
     {
         return $this->configuration;
     }
 
-    public function setConfiguration(null|string|SerializableJson $configuration)
+    public function setConfiguration(string|SerializableJson|null $configuration)
     {
         $this->configuration = $configuration;
     }

@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { MemoryOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/DeviceTypeHardware/columns";
-import getFilters from "~app/entities/DeviceTypeHardware/filters";
-import getEditFields from "~app/entities/DeviceTypeHardware/editFields";
-import Builder from "~app/components/Crud/Builder";
-import { useParams } from "react-router-dom";
 import { useHandleCatch, useLoader } from "@arteneo/forge";
-import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
+import { MemoryOutlined } from "@mui/icons-material";
 import axios from "axios";
 import { FormikValues } from "formik";
 import { cloneDeep } from "lodash";
+import React from "react";
+import { useParams } from "react-router";
+import Builder from "~app/components/Crud/Builder";
+import { DeviceTypeInterface } from "~app/entities/DeviceType/definitions";
+import getColumns from "~app/entities/DeviceTypeHardware/columns";
+import getEditFields from "~app/entities/DeviceTypeHardware/editFields";
+import getFilters from "~app/entities/DeviceTypeHardware/filters";
 
 const DeviceTypeHardware = () => {
     const { deviceTypeId } = useParams();

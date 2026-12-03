@@ -9,13 +9,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { ListItem, ListItemButton, ListItemText } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ListItem, ListItemButton, ListItemText } from "@mui/material";
-import { Link, useLocation } from "react-router-dom";
-import { isLocationActive } from "~app/utilities/location";
+import { Link, useLocation } from "react-router";
 import { useSidebar } from "~app/contexts/Sidebar";
 import { RoleCheckerProps, useUser } from "~app/contexts/User";
+import { isLocationActive } from "~app/utilities/location";
 
 interface SidebarChildNodeProps extends RoleCheckerProps {
     label: string;

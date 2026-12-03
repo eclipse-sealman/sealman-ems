@@ -95,7 +95,7 @@ class ConfigLog implements DenyInterface, TimestampableEntityInterface, LogLevel
     }
 
     #[Groups(['special:export'])]
-    public function getFeatureName(): string|null
+    public function getFeatureName(): ?string
     {
         switch ($this->getFeature()) {
             case Feature::PRIMARY:

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { TranslateVariablesInterface } from "@arteneo/forge";
 import { Box, SxProps, Typography } from "@mui/material";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { Link, To } from "react-router-dom";
+import { Link, To } from "react-router";
 import ButtonBack from "~app/components/Common/ButtonBack";
 
 interface SurfaceTitleProps {
@@ -65,7 +65,7 @@ const SurfaceTitle = ({
     const getTranslate = (
         label: string,
         labelVariables: TranslateVariablesInterface = {},
-        disableTranslate = false
+        disableTranslate = false,
     ) => {
         if (disableTranslate) {
             return label;

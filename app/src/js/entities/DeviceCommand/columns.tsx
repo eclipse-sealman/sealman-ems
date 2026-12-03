@@ -9,14 +9,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
-import VpnDeviceColumn from "~app/components/Table/columns/VpnDeviceColumn";
-import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
 import DateTimeSecondsColumn from "~app/components/Table/columns/DateTimeSecondsColumn";
-import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
 import DeviceCommandStatusColumn from "~app/components/Table/columns/DeviceCommandStatusColumn";
+import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
+import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
+import VpnDeviceColumn from "~app/components/Table/columns/VpnDeviceColumn";
 
 const columns = {
     device: <VpnDeviceColumn />,

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { PolicyOutlined } from "@mui/icons-material";
 import { DenyInterface, ResultButtonDownload, ResultButtonDownloadProps, ResultInterface } from "@arteneo/forge";
-import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
+import { PolicyOutlined } from "@mui/icons-material";
+import React from "react";
 import { CertificateTypeProps } from "~app/definitions/CertificateTypeDefinitions";
+import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
 import { isDenyHidden } from "~app/utilities/common";
 
 type ResultCertificateDownloadPkcs12Props = Omit<ResultButtonDownloadProps, "endpoint"> &

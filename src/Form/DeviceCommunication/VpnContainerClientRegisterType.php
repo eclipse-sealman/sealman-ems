@@ -35,7 +35,7 @@ class VpnContainerClientRegisterType extends AbstractType
         $resolver->setDefaults([
             'csrf_protection' => false,
             'data_class' => VpnContainerClientModel::class,
-             // Validation groups provided in controller
+            // Validation groups provided in controller
             'constraints' => [
                 new Callback([$this, 'validateFields']),
             ],

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, useError } from "@arteneo/forge";
 import { Box } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import ErrorContent from "~app/components/ErrorContent";
 import { useUser } from "~app/contexts/User";
 

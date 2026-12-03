@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { getIn } from "formik";
-import _ from "lodash";
-import { PrecisionManufacturingOutlined } from "@mui/icons-material";
 import {
     ResultButtonDialogFormAlertFieldset,
     ResultButtonDialogFormAlertFieldsetProps,
     Optional,
     Checkbox,
 } from "@arteneo/forge";
+import { PrecisionManufacturingOutlined } from "@mui/icons-material";
+import { getIn } from "formik";
+import _ from "lodash";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 import { useDeviceType } from "~app/contexts/DeviceType";
 

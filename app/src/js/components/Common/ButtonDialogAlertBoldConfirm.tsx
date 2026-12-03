@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Button, ButtonProps } from "@arteneo/forge";
+import React from "react";
 import DialogAlertBoldConfirm, { DialogAlertBoldConfirmProps } from "~app/components/Dialog/DialogAlertBoldConfirm";
 
 interface ButtonDialogAlertBoldConfirmProps extends ButtonProps {

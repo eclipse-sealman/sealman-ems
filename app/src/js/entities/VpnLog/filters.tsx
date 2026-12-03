@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     DateTimeFromFilter,
     DateTimeToFilter,
@@ -18,10 +17,11 @@ import {
     SelectEnumFilter,
     TextFilter,
 } from "@arteneo/forge";
-import { logLevel } from "~app/enums/LogLevel";
-import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
+import React from "react";
 import DeviceFilter from "~app/components/Table/filters/DeviceFilter";
 import EndpointDeviceFilter from "~app/components/Table/filters/EndpointDeviceFilter";
+import MultiselectDeviceTypeFilter from "~app/components/Table/filters/MultiselectDeviceTypeFilter";
+import { logLevel } from "~app/enums/LogLevel";
 
 const filters = {
     deviceType: <MultiselectDeviceTypeFilter {...{ endpoint: "/options/vpn/device/types" }} />,

@@ -44,6 +44,7 @@ class MicrosoftOidcManagerTest extends AbstractTestCase
             ProdFixtures\UserDeviceX509CredentialsFixtures::class,
             ProdFixtures\UserFixtures::class,
             TestFixtures\Configuration\SsoMicrosoftOidcFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 

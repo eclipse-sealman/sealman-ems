@@ -112,7 +112,6 @@ class AuthenticationController extends AbstractFOSRestController
         $this->refreshTokenManager->save($refreshToken);
 
         // Empty response to avoid giving any information about validity of refreshTokenString
-        return;
     }
 
     #[Rest\Post('/change/password/required')]
@@ -179,11 +178,11 @@ class AuthenticationController extends AbstractFOSRestController
                 $this->authenticationManager->registerLoginAttempt(true, true, $user->getUsername(), $user);
 
                 return $data;
-            } else {
-                // Note: increaseFailedLoginAttempts function does not execute entityManager->flush()
-                $this->authenticationManager->increaseFailedLoginAttempts($user);
-                $this->authenticationManager->registerLoginAttempt(true, false, $user->getUsername(), $user);
             }
+
+            // Note: increaseFailedLoginAttempts function does not execute entityManager->flush()
+            $this->authenticationManager->increaseFailedLoginAttempts($user);
+            $this->authenticationManager->registerLoginAttempt(true, false, $user->getUsername(), $user);
         }
 
         return $form;

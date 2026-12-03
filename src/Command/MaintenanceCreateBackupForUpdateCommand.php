@@ -18,6 +18,8 @@ namespace App\Command;
 use App\Entity\Maintenance;
 use App\Enum\MaintenanceStatus;
 use App\Enum\MaintenanceType;
+use App\EventListener\AuditableListener;
+use App\Service\Helper\ActorProviderTrait;
 use App\Service\Helper\EntityManagerTrait;
 use App\Service\Helper\MaintenanceManagerTrait;
 use Symfony\Component\Console\Command\Command;
@@ -29,6 +31,13 @@ class MaintenanceCreateBackupForUpdateCommand extends Command
 {
     use MaintenanceManagerTrait;
     use EntityManagerTrait;
+    use ActorProviderTrait;
+
+    public function __construct(
+        private AuditableListener $auditableListener,
+    ) {
+        parent::__construct();
+    }
 
     protected function configure(): void
     {
@@ -38,6 +47,8 @@ class MaintenanceCreateBackupForUpdateCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        $this->actorProvider->setSystemActor();
+
         $io = new SymfonyStyle($input, $output);
 
         $maintenance = new Maintenance();
@@ -45,6 +56,7 @@ class MaintenanceCreateBackupForUpdateCommand extends Command
 
         $this->entityManager->persist($maintenance);
         $this->entityManager->flush();
+        $this->auditableListener->flushChanges();
 
         $maintenanceId = $maintenance->getId();
         $this->entityManager->clear();

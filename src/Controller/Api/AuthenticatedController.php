@@ -19,6 +19,7 @@ use App\Attribute\Areas;
 use App\Attribute\IsGrantedOr;
 use App\Form\AuthenticatedChangePasswordType;
 use App\Service\Helper\PasswordManagerTrait;
+use App\Service\Helper\UserTrait;
 use Carve\ApiBundle\Attribute as Api;
 use FOS\RestBundle\Controller\AbstractFOSRestController;
 use FOS\RestBundle\Controller\Annotations as Rest;
@@ -34,6 +35,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 #[OA\Tag('Authenticated')]
 class AuthenticatedController extends AbstractFOSRestController
 {
+    use UserTrait;
     use PasswordManagerTrait;
 
     #[Rest\Post('/change/password')]

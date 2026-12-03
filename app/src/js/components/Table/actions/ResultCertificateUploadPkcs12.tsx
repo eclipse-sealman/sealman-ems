@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     ResultButtonDialogFormFieldset,
     ResultButtonDialogFormFieldsetProps,
@@ -17,10 +16,11 @@ import {
     DenyInterface,
 } from "@arteneo/forge";
 import { AddModeratorOutlined } from "@mui/icons-material";
-import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
-import getFields from "~app/fields/CertificatePkcs12Fields";
+import React from "react";
 import { useDetails } from "~app/contexts/Details";
 import { CertificateTypeProps } from "~app/definitions/CertificateTypeDefinitions";
+import EntityButtonInterface from "~app/definitions/EntityButtonInterface";
+import getFields from "~app/fields/CertificatePkcs12Fields";
 import { isDenyHidden } from "~app/utilities/common";
 
 type ResultCertificateUploadPkcs12Props = Optional<ResultButtonDialogFormFieldsetProps, "dialogProps"> &

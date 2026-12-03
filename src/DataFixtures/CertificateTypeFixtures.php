@@ -20,9 +20,10 @@ use App\Enum\CertificateBehavior;
 use App\Enum\CertificateCategory;
 use App\Enum\CertificateEntity;
 use App\Enum\PkiType;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class CertificateTypeFixtures extends AbstractFixtureGroupProd
+class CertificateTypeFixtures extends AbstractFixtureGroupProd implements DependentFixtureInterface
 {
     public const DEVICE_VPN_CERTIFICATE_TYPE = 'deviceVpnCertificateType';
     public const TECHNICIAN_VPN_CERTIFICATE_TYPE = 'technicianVpnCertificateType';
@@ -105,5 +106,12 @@ class CertificateTypeFixtures extends AbstractFixtureGroupProd
         $this->addReference(self::TECHNICIAN_VPN_CERTIFICATE_TYPE, $technicianVpnCertificateType);
         $this->addReference(self::DPS_CERTIFICATE_TYPE, $dpsCertificateType);
         $this->addReference(self::EDGE_CA_CERTIFICATE_TYPE, $edgeCaCertificateType);
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            SystemUserFixtures::class,
+        ];
     }
 }

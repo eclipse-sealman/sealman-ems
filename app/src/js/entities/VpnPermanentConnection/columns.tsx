@@ -9,10 +9,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, TextColumn } from "@arteneo/forge";
-import VpnTargetColumn from "~app/components/Table/columns/VpnTargetColumn";
+import React from "react";
 import VpnConnectionColumn from "~app/components/Table/columns/VpnConnectionColumn";
+import VpnTargetColumn from "~app/components/Table/columns/VpnTargetColumn";
 
 const columns = {
     target: <VpnTargetColumn />,

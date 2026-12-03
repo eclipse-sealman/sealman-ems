@@ -16,14 +16,14 @@ declare(strict_types=1);
 namespace App\DeviceCommunication;
 
 use App\DeviceCommunication\Trait\RouterCommunicationInterface;
-use App\Entity\Config;
 use App\Entity\DeviceType;
 use App\Entity\Firmware;
+use App\Entity\FirmwareHardwareFile;
+use App\Entity\Traits\FirmwareStatusEntityInterface;
 use App\Enum\CommunicationProcedureRequirement;
 use App\Enum\Feature;
+use App\Exception\UnsupportedValueException;
 use App\Model\ConfigDevice;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouteCollection;
 
@@ -37,8 +37,8 @@ class RouterCommunication extends RouterOneConfigCommunication implements Router
 
         $path = $deviceType->getValidRoutePrefix().'/config';
         $defaults = [
-                '_controller' => 'App\Controller\DeviceCommunication\RouterController::configAction',
-            ];
+            '_controller' => 'App\Controller\DeviceCommunication\RouterController::configAction',
+        ];
         $requirements = [];
         $options = [];
         $host = '';
@@ -63,6 +63,7 @@ class RouterCommunication extends RouterOneConfigCommunication implements Router
             CommunicationProcedureRequirement::HAS_VPN,
             CommunicationProcedureRequirement::HAS_ENDPOINT_DEVICES,
             CommunicationProcedureRequirement::HAS_HARDWARES,
+            CommunicationProcedureRequirement::HAS_FIRMWARE2,
         ];
 
         return $requirements;
@@ -83,6 +84,34 @@ class RouterCommunication extends RouterOneConfigCommunication implements Router
     }
 
     /**
+     * Processing secondary firmware in config endpoint.
+     * Method extracted from processRouter to be able to disable this processing in DSA routers.
+     */
+    protected function processSecondaryFirmwareInConfigEndpoint(): void
+    {
+        if ($this->processFirmware(Feature::SECONDARY, (string) $this->getRouterModel()->getModuleVersion(), $this->getReceivedDeviceHardwareVersion())) {
+            $this->getDevice()->setReinstallFirmware2(true);
+        }
+    }
+
+    /**
+     * Processing reinstall secondary firmware in config endpoint.
+     * Method extracted from processRouter to be able to disable this processing in DSA routers.
+     */
+    protected function processReinstallSecondaryFirmwareInConfigEndpoint(bool $reinstallingFirmware): bool
+    {
+        if (!$reinstallingFirmware) {
+            $reinstallingFirmware = $this->processReinstallFirmware(
+                feature: Feature::SECONDARY,
+                receivedFirmwareVersion: $this->getRouterModel()->getModuleVersion(),
+                receivedDeviceHardwareVersion: $this->getReceivedDeviceHardwareVersion()
+            );
+        }
+
+        return $reinstallingFirmware;
+    }
+
+    /**
      * Processing existing Router.
      */
     protected function processRouter(): void
@@ -100,6 +129,8 @@ class RouterCommunication extends RouterOneConfigCommunication implements Router
                 $this->getDevice()->setReinstallFirmware1(true);
             }
 
+            $this->processSecondaryFirmwareInConfigEndpoint();
+
             if (!$this->processRequestDiagnoseData()) {
                 // Firmware operations
                 $reinstallingFirmware = $this->processReinstallFirmware(
@@ -107,6 +138,8 @@ class RouterCommunication extends RouterOneConfigCommunication implements Router
                     receivedFirmwareVersion: $this->getRouterModel()->getFirmware(),
                     receivedDeviceHardwareVersion: $this->getReceivedDeviceHardwareVersion()
                 );
+
+                $reinstallingFirmware = $this->processReinstallSecondaryFirmwareInConfigEndpoint($reinstallingFirmware);
 
                 // If not reinstalling firmware, try to send StartupConfig or RunningConfig
                 if (!$reinstallingFirmware) {
@@ -156,21 +189,68 @@ class RouterCommunication extends RouterOneConfigCommunication implements Router
     {
         $firmwareVersion = $this->normalizeFirmwareVersion($this->getRouterModel()->getFirmware());
 
-        if (Feature::PRIMARY == $feature) {
-            $contentType = self::CONFIG_TYPE_STARTUP;
-            $this->getDevice()->setReinstallConfig1(false);
-        }
-        if (Feature::SECONDARY == $feature) {
-            $contentType = self::CONFIG_TYPE_RUNNING;
-            $this->getDevice()->setReinstallConfig2(false);
+        switch ($feature) {
+            case Feature::PRIMARY:
+                $contentType = self::CONFIG_TYPE_STARTUP;
+                $this->getDevice()->setReinstallConfig1(false);
+                break;
+            case Feature::SECONDARY:
+                $contentType = self::CONFIG_TYPE_RUNNING;
+                $this->getDevice()->setReinstallConfig2(false);
+                break;
+            default:
+                throw new UnsupportedValueException($feature);
         }
 
         $this->getResponse()->headers->set('Content-Type', $this->normalizeContentType($contentType, $firmwareVersion));
         $this->getResponse()->setContent($generatedConfigDevice->getConfigGenerated());
     }
 
+    protected function handleReinstallFirmware(Feature $feature, Firmware $firmware, ?FirmwareHardwareFile $firmwareHardwareFile = null): void
+    {
+        if (Feature::PRIMARY === $feature) {
+            parent::handleReinstallFirmware($feature, $firmware, $firmwareHardwareFile);
+
+            return;
+        }
+
+        $this->getResponse()->headers->set('Content-Type', $this->normalizeContentType(self::RESPONSE_FIRMWARE_HEADER, $this->normalizeFirmwareVersion($firmware->getVersion())));
+
+        $md5 = null !== $firmwareHardwareFile ? $firmwareHardwareFile->getMd5() : $firmware->getMd5();
+
+        $parts = [];
+        $parts[] = 'MODULE_URL="'.$this->getFirmwareUrl($feature, $firmware, $firmwareHardwareFile).'"';
+        $parts[] = 'MODULE_MD5="'.$md5.'"';
+        $parts[] = 'MODULE_VERSION="'.$firmware->getVersion().'"';
+
+        $this->getResponse()->setContent(implode("\r\n", $parts));
+
+        $this->getDevice()->setReinstallFirmware2(false);
+        $this->entityManager->persist($this->getDevice());
+    }
+
     protected function handleNoChangeResponse(): void
     {
         // Just empty response in this case
+    }
+
+    protected function updateLastDataInformation(): void
+    {
+        parent::updateLastDataInformation();
+
+        if ($this->getDevice()) {
+            $this->fillVersionFirmware2($this->getDevice());
+        }
+    }
+
+    public function fillVersionFirmware2(FirmwareStatusEntityInterface $entity): FirmwareStatusEntityInterface
+    {
+        if ($this->getRouterModel()) {
+            if ($this->getDeviceType() && $this->getDeviceType()->getHasFirmware2()) {
+                $entity->setFirmwareVersion2($this->getRouterModel()->getModuleVersion());
+            }
+        }
+
+        return $entity;
     }
 }

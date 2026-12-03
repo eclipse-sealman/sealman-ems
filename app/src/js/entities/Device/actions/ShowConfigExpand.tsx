@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { SettingsOutlined } from "@mui/icons-material";
-import { DeviceInterface } from "~app/entities/Device/definitions";
+import React from "react";
 import ButtonExpand from "~app/components/Common/ButtonExpand";
 import ResultDialogMonaco from "~app/components/Table/actions/ResultDialogMonaco";
+import { DeviceInterface } from "~app/entities/Device/definitions";
 
 interface ShowConfigExpandProps {
     device: DeviceInterface;

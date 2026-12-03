@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { getIn } from "formik";
-import { formatUptime } from "~app/utilities/format";
+import React from "react";
 import DisplayUnits from "~app/components/Common/DisplayUnits";
+import { formatUptime } from "~app/utilities/format";
 
 interface UptimeColumnProps extends ColumnPathInterface {
     uptimeSecondsPath: string;

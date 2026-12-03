@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface } from "@arteneo/forge";
+import { type ColumnPathInterface } from "@arteneo/forge";
 import { CloudUploadOutlined, LinkOutlined } from "@mui/icons-material";
 import { Tooltip } from "@mui/material";
-import { useTranslation } from "react-i18next";
 import { getIn } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 const FirmwareSourceTypeColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     const { t } = useTranslation();

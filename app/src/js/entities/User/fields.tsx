@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Text, getFields, Checkbox, MultiselectApi, DateTimePicker } from "@arteneo/forge";
+import React from "react";
 import PasswordComplexityHelp from "~app/components/Form/fields/PasswordComplexityHelp";
-import { showAndRequireOnFalse, showOn, showOnFalse, showOnTrue } from "~app/utilities/fields";
-import UserCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/UserCertificateAutomaticBehaviorCollection";
 import PasswordWithObfuscatedValue from "~app/components/Form/fields/PasswordWithObfuscatedValue";
+import UserCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/UserCertificateAutomaticBehaviorCollection";
+import { showAndRequireOnFalse, showOn, showOnFalse, showOnTrue } from "~app/utilities/fields";
 
 const fields = {
     username: <Text {...{ required: true }} />,
@@ -51,6 +51,7 @@ const fields = {
     ),
     enabledExpireAt: <DateTimePicker {...{ help: true, ...showOnTrue("enabled") }} />,
     certificateBehaviours: <UserCertificateAutomaticBehaviorCollection />,
+    forcePasswordChange: <Checkbox />,
     disablePasswordExpire: <Checkbox />,
     totpEnabled: <Checkbox {...{ help: true }} />,
 };

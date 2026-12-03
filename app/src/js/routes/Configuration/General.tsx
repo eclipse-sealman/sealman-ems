@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BuildOutlined } from "@mui/icons-material";
+import React from "react";
+import { useConfiguration } from "~app/contexts/Configuration";
 import getFields from "~app/entities/Configuration/generalFields";
 import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
-import { useConfiguration } from "~app/contexts/Configuration";
 
 const generalConfiguration: ConfigurationChangeInterface = {
     endpoint: "/general",

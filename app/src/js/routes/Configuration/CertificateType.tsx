@@ -9,16 +9,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { SecurityOutlined } from "@mui/icons-material";
-import getColumns from "~app/entities/CertificateType/columns";
-import getFilters from "~app/entities/CertificateType/filters";
-import composeGetFields from "~app/entities/CertificateType/fields";
-import Builder from "~app/components/Crud/Builder";
-import { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
-import { FormikValues } from "formik";
 import { FieldsInterface, filterInitialValues, transformInitialValues } from "@arteneo/forge";
+import { SecurityOutlined } from "@mui/icons-material";
 import { AxiosResponse } from "axios";
+import { FormikValues } from "formik";
+import React from "react";
+import Builder from "~app/components/Crud/Builder";
+import getColumns from "~app/entities/CertificateType/columns";
+import composeGetFields from "~app/entities/CertificateType/fields";
+import getFilters from "~app/entities/CertificateType/filters";
+import { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
 
 const certificateTypeConfiguration: ConfigurationChangeInterface = {
     endpoint: "/certificatetype",
@@ -102,12 +102,12 @@ const CertificateType = () => {
                     processInitialValues: (
                         fields: FieldsInterface,
                         initialValues?: FormikValues,
-                        response?: AxiosResponse
+                        response?: AxiosResponse,
                     ) => {
                         setPredefinedCertificateCategoryForm(initialValues?.certificateCategory !== "custom");
                         return transformInitialValues(
                             fields,
-                            filterInitialValues(fields, initialValues, response?.data)
+                            filterInitialValues(fields, initialValues, response?.data),
                         );
                     },
                 },

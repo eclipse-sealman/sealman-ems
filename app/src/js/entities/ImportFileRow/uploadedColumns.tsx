@@ -9,18 +9,18 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { getColumns, RepresentationColumn, TextColumn } from "@arteneo/forge";
-import ImportFileRowParseStatusColumn from "~app/entities/ImportFileRow/columns/ImportFileRowParseStatusColumn";
+import React from "react";
 import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
-import ImportFileRowTemplateColumn from "~app/entities/ImportFileRow/columns/ImportFileRowTemplateColumn";
+import VariablesColumn from "~app/components/Table/columns/VariablesColumn";
 import ImportFileRowAccessTagsColumn from "~app/entities/ImportFileRow/columns/ImportFileRowAccessTagsColumn";
+import ImportFileRowEnabledColumn from "~app/entities/ImportFileRow/columns/ImportFileRowEnabledColumn";
 import ImportFileRowLabelsColumn from "~app/entities/ImportFileRow/columns/ImportFileRowLabelsColumn";
+import ImportFileRowParseStatusColumn from "~app/entities/ImportFileRow/columns/ImportFileRowParseStatusColumn";
 import ImportFileRowReinstallConfig1Column from "~app/entities/ImportFileRow/columns/ImportFileRowReinstallConfig1Column";
 import ImportFileRowReinstallConfig2Column from "~app/entities/ImportFileRow/columns/ImportFileRowReinstallConfig2Column";
 import ImportFileRowReinstallConfig3Column from "~app/entities/ImportFileRow/columns/ImportFileRowReinstallConfig3Column";
-import ImportFileRowEnabledColumn from "~app/entities/ImportFileRow/columns/ImportFileRowEnabledColumn";
-import VariablesColumn from "~app/components/Table/columns/VariablesColumn";
+import ImportFileRowTemplateColumn from "~app/entities/ImportFileRow/columns/ImportFileRowTemplateColumn";
 
 const columns = {
     rowKey: <TextColumn />,

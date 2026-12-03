@@ -39,6 +39,7 @@ class ConfigValueTypeTest extends AbstractTestCase
             ProdFixtures\ConfigurationFixtures::class,
             ProdFixtures\UserFixtures::class,
             TestFixtures\WebApi\VariableType\ConfigValueTypeTestFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -109,12 +110,52 @@ class ConfigValueTypeTest extends AbstractTestCase
         $data[] = self::getRow(
             type: VariableType::JSON_OBJECT,
             value: '{}',
-            twigComparedValue: '[]',
+            twigComparedValue: '{}',
         );
         $data[] = self::getRow(
             type: VariableType::JSON_OBJECT,
             value: '{"key1":"value1"}',
             twigComparedValue: '{"key1":"value1"}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '[]',
+            twigComparedValue: '[]',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '["value1", "value2"]',
+            twigComparedValue: '["value1","value2"]',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"key1":{}}',
+            twigComparedValue: '{"key1":{}}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"key1":[]}',
+            twigComparedValue: '{"key1":[]}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"key1":{"key2":"value2"}}',
+            twigComparedValue: '{"key1":{"key2":"value2"}}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '{"key1":["value1", "value2"]}',
+            twigComparedValue: '{"key1":["value1","value2"]}',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '[{},{}]',
+            twigComparedValue: '[{},{}]',
+        );
+        $data[] = self::getRow(
+            type: VariableType::JSON_OBJECT,
+            value: '[[], {}, "value2"]',
+            twigComparedValue: '[[],{},"value2"]',
         );
 
         return $data;
@@ -143,6 +184,11 @@ class ConfigValueTypeTest extends AbstractTestCase
         $variableName = 'variable';
 
         $content = '{% if '.$variableName.' is same as('.$comparedValue.') %}TRUE{% else %}FALSE{% endif %}';
+
+        if (VariableType::JSON_OBJECT === $type) {
+            $content = '{% if '.$variableName.'|json_encode() == \''.$comparedValue.'\' %}TRUE{% else %}FALSE{% endif %}';
+        }
+
         $expectedGeneratedConfig = '"TRUE"';
 
         $this->getApiClient()->request(

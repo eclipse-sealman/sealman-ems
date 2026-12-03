@@ -17,6 +17,7 @@ use App\Service\Helper\ConfigurationManagerTrait;
 use App\Service\Helper\PasswordManagerTrait;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class PasswordValidator extends ConstraintValidator
 {
@@ -25,6 +26,10 @@ class PasswordValidator extends ConstraintValidator
 
     public function validate($value, Constraint $constraint): void
     {
+        if (!$constraint instanceof Password) {
+            throw new UnexpectedTypeException($constraint, Password::class);
+        }
+
         if (!$value) {
             return;
         }

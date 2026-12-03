@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { BooleanColumn, CollectionRepresentationColumn, EnumColumn, getColumns, TextColumn } from "@arteneo/forge";
+import React from "react";
 import BuilderActionsColumn from "~app/components/Table/columns/BuilderActionsColumn";
+import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 import DeviceTypeColumn from "~app/components/Table/columns/DeviceTypeColumn";
 import TextSqueezedCopyColumn from "~app/components/Table/columns/TextSqueezedCopyColumn";
-import CreatedAtByColumn from "~app/components/Table/columns/CreatedAtByColumn";
 import UpdatedAtByColumn from "~app/components/Table/columns/UpdatedAtByColumn";
 import { secretValueBehaviour } from "~app/entities/DeviceTypeSecret/enums";
 

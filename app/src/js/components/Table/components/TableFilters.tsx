@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Form, useTable } from "@arteneo/forge";
+import { ExpandMore, FilterList } from "@mui/icons-material";
+import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Typography } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Typography } from "@mui/material";
-import { ExpandMore, FilterList } from "@mui/icons-material";
-import { Form, useTable } from "@arteneo/forge";
 import TableFiltersFieldset from "~app/components/Table/components/TableFiltersFieldset";
 
 const TableFilters = () => {

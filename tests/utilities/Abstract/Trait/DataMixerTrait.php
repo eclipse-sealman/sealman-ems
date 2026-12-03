@@ -94,7 +94,7 @@ trait DataMixerTrait
     /**
      * Used by getCombinations.
      */
-    private static function combine($prefix, $elements, $length, &$combinations)
+    public static function combine($prefix, $elements, $length, &$combinations)
     {
         if (count($prefix) === $length) {
             $combinations[] = $prefix;

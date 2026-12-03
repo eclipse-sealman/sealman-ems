@@ -9,7 +9,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import {
     Text,
     getFields,
@@ -21,13 +20,14 @@ import {
     Textarea,
     Checkbox,
 } from "@arteneo/forge";
+import React from "react";
+import DeviceCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/DeviceCertificateAutomaticBehaviorCollection";
 import MasqueradeRadioEnum from "~app/components/Form/fields/MasqueradeRadioEnum";
-import { cidr } from "~app/enums/Cidr";
+import TemplateSelectApi from "~app/components/Form/fields/TemplateSelectApi";
 import VirtualIpHostPart, { VirtualIpHostPartProps } from "~app/components/Form/fields/VirtualIpHostPart";
 import { DeviceConfigurationTypeInterface } from "~app/entities/DeviceType/definitions";
+import { cidr } from "~app/enums/Cidr";
 import { isFieldHidden, isFieldRequired } from "~app/enums/FieldRequirement";
-import TemplateSelectApi from "~app/components/Form/fields/TemplateSelectApi";
-import DeviceCertificateAutomaticBehaviorCollection from "~app/components/Form/fields/DeviceCertificateAutomaticBehaviorCollection";
 import { variableType } from "~app/enums/VariableType";
 
 const composeGetFields = (
@@ -35,7 +35,7 @@ const composeGetFields = (
     accessTagsRequired = false,
     virtualSubnetIpSortable?: number,
     getVirtualSubnetCidr?: VirtualIpHostPartProps["getVirtualSubnetCidr"],
-    roleVpnEndpointDevices = false
+    roleVpnEndpointDevices = false,
 ) => {
     const fields: FieldsInterface = {
         name: <Text {...{ required: true }} />,

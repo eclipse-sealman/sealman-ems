@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
+import { type ColumnPathInterface, ResultInterface } from "@arteneo/forge";
 import { getIn } from "formik";
-import { ColumnPathInterface, ResultInterface } from "@arteneo/forge";
-import ConfigShow from "~app/entities/Config/actions/ConfigShow";
+import React from "react";
 import ConfigEdit from "~app/entities/Config/actions/ConfigEdit";
+import ConfigShow from "~app/entities/Config/actions/ConfigShow";
 
 const ConfigShowEditColumn = ({ result, columnName, path }: ColumnPathInterface) => {
     if (typeof columnName === "undefined") {

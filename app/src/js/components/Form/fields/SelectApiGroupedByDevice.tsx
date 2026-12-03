@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { OptionsType, SelectApi, SelectApiProps } from "@arteneo/forge";
+import React from "react";
 import useSelectGroupByDevice from "~app/hooks/useSelectGroupByDevice";
 
 interface SelectApiGroupedByDeviceProps extends SelectApiProps {

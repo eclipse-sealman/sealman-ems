@@ -18,11 +18,16 @@ namespace App\Validator\Constraints;
 use App\Enum\MaintenanceType;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class MaintenanceValidator extends ConstraintValidator
 {
     public function validate($protocol, Constraint $constraint): void
     {
+        if (!$constraint instanceof Maintenance) {
+            throw new UnexpectedTypeException($constraint, Maintenance::class);
+        }
+
         if (MaintenanceType::BACKUP === $protocol->getType()) {
             if (!$protocol->getBackupDatabase() && !$protocol->getBackupFilestorage()) {
                 $this->context->buildViolation($constraint->messageBackupEmpty)->atPath('backupDatabase')->addViolation();

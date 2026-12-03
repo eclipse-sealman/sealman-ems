@@ -10,7 +10,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import React from "react";
-import Monaco, { MonacoProps } from "~app/components/Form/fields/Monaco";
+import Monaco, { type MonacoProps } from "~app/components/Form/fields/Monaco";
 
 const MonacoPlain = (props: MonacoProps) => {
     return <Monaco {...{ disableActionFormat: true, languageInformation: "Plain", ...props }} />;

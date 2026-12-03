@@ -9,19 +9,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import axios from "axios";
-import { RouterOutlined } from "@mui/icons-material";
 import { Form, useHandleCatch, useLoader } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
+import { RouterOutlined } from "@mui/icons-material";
+import axios from "axios";
 import { FormikValues } from "formik";
-import { DeviceTypeInterface, DeviceTypeCertificateType } from "~app/entities/DeviceType/definitions";
-import CrudFieldset from "~app/fieldsets/CrudFieldset";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
 import Surface from "~app/components/Common/Surface";
-import composeGetFields from "~app/entities/Device/fields";
-import { useUser } from "~app/contexts/User";
 import SurfaceTitle, { SurfaceTitleProps } from "~app/components/Common/SurfaceTitle";
 import { changeSubmitValuesCertificateAutomaticBehaviorCollection } from "~app/components/Form/fields/CertificateAutomaticBehaviorCollection";
+import { useUser } from "~app/contexts/User";
+import composeGetFields from "~app/entities/Device/fields";
+import { DeviceTypeInterface, DeviceTypeCertificateType } from "~app/entities/DeviceType/definitions";
+import CrudFieldset from "~app/fieldsets/CrudFieldset";
 
 const DeviceCreate = () => {
     const { isAccessGranted } = useUser();

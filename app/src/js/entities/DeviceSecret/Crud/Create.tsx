@@ -9,12 +9,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { AXIOS_CANCELLED_UNMOUNTED, useHandleCatch } from "@arteneo/forge";
-import { useNavigate, useParams } from "react-router-dom";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import React from "react";
+import { useNavigate, useParams } from "react-router";
+import CrudCreate, { type CreateProps as CrudCreateProps } from "~app/components/Crud/Create";
 import CrudFieldset from "~app/fieldsets/CrudFieldset";
-import CrudCreate, { CreateProps as CrudCreateProps } from "~app/components/Crud/Create";
 
 const Create = ({ endpointPrefix, titleProps, ...formProps }: CrudCreateProps) => {
     const { deviceId, deviceTypeSecretId } = useParams();

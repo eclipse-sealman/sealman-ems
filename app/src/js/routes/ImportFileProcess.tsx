@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { DownloadOutlined } from "@mui/icons-material";
+import React from "react";
 import Details from "~app/components/Crud/Details";
-import { DetailsProvider } from "~app/contexts/Details";
 import ImportFileProcessDetails from "~app/components/Details/ImportFile/ImportFileProcess";
+import { DetailsProvider } from "~app/contexts/Details";
 
 const ImportFileProcess = () => {
     return (

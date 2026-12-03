@@ -22,6 +22,7 @@ use App\Entity\Device;
 use App\Entity\DeviceType;
 use App\Entity\User;
 use App\Enum\CertificateEntity;
+use App\Exception\UnsupportedValueException;
 use App\Service\PkiProviderFactory;
 use App\Service\VpnProviderFactory;
 use App\Tool\Urlizer;
@@ -63,6 +64,7 @@ class AbstractCertificateTypeTestCase extends AbstractTestCase
             TestFixtures\CertificateTypes\CertificateTypeFixtures::class,
             TestFixtures\CertificateTypes\DeviceTypeFixtures::class,
             TestFixtures\CertificateTypes\DeviceFixtures::class,
+            TestFixtures\User\DisableAdminForcePasswordChangeFixtures::class,
         ];
     }
 
@@ -576,6 +578,8 @@ class AbstractCertificateTypeTestCase extends AbstractTestCase
             case 'Edge gateway with VPN Container Client':
                 $keysToCopy = $keysToCopyEgVcc;
                 break;
+            default:
+                throw new UnsupportedValueException($this->deviceType->getName());
         }
 
         if ($deviceProperties['hasFirmware1']) {

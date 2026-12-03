@@ -9,9 +9,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { ColumnPathInterface, Optional } from "@arteneo/forge";
+import { type ColumnPathInterface, Optional } from "@arteneo/forge";
 import { getIn } from "formik";
+import React from "react";
 import VariablePre, { VariablePreProps } from "~app/components/Common/VariablePre";
 
 type VariablePreColumnProps = Optional<VariablePreProps, "content"> & ColumnPathInterface;

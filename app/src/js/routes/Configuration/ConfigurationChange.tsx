@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { Optional } from "@arteneo/forge";
-import getFields from "~app/entities/Configuration/generalFields";
+import React from "react";
 import Change, { ChangeProps } from "~app/components/Crud/Change";
 import DashboardTileInterface from "~app/definitions/DashboardTileInterface";
+import getFields from "~app/entities/Configuration/generalFields";
 
 interface ConfigurationChangeInterface extends DashboardTileInterface {
     endpoint: string;

@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
 import { HistoryOutlined } from "@mui/icons-material";
+import React from "react";
+import { useUser } from "~app/contexts/User";
 import getFields from "~app/entities/Configuration/logsFields";
 import ConfigurationChange, { ConfigurationChangeInterface } from "~app/routes/Configuration/ConfigurationChange";
-import { useUser } from "~app/contexts/User";
 
 const logsConfiguration: ConfigurationChangeInterface = {
     endpoint: "/logs",

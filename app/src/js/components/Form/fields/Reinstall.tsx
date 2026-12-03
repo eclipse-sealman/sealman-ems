@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import * as Yup from "yup";
+import { useForm, OptionsType, FieldInterface, ButtonDialog } from "@arteneo/forge";
+import { RemoveRedEyeOutlined } from "@mui/icons-material";
 import {
     Radio as MuiRadio,
     RadioGroup,
@@ -25,9 +25,9 @@ import {
     Box,
 } from "@mui/material";
 import { FormikValues, FormikProps, useFormikContext, getIn } from "formik";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { useForm, OptionsType, FieldInterface, ButtonDialog } from "@arteneo/forge";
-import { RemoveRedEyeOutlined } from "@mui/icons-material";
+import * as Yup from "yup";
 import TableReinstall, { TableReinstallProps } from "~app/components/Common/TableReinstall";
 
 interface ReinstallSpecificProps {
@@ -39,7 +39,7 @@ interface ReinstallSpecificProps {
         value: string,
         onChange: () => void,
         values: FormikValues,
-        name: string
+        name: string,
     ) => void;
     formLabelProps?: FormLabelProps;
     radioGroupProps?: RadioGroupProps;

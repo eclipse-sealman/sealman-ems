@@ -9,8 +9,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { type ColumnPathInterface, Optional } from "@arteneo/forge";
 import React from "react";
-import { ColumnPathInterface, Optional } from "@arteneo/forge";
 import VariablePre, { VariablePreProps } from "~app/components/Common/VariablePre";
 
 type VariableExampleValueColumnProps = Optional<VariablePreProps, "content"> & ColumnPathInterface;

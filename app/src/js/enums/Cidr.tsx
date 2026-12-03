@@ -46,7 +46,7 @@ const cidr = new EnumIntegerValid(
         "9",
         "8",
     ],
-    "enum.common.cidr."
+    "enum.common.cidr.",
 );
 
 export { cidr };

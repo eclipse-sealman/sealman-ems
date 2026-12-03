@@ -14,13 +14,13 @@ import { UseableCertificateEntityInterface } from "~app/entities/Common/definiti
 
 export const getUsableCertificateByCategory = (
     usableCertificateEntity: UseableCertificateEntityInterface,
-    certificateCategory: CertificateCategoryType
+    certificateCategory: CertificateCategoryType,
 ) => {
     if (!Array.isArray(usableCertificateEntity.useableCertificates)) {
         return undefined;
     }
 
     return usableCertificateEntity.useableCertificates.find(
-        (useableCertificate) => useableCertificate?.certificateType?.certificateCategory == certificateCategory
+        (useableCertificate) => useableCertificate?.certificateType?.certificateCategory == certificateCategory,
     );
 };

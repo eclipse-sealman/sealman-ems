@@ -9,11 +9,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import React from "react";
-import { Box, InputAdornment } from "@mui/material";
 import { OptionInterface, OptionsType, SelectRenderInput, SelectRenderInputProps } from "@arteneo/forge";
-import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
+import { Box, InputAdornment } from "@mui/material";
 import { getIn } from "formik";
+import React from "react";
+import DeviceTypeIconRepresentation, { renderIcon } from "~app/components/Common/DeviceTypeIconRepresentation";
 
 const useSelectGroupByDeviceType = (deviceTypePath = "deviceType") => {
     const getDeviceType = (option: OptionInterface) => getIn(option, deviceTypePath, undefined);
