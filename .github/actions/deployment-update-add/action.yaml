@@ -13,4 +13,4 @@ runs:
           shell: bash
           run: |
               sed -i "s/^APPLICATION_VERSION=.*/APPLICATION_VERSION=${{ inputs.version }}/" "docker/deployments/production/.env"
-              git add "docker/deployments/production/.env""
+              git add "docker/deployments/production/.env"
