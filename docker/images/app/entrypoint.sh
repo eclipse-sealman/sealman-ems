@@ -800,10 +800,11 @@ $phpConsole lexik:jwt:generate-keypair --overwrite --no-interaction
 ###< Regenerate JWT public/private keys
 
 
-###> Clear symfony cache
-echoInfo "Clearing Symfony cache"
-$phpConsole cache:clear --env="$applicationEnv" &> /dev/null
-###< Clear symfony cache
+###> Symfony cache clear and warmup
+echoInfo "Symfony cache clear and warmup"
+$phpConsole cache:clear --env="$applicationEnv" --no-warmup &> /dev/null
+$phpConsole cache:warmup --env="$applicationEnv" &> /dev/null
+###< Symfony cache clear and warmup
 
 
 ###> Folders and permissions
