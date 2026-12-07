@@ -51,6 +51,9 @@
         <testsuite name="Unit:ClassMetadataFactory">
             <directory>tests/suites/Unit/ClassMetadataFactory</directory>
         </testsuite>
+        <testsuite name="Unit:DeviceAuthentication">
+            <directory>tests/suites/Unit/DeviceAuthentication</directory>
+        </testsuite>
         <testsuite name="Unit:DeviceSecret">
             <directory>tests/suites/Unit/DeviceSecret</directory>
         </testsuite>
@@ -78,8 +81,14 @@
         <testsuite name="Unit:Serializer">
             <directory>tests/suites/Unit/Serializer</directory>
         </testsuite>
+        <testsuite name="Unit:VariableManager">
+            <directory>tests/suites/Unit/VariableManager</directory>
+        </testsuite>
         <testsuite name="Unit:VpnAddressManager">
             <directory>tests/suites/Unit/VpnAddressManager</directory>
+        </testsuite>
+        <testsuite name="Unit:VpnManager">
+            <directory>tests/suites/Unit/VpnManager</directory>
         </testsuite>
         <!-- WebApi testsuites -->
         <testsuite name="WebApi:Endpoint">
