@@ -43,7 +43,7 @@ const LayoutAuthentication = ({
                     position: "relative",
                     backgroundImage: "url(" + backgroundLoginImage + ")",
                     backgroundSize: "cover",
-                    backgroundPosition: "center",
+                    backgroundPosition: "left bottom",
                     pt: 2,
                     pb: 2,
                     display: "flex",
