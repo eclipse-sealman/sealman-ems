@@ -1,6 +1,7 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [":disableRateLimiting"],
+    "gitAuthor": "eclipse-sealman-bot <205303580+eclipse-sealman-bot@users.noreply.github.com>",
     "dependencyDashboard": {
         "enabled": true
     },
