@@ -9,13 +9,13 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-FROM php:8.5.13-fpm-alpine@sha256:1712c76e2d29b8a3e966642fb120b02fa0c72616f8dc667b54ccd26e582d7856 AS core_php_license
+FROM php:8.5.13-fpm-alpine@sha256:44e6e071a3462296c66f2ccb1f6fa05a4c089c303ecf69fd43ad0169e111c2ad AS core_php_license
 
 COPY /docker/images/core/assets/licenses /var/www/application/licenses
 
 RUN php /var/www/application/licenses/build-php-license.php "${PHP_VERSION}"
 
-FROM php:8.5.13-fpm-alpine@sha256:1712c76e2d29b8a3e966642fb120b02fa0c72616f8dc667b54ccd26e582d7856
+FROM php:8.5.13-fpm-alpine@sha256:44e6e071a3462296c66f2ccb1f6fa05a4c089c303ecf69fd43ad0169e111c2ad
 
 COPY --from=core_php_license "/var/www/application/licenses/manual-licenses.csv" "/var/www/application/licenses/manual-licenses.csv"
 
