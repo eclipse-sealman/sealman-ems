@@ -54,7 +54,7 @@
         "@types/react-helmet": "^6.1.6",
         "@vitejs/plugin-react": "^6.1.0",
         "license-checker-rseidelsohn": "^4.4.2",
-        "oxfmt": "^0.75.0",
+        "oxfmt": "^0.84.0",
         "oxlint": "^1.79.0",
         "oxlint-tsgolint": "^7.0.2001",
         "typescript": "~6.0.2",
